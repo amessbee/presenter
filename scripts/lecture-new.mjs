@@ -84,19 +84,10 @@ const starterSlides = [
     note: "Use this as the exit question and next-lecture bridge.",
   },
 ];
-const slidesSource = `import content from "./content.json";
-import type { SlideRendererProps } from "../../core/types";
-import {
-  renderStructuredSlide,
-  type StructuredSlide,
-} from "../../layouts/StructuredSlides";
-
-export const slides = content.slides as StructuredSlide[];
-
-export function renderSlide({ index }: SlideRendererProps) {
-  return renderStructuredSlide(slides[index], index + 1);
-}
-`;
+const slidesSource = await readFile(
+  new URL("./templates/slides.tsx.template", import.meta.url),
+  "utf8",
+);
 
 await mkdir(lectureRoot, { recursive: true });
 await mkdir(new URL(`../public/lectures/${slug}/`, courseScriptUrl), {

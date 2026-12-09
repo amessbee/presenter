@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 // Turns a time-machine CSV (exported from the "history" control in the live
 // presentation) into an MP4 that shows the slides changing at the recorded
 // timestamps -- a substitute for a full screen recording.
@@ -432,7 +433,8 @@ try {
   let url = baseUrlFlag;
   if (!url) {
     const cliPath = resolve("node_modules/vinext/dist/cli.js");
-    await run(process.execPath, ["scripts/sync-team.mjs"]);
+    if (existsSync("scripts/sync-team.mjs"))
+      await run(process.execPath, ["scripts/sync-team.mjs"]);
     await run(process.execPath, ["scripts/sync-lectures.mjs"]);
     if (!skipBuild) await run(process.execPath, [cliPath, "build"]);
     const port = await availablePort();

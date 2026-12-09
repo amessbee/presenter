@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { join as coursePath } from "node:path";
 const courseScriptUrl = pathToFileURL(
@@ -282,7 +283,7 @@ async function launchBrowser() {
 let server;
 let browser;
 try {
-  if (lecture.includesTeachingTeam)
+  if (lecture.includesTeachingTeam && existsSync("scripts/sync-team.mjs"))
     await run(process.execPath, ["scripts/sync-team.mjs"]);
   await run(process.execPath, ["scripts/sync-lectures.mjs"]);
   if (!skipBuild) await run(process.execPath, [cliPath, "build"]);

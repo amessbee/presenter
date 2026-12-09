@@ -13,6 +13,13 @@ if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id))
 await mkdir(destination); // Refuse to overwrite an existing course.
 const options = { recursive: true, verbatimSymlinks: true };
 await cp(join(source, "starter"), destination, options);
+await mkdir(join(destination, "app/presentation/lectures/lecture-01"), {
+  recursive: true,
+});
+await cp(
+  join(source, "scripts/templates/slides.tsx.template"),
+  join(destination, "app/presentation/lectures/lecture-01/slides.tsx"),
+);
 await rename(join(destination, "ignore.txt"), join(destination, ".gitignore"));
 const json = async (path, value) => {
   const file = join(destination, path);
