@@ -1,0 +1,25 @@
+/*
+ * Math inside an SVG <foreignObject> (MathText with `inSvg`). WebKit paints
+ * positioned boxes there without the SVG's scaling and transforms, so the
+ * relatively positioned KaTeX wrappers become static. Their offsets were already
+ * rewritten into margins and vertical alignment (see mathInSvg.mjs).
+ */
+.math-in-svg .katex,
+.math-in-svg .katex .katex-base,
+.math-in-svg .katex .vlist,
+.math-in-svg .katex .vlist > span,
+.math-in-svg .katex .delimcenter,
+.math-in-svg .katex .op-symbol,
+.math-in-svg .katex .katex-accent .accent-body,
+.math-in-svg .katex .hide-tail,
+.math-in-svg .katex .katex-stretchy {
+  position: static;
+}
+/*
+ * KaTeX draws radical signs, stretchy accents, and tall-delimiter fillers as an
+ * SVG inside a box sized exactly for it. Static, the SVG occupies the same box
+ * it filled when absolute.
+ */
+.math-in-svg .katex svg {
+  position: static;
+}

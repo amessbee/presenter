@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 350" width="250" height="350" role="img" aria-label="3 of spades">
+<title>3 of spades</title>
+<rect x="2" y="2" width="246" height="346" rx="16" fill="#ffffff" stroke="#8f98a3" stroke-width="3"/>
+<g fill="#1b1f24">
+<g><text x="27" y="52" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="40">3</text><g transform="translate(27 76) translate(-12 -12) scale(0.24)"><path d="M50 4C80 28 100 46 100 64C100 80 88 90 74 90C64 90 56 85 52 78C53 88 57 95 64 100H36C43 95 47 88 48 78C44 85 36 90 26 90C12 90 0 80 0 64C0 46 20 28 50 4Z"/></g></g>
+<g transform="rotate(180 125 175)"><g><text x="27" y="52" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="40">3</text><g transform="translate(27 76) translate(-12 -12) scale(0.24)"><path d="M50 4C80 28 100 46 100 64C100 80 88 90 74 90C64 90 56 85 52 78C53 88 57 95 64 100H36C43 95 47 88 48 78C44 85 36 90 26 90C12 90 0 80 0 64C0 46 20 28 50 4Z"/></g></g></g>
+<g transform="translate(125 80) translate(-23 -23) scale(0.46)"><path d="M50 4C80 28 100 46 100 64C100 80 88 90 74 90C64 90 56 85 52 78C53 88 57 95 64 100H36C43 95 47 88 48 78C44 85 36 90 26 90C12 90 0 80 0 64C0 46 20 28 50 4Z"/></g><g transform="translate(125 175) translate(-23 -23) scale(0.46)"><path d="M50 4C80 28 100 46 100 64C100 80 88 90 74 90C64 90 56 85 52 78C53 88 57 95 64 100H36C43 95 47 88 48 78C44 85 36 90 26 90C12 90 0 80 0 64C0 46 20 28 50 4Z"/></g><g transform="translate(125 270) rotate(180) translate(-23 -23) scale(0.46)"><path d="M50 4C80 28 100 46 100 64C100 80 88 90 74 90C64 90 56 85 52 78C53 88 57 95 64 100H36C43 95 47 88 48 78C44 85 36 90 26 90C12 90 0 80 0 64C0 46 20 28 50 4Z"/></g>
+</g>
+</svg>

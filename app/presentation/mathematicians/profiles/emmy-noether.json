@@ -1,0 +1,78 @@
+{
+  "id": "emmy-noether",
+  "name": "Emmy Noether",
+  "lifespan": "1882-1935",
+  "region": "Germany · United States",
+  "woman": true,
+  "summary": "She taught mathematics to search for structure and symmetry.",
+  "motif": "symmetry ⇒ law",
+  "artwork": {
+    "image": "/mathematicians/emmy-noether/diptych.png",
+    "portraitAlt": "AI illustrated abstract digital portrait of Emmy Noether with symmetric algebraic forms.",
+    "sceneAlt": "Abstract digital seminar of students around rotating rings, symmetries, and conserved paths."
+  },
+  "slides": [
+    {
+      "visualMode": "portrait",
+      "title": "Emmy\nNoether",
+      "kicker": "MINDS BEHIND THE MATHEMATICS",
+      "body": "1882-1935 · Germany / United States",
+      "caption": "Einstein called her a creative mathematical genius.",
+      "timing": "1 minute",
+      "note": "Introduce one of the central figures in modern algebra and mathematical physics."
+    },
+    {
+      "visualMode": "scene",
+      "title": "Teach even when\nthe system says no",
+      "kicker": "NOETHER · THE PERSON",
+      "body": "Gender rules kept her from a normal university post for years.",
+      "milestones": [
+        {
+          "label": "At first",
+          "detail": "Lectures announced under a male colleague's name"
+        },
+        {
+          "label": "In the room",
+          "detail": "Students gathered around the power of her ideas"
+        }
+      ],
+      "caption": "Institutions can be slow; ideas do not have to wait.",
+      "timing": "1 minute",
+      "note": "Explain the restrictions precisely and avoid turning exclusion into a romantic obstacle. She deserved normal pay and status. Anecdote (reported): When colleagues objected to a woman teaching, Hilbert asked why sex should determine admission to a university, since the senate was not a bathhouse."
+    },
+    {
+      "visualMode": "idea",
+      "title": "Symmetry predicts\nwhat stays constant",
+      "kicker": "NOETHER · THE IDEA",
+      "body": "A continuous symmetry corresponds to a conservation law.",
+      "formula": "time symmetry ⇒ energy conserved",
+      "caption": "A deep physical law can emerge from a mathematical pattern.",
+      "timing": "1 minute",
+      "note": "Use time translation and energy as the accessible example of Noether's theorem."
+    },
+    {
+      "visualMode": "legacy",
+      "title": "Look for structure,\nnot calculation",
+      "kicker": "NOETHER · THE LEGACY",
+      "body": "Her abstract viewpoint reorganised algebra around relations and invariants.",
+      "milestones": [
+        {
+          "label": "Style",
+          "detail": "Ask what operations preserve"
+        },
+        {
+          "label": "Community",
+          "detail": "Students carried her methods around the world"
+        }
+      ],
+      "caption": "Abstraction can reveal what examples share.",
+      "timing": "1 minute",
+      "note": "Connect Noether's structural style to the abstraction students meet in sets, groups, graphs, and invariants."
+    }
+  ],
+  "sources": [
+    "https://mathshistory.st-andrews.ac.uk/Biographies/Noether_Emmy/",
+    "https://www.ias.edu/ideas/2018/rowe-noether",
+    "https://mathshistory.st-andrews.ac.uk/Strick/Noether_Emmy.pdf"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "name": "presenter-course",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "katex": "^0.18.7",
+    "qrcode": "^1.5.4",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "ws": "^8.22.1"
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2",
+    "playwright": "^1.62.1",
+    "@types/node": "22.19.19",
+    "@types/katex": "^0.16.8",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "6.0.2",
+    "@vitejs/plugin-rsc": "^0.5.34",
+    "react-server-dom-webpack": "19.2.8",
+    "vinext": "^1.0.0-beta.8",
+    "vite": "8.0.16",
+    "typescript": "5.9.3",
+    "tailwindcss": "4.2.1",
+    "@tailwindcss/postcss": "4.2.1"
+  },
+  "scripts": {
+    "postinstall": "node node_modules/@amessbee/presenter/install.mjs",
+    "dev": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext dev",
+    "build": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext build",
+    "start": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext start",
+    "present": "node scripts/present.mjs",
+    "editor": "npm run dev",
+    "lecture:new": "node scripts/lecture-new.mjs",
+    "typecheck": "tsc --noEmit --incremental false",
+    "export:pdf": "node scripts/export-pdf.mjs",
+    "export:exercises": "node scripts/export-pdf.mjs --exercises",
+    "timemachine:video": "node scripts/timemachine-to-video.mjs",
+    "cards:generate": "node scripts/generate-cards.mjs",
+    "sync:lectures": "node scripts/sync-lectures.mjs",
+    "sync:books": "node scripts/sync-books.mjs",
+    "predev": "npm run sync:lectures && npm run sync:books",
+    "prebuild": "npm run sync:lectures && npm run sync:books"
+  }
+}

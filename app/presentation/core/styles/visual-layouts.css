@@ -1,0 +1,580 @@
+.picture-cards,
+.tip-cards {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  top: 30%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2cqw;
+}
+.picture-cards > div,
+.tip-cards > div {
+  display: grid;
+  place-items: center;
+  min-height: 25cqw;
+  padding: 2.5cqw;
+  border-radius: 1.5cqw;
+  background: var(--panel);
+  text-align: center;
+}
+.picture-cards > div:nth-child(1),
+.tip-cards > div:nth-child(1) {
+  background: var(--pale-blue);
+}
+.picture-cards > div:nth-child(2),
+.tip-cards > div:nth-child(2) {
+  background: var(--pale-coral);
+}
+.picture-cards > div:nth-child(3),
+.tip-cards > div:nth-child(3) {
+  background: var(--pale-yellow);
+}
+.picture-cards b,
+.tip-cards b {
+  display: grid;
+  place-items: center;
+  width: 7cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--blue);
+  color: white;
+  font-size: 3.7cqw;
+}
+.picture-cards > div:nth-child(2) b,
+.tip-cards > div:nth-child(2) b {
+  background: var(--coral);
+}
+.picture-cards > div:nth-child(3) b,
+.tip-cards > div:nth-child(3) b {
+  background: var(--yellow);
+  color: var(--ink);
+}
+.picture-cards h2,
+.tip-cards h2 {
+  margin: 1cqw 0 0;
+  font-size: 1.45cqw;
+}
+.picture-cards p,
+.tip-cards p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.55cqw;
+  font-weight: 800;
+}
+.intro-tips .slide-header h1 {
+  font-size: 3.8cqw;
+}
+.tip-cards {
+  top: 29%;
+}
+.tip-cards > div {
+  min-height: 23cqw;
+}
+.journey {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  top: 42%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.journey::before {
+  content: "";
+  position: absolute;
+  top: 2.9cqw;
+  left: 10%;
+  right: 10%;
+  height: 0.25cqw;
+  background: var(--line);
+}
+.journey > div {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+.journey-dot {
+  display: grid;
+  place-items: center;
+  margin: auto;
+  width: 5.8cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-size: 1.45cqw;
+  font-weight: 900;
+}
+.journey-dot.j0 {
+  background: var(--coral);
+  color: white;
+}
+.journey-dot.j1 {
+  background: var(--yellow);
+}
+.journey-dot.j2 {
+  background: var(--blue);
+  color: white;
+}
+.journey-dot.j3 {
+  background: var(--ink);
+  color: white;
+}
+.journey b {
+  display: block;
+  margin-top: 2.2cqw;
+  font-size: 1.45cqw;
+}
+
+.dark-slide {
+  padding: 4.5% 4.2%;
+  background: var(--ink);
+  color: white;
+}
+.dark-slide .display {
+  position: absolute;
+  left: 4.2%;
+  top: 25%;
+}
+.dark-caption {
+  position: absolute;
+  left: 4.2%;
+  bottom: 11%;
+  color: var(--coral);
+  font-size: 2cqw;
+  font-style: italic;
+}
+.dark-slide .slide-footer {
+  color: #707784;
+}
+
+.image-intro,
+.full-image-slide {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 34% 66%;
+}
+.image-intro img,
+.full-image-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  grid-column: 2;
+}
+.image-copy,
+.image-overlay {
+  position: relative;
+  z-index: 2;
+  padding: 8% 9%;
+  background: var(--paper);
+}
+.image-copy h1,
+.image-overlay h1 {
+  margin: 8cqw 0 3cqw;
+  font-size: 4.9cqw;
+  line-height: 0.91;
+  letter-spacing: -0.055em;
+}
+.image-copy .subtle,
+.image-overlay p {
+  font-size: 1.8cqw;
+  line-height: 1.25;
+}
+.sheet-tag {
+  position: absolute;
+  left: 9%;
+  bottom: 10%;
+  padding: 0.65cqw 1.1cqw;
+  border-radius: 2cqw;
+  background: var(--yellow);
+  font-size: 1.2cqw;
+  font-weight: 900;
+}
+.full-image-slide {
+  display: block;
+}
+.full-image-slide img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+.image-overlay {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 41%;
+  background: #fffdf8ed;
+}
+.image-overlay h1 {
+  margin-top: 7cqw;
+}
+.image-overlay b {
+  display: block;
+  margin-top: 3cqw;
+  color: var(--blue);
+  font-size: 2.25cqw;
+  line-height: 1.1;
+}
+
+.vote-copy {
+  position: absolute;
+  top: 22%;
+  left: 5.5%;
+  width: 39%;
+  font-size: max(var(--exercise-text-floor, 0cqw), 2cqw);
+}
+.vote-copy > p {
+  display: inline;
+  font-size: max(var(--exercise-text-floor, 0cqw), 2.05cqw);
+  font-weight: 800;
+}
+.vote-copy em {
+  margin: 0 1cqw;
+  color: var(--muted);
+}
+.vote-options {
+  display: grid;
+  gap: 1.9cqw;
+  margin-top: 9cqw;
+  font-size: max(var(--exercise-text-floor, 0cqw), 1.75cqw);
+}
+.vote-options b:first-child {
+  color: var(--green);
+}
+.vote-options b:last-child {
+  color: var(--red);
+}
+.vote-copy small {
+  display: block;
+  margin-top: 4cqw;
+  color: var(--muted);
+  font-size: max(var(--exercise-text-floor, 0cqw), 1.45cqw);
+  line-height: 1.25;
+}
+.vote-network,
+.proof-network,
+.pentagon-network {
+  position: absolute;
+  right: 5%;
+  top: 25%;
+  width: 48%;
+  height: 58%;
+}
+.node {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 4.2cqw;
+  aspect-ratio: 1;
+  border: 0.22cqw solid var(--ink);
+  border-radius: 50%;
+  background: white;
+  font-size: max(var(--exercise-text-floor, 0cqw), 1.35cqw);
+  font-weight: 900;
+  transform: translate(-50%, -50%);
+}
+.graph-lines {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.graph-lines line,
+.graph-lines polyline,
+.graph-lines polygon {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 1.15;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: drawGraphLine 0.85s ease-out 0.18s forwards;
+}
+.graph-lines line {
+  /* Non-uniform scaling (non-square container + preserveAspectRatio="none") plus
+     non-scaling-stroke on a self-intersecting polyline/polygon corrupts Chromium's
+     dashed-stroke rasterization, leaving segments unpainted; keep it only where
+     it's safe (simple two-point lines). */
+  vector-effect: non-scaling-stroke;
+}
+.graph-lines .coral-line,
+.graph-lines .coral-line line {
+  stroke: var(--coral);
+}
+.graph-lines .bold-line {
+  stroke-width: 2;
+}
+.slide-motion .node {
+  animation: nodePop 0.38s cubic-bezier(0.2, 0.9, 0.28, 1.35) 0.38s both;
+}
+.vote-network .v0 {
+  left: 49%;
+  top: 8%;
+}
+.vote-network .v1 {
+  left: 83%;
+  top: 31%;
+}
+.vote-network .v2 {
+  left: 71%;
+  top: 76%;
+}
+.vote-network .v3 {
+  left: 32%;
+  top: 76%;
+}
+.vote-network .v4 {
+  left: 13%;
+  top: 31%;
+}
+.vote-network .v5 {
+  left: 49%;
+  top: 47%;
+}
+
+.proof-copy {
+  position: absolute;
+  left: 5.5%;
+  top: 30%;
+  width: 36%;
+}
+.proof-copy > b {
+  font-size: 2cqw;
+}
+.proof-copy p {
+  margin: 2cqw 0 11cqw;
+  color: var(--blue);
+  font-size: 2.75cqw;
+  font-weight: 900;
+  line-height: 1.05;
+}
+.proof-copy small {
+  color: var(--muted);
+  font-size: 1.6cqw;
+  line-height: 1.35;
+}
+.proof-network .anchor {
+  left: 10%;
+  top: 48%;
+  width: 5.2cqw;
+  background: var(--yellow);
+  border: 0;
+}
+.proof-network .n0 {
+  left: 57%;
+  top: 8%;
+}
+.proof-network .n1 {
+  left: 79%;
+  top: 37%;
+}
+.proof-network .n2 {
+  left: 57%;
+  top: 78%;
+}
+.proof-network .n3 {
+  left: 92%;
+  top: 12%;
+}
+.proof-network .n4 {
+  left: 92%;
+  top: 77%;
+}
+
+.bound-copy {
+  position: absolute;
+  left: 5.5%;
+  top: 28%;
+  width: 38%;
+}
+.bound-copy .display {
+  margin-bottom: 2cqw;
+}
+.bound-copy .subtle {
+  font-size: 1.8cqw;
+}
+.bound-copy b {
+  display: block;
+  margin-top: 5cqw;
+  color: var(--coral);
+  font-size: 2.55cqw;
+  line-height: 1.08;
+}
+.pentagon-network .node {
+  width: 3.8cqw;
+}
+.pentagon-network .p0 {
+  left: 50%;
+  top: 8%;
+}
+.pentagon-network .p1 {
+  left: 86%;
+  top: 37%;
+}
+.pentagon-network .p2 {
+  left: 72%;
+  top: 82%;
+}
+.pentagon-network .p3 {
+  left: 27%;
+  top: 82%;
+}
+.pentagon-network .p4 {
+  left: 12%;
+  top: 37%;
+}
+
+.care-columns {
+  position: absolute;
+  left: 4.2%;
+  right: 4.2%;
+  top: 32%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3.3cqw;
+}
+.care-columns > div {
+  min-height: 20cqw;
+  padding: 3cqw;
+  background: var(--panel);
+}
+.care-columns h2 {
+  margin: 2cqw 0;
+  color: var(--blue);
+  font-size: 1.8cqw;
+}
+.care-columns p {
+  font-size: 2.2cqw;
+  font-weight: 800;
+  line-height: 1.05;
+}
+.color-dot {
+  display: block;
+  width: 2.1cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.cd0 {
+  background: var(--coral);
+}
+.cd1 {
+  background: var(--blue);
+}
+.cd2 {
+  background: var(--yellow);
+}
+
+.locker-grid {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 34%;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 2.3cqw 3.2cqw;
+}
+.locker-grid > div {
+  position: relative;
+  height: 7.7cqw;
+  border: 0.15cqw solid var(--line);
+  background: var(--panel);
+}
+.locker-grid > div.open {
+  background: var(--yellow);
+  border-color: var(--ink);
+}
+.locker-grid b {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2.3cqw;
+  text-align: center;
+  color: var(--muted);
+  font-size: 1.25cqw;
+}
+.locker-grid .open b {
+  color: var(--coral);
+}
+.handle {
+  position: absolute;
+  right: 13%;
+  top: 48%;
+  width: 0.55cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.pair-tag {
+  position: absolute;
+  right: 7%;
+  top: 24%;
+  padding: 0.65cqw 1.3cqw;
+  border-radius: 2cqw;
+  background: var(--pale-blue);
+  font-size: 1.15cqw;
+  font-weight: 900;
+}
+
+.divisor-compare {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 28%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9cqw;
+}
+.divisor-compare > div {
+  position: relative;
+  min-height: 28cqw;
+}
+.big-number {
+  display: block;
+  font-size: 4.4cqw;
+}
+.divisor-compare p {
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+  margin: 1.1cqw 0;
+}
+.divisor-compare p span {
+  display: grid;
+  place-items: center;
+  width: 4cqw;
+  aspect-ratio: 1;
+  border: 0.18cqw solid currentColor;
+  border-radius: 50%;
+  background: var(--pale-blue);
+  font-size: 1.45cqw;
+  font-weight: 800;
+}
+.divisor-compare p i {
+  width: 8cqw;
+  height: 0.25cqw;
+  background: currentColor;
+}
+.divisor-compare strong {
+  position: absolute;
+  bottom: 0;
+  font-size: 1.75cqw;
+}
+.divisor-compare > div:last-child p {
+  margin-top: 3cqw;
+  color: var(--coral);
+}
+.divisor-compare > div:last-child p span {
+  background: var(--pale-coral);
+}
+.divisor-compare em {
+  display: grid;
+  place-items: center;
+  margin: 3cqw 0 0 8cqw;
+  width: 5.5cqw;
+  aspect-ratio: 1;
+  border: 0.25cqw solid var(--coral);
+  border-radius: 50%;
+  background: var(--yellow);
+  font-size: 1.45cqw;
+  font-weight: 900;
+}

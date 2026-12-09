@@ -1,0 +1,43 @@
+.counting-diagram {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  gap: 0.7cqw;
+  background: transparent;
+}
+.counting-diagram.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+.counting-diagram h2 {
+  font-size: 1.45cqw;
+  color: var(--blue);
+  text-align: center;
+  margin: 0;
+}
+.counting-diagram .breathing-diagram {
+  min-height: 0;
+}
+.counting-diagram svg {
+  display: block;
+  width: 100%;
+  max-height: 100%;
+  overflow: visible;
+}
+.counting-diagram-label {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+  font-weight: 650;
+  color: var(--ink);
+  text-align: center;
+}
+.counting-diagram > p {
+  font-size: 1.25cqw;
+  text-align: center;
+  color: var(--muted);
+  margin: 0;
+}

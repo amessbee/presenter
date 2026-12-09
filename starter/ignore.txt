@@ -1,0 +1,10 @@
+node_modules/
+.presenter/
+dist/
+.next/
+.vinext/
+.wrangler/
+.slide-editor/
+public/handouts/
+public/books/
+*.tsbuildinfo

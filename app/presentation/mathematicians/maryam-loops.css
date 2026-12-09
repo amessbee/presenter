@@ -1,0 +1,118 @@
+.math-person-animated::after {
+  background: linear-gradient(90deg, #111942 0 39%, #111942bb 44%, transparent 53%);
+}
+.maryam-loops {
+  position: absolute;
+  z-index: 2;
+  inset: 8% 3.5% 10% 47%;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  color: #edf5ff;
+}
+.maryam-loop-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1cqw;
+  font-size: 1.02cqw;
+  letter-spacing: 0.04em;
+}
+.maryam-loop-heading strong {
+  padding: 0.5cqw 0.8cqw;
+  border: 1px solid #91ead64a;
+  border-radius: 0.5cqw;
+  background: #0b263d;
+  color: #9ef5df;
+  font-size: 1.3cqw;
+  white-space: nowrap;
+}
+.maryam-loop-surface {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  overflow: visible;
+}
+.maryam-loop-front {
+  stroke-width: 3.6;
+}
+.maryam-loop-back {
+  stroke-width: 1.7;
+  stroke-dasharray: 4 5;
+  opacity: 0.33;
+}
+.maryam-loop-budget {
+  margin: -0.7cqw 2.5cqw 0.8cqw;
+}
+.maryam-loop-length {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.4cqw;
+  font-size: 1.06cqw;
+  color: #d5e5f5;
+  font-variant-numeric: tabular-nums;
+}
+.maryam-loop-length output {
+  font-weight: 750;
+  color: white;
+}
+.maryam-loop-meter {
+  height: 0.45cqw;
+  border-right: 0.2cqw solid white;
+  border-radius: 0.2cqw 0 0 0.2cqw;
+  background: #ffffff1f;
+  overflow: hidden;
+}
+.maryam-loop-meter > div {
+  height: 100%;
+  background: #f68ba8;
+  transform-origin: left;
+}
+.maryam-loop-status {
+  margin: 0.55cqw 0 0;
+  min-height: 1.3em;
+  font-size: 1.08cqw;
+  color: #eaf2ff;
+}
+.maryam-loop-legend {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45cqw 1.1cqw;
+  padding: 0;
+  margin: 0 2.5cqw;
+  list-style: none;
+}
+.maryam-loop-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.55cqw;
+  padding: 0.5cqw 0;
+  border-bottom: 1px solid #ffffff1a;
+  font-size: 0.95cqw;
+}
+.maryam-loop-legend li[data-state="waiting"] {
+  opacity: 0.4;
+}
+.maryam-loop-legend li[data-state="drawing"] {
+  border-bottom-color: var(--loop-color);
+}
+.maryam-loop-swatch {
+  width: 0.65cqw;
+  height: 0.65cqw;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--loop-color);
+}
+.maryam-loop-legend strong {
+  margin-left: auto;
+  color: var(--loop-color);
+  white-space: nowrap;
+  font-size: 0.92cqw;
+  font-variant-numeric: tabular-nums;
+}
+.maryam-loops figcaption {
+  margin: 1cqw 2.5cqw 0;
+  color: #b7cde3;
+  font-size: 0.8cqw;
+  line-height: 1.35;
+}

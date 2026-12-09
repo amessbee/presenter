@@ -1,0 +1,244 @@
+.presentation-timer {
+  position: fixed;
+  z-index: 70;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, #1d3050 0%, #0b1222 47%, #05070d 100%);
+  color: white;
+}
+.presentation-timer::before {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(#ffffff0c 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff0c 1px, transparent 1px);
+  background-size: 3rem 3rem;
+  content: "";
+  mask-image: radial-gradient(circle at center, black, transparent 72%);
+}
+.presentation-timer.finished {
+  background: radial-gradient(circle at 50% 45%, #5f1e25 0%, #1f0b10 47%, #080507 100%);
+}
+.presentation-timer-close {
+  position: absolute;
+  z-index: 3;
+  top: 1.5rem;
+  left: 2rem;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid #ffffff55;
+  border-radius: 50%;
+  background: #ffffff12;
+  color: white;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.presentation-timer-close:hover {
+  background: white;
+  color: #111;
+}
+.presentation-timer-content {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  width: min(70rem, 94vw);
+  text-align: center;
+}
+.presentation-timer-kicker {
+  margin: 0 0 0.7rem;
+  color: #7dd3fc;
+  font-size: clamp(0.72rem, 1.2vw, 0.95rem);
+  font-weight: 900;
+  letter-spacing: 0.22em;
+}
+.presentation-timer-content h2 {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.5vw, 2rem);
+  font-weight: 650;
+}
+.presentation-timer-clock {
+  margin: clamp(1.2rem, 3vh, 2.4rem) 0;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: clamp(4rem, 15vw, 12rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.08em;
+  line-height: 0.95;
+  text-shadow: 0 0 2.5rem #38bdf855;
+}
+.presentation-timer.finished .presentation-timer-kicker,
+.presentation-timer.finished .presentation-timer-clock {
+  color: #fda4af;
+  text-shadow: 0 0 2.5rem #fb718566;
+}
+.presentation-timer-presets,
+.presentation-timer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+}
+.presentation-timer-presets button,
+.presentation-timer-actions button {
+  min-height: 2.7rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid #ffffff42;
+  border-radius: 999px;
+  background: #ffffff12;
+  color: white;
+  cursor: pointer;
+}
+.presentation-timer-presets button:hover:not(:disabled),
+.presentation-timer-presets button.selected,
+.presentation-timer-actions button:hover {
+  border-color: #7dd3fc;
+  background: #7dd3fc;
+  color: #07111f;
+}
+.presentation-timer-presets button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.presentation-timer-presets label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.7rem;
+  padding: 0.35rem 0.6rem 0.35rem 1rem;
+  border: 1px solid #ffffff42;
+  border-radius: 999px;
+  color: #cbd5e1;
+  font-size: 0.82rem;
+}
+.presentation-timer-presets input {
+  width: 4.2rem;
+  padding: 0.35rem 0.45rem;
+  border: 0;
+  border-radius: 999px;
+  background: #ffffffeb;
+  color: #111827;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.presentation-timer-actions {
+  margin-top: 1.3rem;
+}
+.presentation-timer-actions button.primary {
+  border-color: #4ade80;
+  background: #22c55e;
+  color: #052e16;
+  font-weight: 800;
+}
+.presentation-timer-hint {
+  margin: 1rem 0 0;
+  color: #94a3b8;
+  font-size: 0.82rem;
+}
+.timer-bubbles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.timer-bubbles span {
+  position: absolute;
+  width: clamp(2rem, 7vw, 6rem);
+  aspect-ratio: 1;
+  border: 1px solid #ffffff66;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 25%,
+    #ffffffee 0%,
+    #bae6fd99 17%,
+    #38bdf844 48%,
+    #0ea5e900 72%
+  );
+  box-shadow:
+    inset -0.5rem -0.6rem 1.2rem #0369a155,
+    0 0 2rem #38bdf833;
+  opacity: 0;
+  animation: timerBubbleDrift 16s linear infinite;
+}
+.timer-bubbles span:nth-child(1) {
+  left: 8%;
+  animation-delay: -3s;
+}
+.timer-bubbles span:nth-child(2) {
+  left: 18%;
+  animation-delay: -12s;
+  animation-duration: 21s;
+}
+.timer-bubbles span:nth-child(3) {
+  left: 29%;
+  animation-delay: -8s;
+  animation-duration: 18s;
+}
+.timer-bubbles span:nth-child(4) {
+  left: 41%;
+  animation-delay: -16s;
+  animation-duration: 24s;
+}
+.timer-bubbles span:nth-child(5) {
+  left: 52%;
+  animation-delay: -5s;
+  animation-duration: 19s;
+}
+.timer-bubbles span:nth-child(6) {
+  left: 64%;
+  animation-delay: -14s;
+  animation-duration: 23s;
+}
+.timer-bubbles span:nth-child(7) {
+  left: 74%;
+  animation-delay: -10s;
+}
+.timer-bubbles span:nth-child(8) {
+  left: 86%;
+  animation-delay: -1s;
+  animation-duration: 22s;
+}
+.timer-bubbles span:nth-child(9) {
+  left: 12%;
+  animation-delay: -19s;
+  animation-duration: 27s;
+}
+.timer-bubbles span:nth-child(10) {
+  left: 36%;
+  animation-delay: -22s;
+  animation-duration: 29s;
+}
+.timer-bubbles span:nth-child(11) {
+  left: 59%;
+  animation-delay: -25s;
+  animation-duration: 31s;
+}
+.timer-bubbles span:nth-child(12) {
+  left: 81%;
+  animation-delay: -18s;
+  animation-duration: 26s;
+}
+
+@keyframes timerBubbleDrift {
+  0% {
+    bottom: -18%;
+    opacity: 0;
+    transform: translateX(-2rem) scale(0.5);
+  }
+  15% {
+    opacity: 0.5;
+  }
+  85% {
+    opacity: 0.28;
+  }
+  100% {
+    bottom: 110%;
+    opacity: 0;
+    transform: translateX(3rem) scale(1.2);
+  }
+}

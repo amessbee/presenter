@@ -1,0 +1,77 @@
+.math-plot {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+}
+.math-plot.is-hidden {
+  visibility: hidden;
+}
+.math-plot h2 {
+  text-align: center;
+  font-size: 1.5cqw;
+  margin: 0;
+}
+.math-plot-canvas {
+  flex: 1;
+  min-height: 0;
+}
+.math-plot svg {
+  width: 100%;
+  max-height: 100%;
+  overflow: visible;
+}
+.math-plot text {
+  fill: var(--ink);
+  font-size: 22px;
+  font-family: inherit;
+}
+.math-plot-axis {
+  stroke: var(--ink);
+  stroke-width: 2;
+  fill: none;
+}
+.math-plot-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+  stroke-dasharray: 4 6;
+  fill: none;
+}
+.math-plot-series {
+  color: var(--blue);
+}
+.math-plot-series.accent,
+.math-plot-legend .accent {
+  color: var(--coral);
+}
+.math-plot-series polyline,
+.math-plot-stem {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+}
+.math-plot-stem {
+  opacity: 0.4;
+  stroke-width: 2;
+}
+.math-plot-series circle {
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 2.5;
+}
+.math-plot-series circle.open {
+  fill: var(--paper);
+}
+.math-plot p {
+  font-size: 1.2cqw;
+  text-align: center;
+  margin: 0.5cqw 0 0;
+  color: var(--muted);
+}
+.math-plot-legend {
+  display: flex;
+  gap: 2cqw;
+  justify-content: center;
+  font-size: 1.25cqw;
+  color: var(--blue);
+}

@@ -1,0 +1,53 @@
+.set-diagram-copy {
+  position: absolute;
+  inset: 29% 51% 18% 7%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2cqw;
+}
+.set-diagram-copy .proof-formula {
+  font-size: 1.85cqw;
+  line-height: 1.65;
+}
+.set-diagram-figure {
+  position: absolute;
+  inset: 23% 5% 15% 51%;
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+.set-diagram-figure svg {
+  width: 100%;
+  max-height: 100%;
+}
+.set-universe {
+  fill: var(--paper);
+  stroke: var(--line);
+  stroke-width: 2;
+}
+.set-region {
+  fill: var(--blue);
+  fill-opacity: 0.22;
+}
+.set-boundary {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 4;
+}
+.set-boundary-1 {
+  stroke: var(--coral);
+}
+.set-boundary-2 {
+  stroke: var(--ink);
+}
+.set-label,
+.set-value {
+  fill: var(--ink);
+  font-family: inherit;
+  font-size: 29px;
+  font-weight: 700;
+}
+.set-value {
+  font-size: 32px;
+}

@@ -1,0 +1,73 @@
+{
+  "id": "rene-descartes",
+  "name": "René Descartes",
+  "lifespan": "1596-1650",
+  "region": "France",
+  "summary": "He joined algebra and geometry through coordinates.",
+  "motif": "(x, y)",
+  "artwork": {
+    "image": "/mathematicians/rene-descartes/diptych.png",
+    "portraitAlt": "AI illustrated abstract digital portrait of René Descartes over a coordinate grid.",
+    "sceneAlt": "Abstract digital room where a tiny fly traces coordinates across a ceiling grid."
+  },
+  "slides": [
+    {
+      "visualMode": "portrait",
+      "title": "René\nDescartes",
+      "kicker": "MINDS BEHIND THE MATHEMATICS",
+      "body": "1596-1650 · France",
+      "caption": "He made equations draw pictures.",
+      "timing": "1 minute",
+      "note": "Focus on analytic geometry: expressing geometric curves through algebraic coordinates."
+    },
+    {
+      "visualMode": "scene",
+      "title": "A fly on\nthe ceiling?",
+      "kicker": "DESCARTES · THE LEGEND",
+      "body": "A famous later story says a fly suggested locating points by distances from walls.",
+      "milestones": [
+        {
+          "label": "Charming",
+          "detail": "An instant picture of coordinates"
+        },
+        {
+          "label": "Caution",
+          "detail": "A legend, not secure evidence"
+        }
+      ],
+      "caption": "Useful stories still deserve honest labels.",
+      "timing": "1 minute",
+      "note": "Tell the fly story as a later legend. Its value is visual intuition, not biographical certainty. Anecdote (later legend): Watching a fly on the ceiling supposedly helped Descartes imagine locating a point with two distances."
+    },
+    {
+      "visualMode": "idea",
+      "title": "Geometry becomes\nan equation",
+      "kicker": "DESCARTES · THE IDEA",
+      "body": "A point becomes an ordered pair; a curve becomes a relation.",
+      "formula": "x² + y² = r²",
+      "caption": "Algebra can move, intersect, and transform a shape.",
+      "timing": "1 minute",
+      "note": "Invite students to identify the shape and then imagine changing r or shifting x and y."
+    },
+    {
+      "visualMode": "legacy",
+      "title": "One bridge,\ntwo languages",
+      "kicker": "DESCARTES · THE LEGACY",
+      "body": "Coordinates let us move between symbolic and visual reasoning.",
+      "milestones": [
+        {
+          "label": "In mathematics",
+          "detail": "Graph equations"
+        },
+        {
+          "label": "In computing",
+          "detail": "Place pixels, objects, and data"
+        }
+      ],
+      "caption": "When two representations meet, new questions become possible.",
+      "timing": "1 minute",
+      "note": "Connect coordinate geometry to computer graphics, data plots, and spatial algorithms without claiming one-person invention."
+    }
+  ],
+  "sources": ["https://mathshistory.st-andrews.ac.uk/Biographies/Descartes/"]
+}

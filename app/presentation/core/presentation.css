@@ -1,0 +1,20 @@
+/* Keep imports in this order: later rules intentionally refine earlier ones. */
+@import "./styles/themes.css";
+@import "./styles/typography.css";
+@import "./styles/math.css";
+@import "../layouts/structured-slides.css";
+@import "./styles/visual-layouts.css";
+@import "./styles/controls.css";
+@import "./styles/lecture-navigation.css";
+@import "./styles/timer.css";
+@import "./styles/annotations.css";
+@import "./styles/appearance.css";
+@import "./styles/editing-and-overlays.css";
+@import "./styles/course-feedback.css";
+@import "./styles/print-status.css";
+@import "./styles/animation-energy.css";
+@import "./styles/transitions.css";
+@import "./styles/content-keyframes.css";
+@import "./styles/responsive.css";
+@import "./styles/legibility.css";
+@import "./styles/print.css";

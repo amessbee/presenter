@@ -1,0 +1,259 @@
+/* Animated mathematical figures keep the shared deck's palette and typography. */
+.proof-slide:has(.math-figure) .proof-figure {
+  inset: 25% 3% 15% 48%;
+  overflow: visible;
+}
+.proof-slide:has(.math-figure) .proof-body {
+  right: 54%;
+  gap: 1.05cqw;
+}
+.proof-slide:has(.math-figure) .proof-intro {
+  font-size: 1.8cqw;
+}
+.proof-slide:has(.math-figure) .proof-formula {
+  font-size: 2cqw;
+}
+.proof-slide:has(.math-figure) .proof-question > div > p {
+  font-size: 1.6cqw;
+}
+.proof-slide:has(.math-figure) .proof-question-answer p {
+  font-size: 1.4cqw;
+}
+.math-figure {
+  --mf-blue: var(--blue, #1261a0);
+  --mf-coral: var(--coral, #db604d);
+  --mf-teal: #248d87;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: var(--ink);
+  user-select: none;
+}
+.math-figure > svg {
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  overflow: visible;
+}
+.math-figure text {
+  fill: currentColor;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.math-figure .mf-number {
+  font-size: 30px;
+  font-weight: 750;
+}
+.math-figure .mf-label {
+  font-size: 25px;
+  font-weight: 650;
+}
+.math-figure .mf-small {
+  font-size: 20px;
+  font-weight: 600;
+}
+.math-figure .mf-tiny {
+  font-size: 17px;
+  font-weight: 650;
+}
+.math-figure .mf-index {
+  font-size: 21px;
+  fill: var(--muted);
+}
+.math-figure .mf-operation {
+  font-size: 22px;
+  font-weight: 650;
+  fill: var(--mf-coral);
+}
+.math-figure .mf-blue {
+  color: var(--mf-blue);
+}
+.math-figure .mf-coral {
+  color: var(--mf-coral);
+}
+.math-figure .mf-teal {
+  color: var(--mf-teal);
+}
+.math-figure .mf-blue-text,
+.math-figure .mf-blue-fill {
+  fill: var(--mf-blue);
+}
+.math-figure .mf-coral-text,
+.math-figure .mf-coral-fill {
+  fill: var(--mf-coral);
+}
+.math-figure .mf-teal-text {
+  fill: var(--mf-teal);
+}
+.math-figure .mf-white-text {
+  fill: var(--paper);
+}
+.math-figure .mf-fill {
+  fill: currentColor;
+}
+.math-figure .mf-soft-blue {
+  fill: color-mix(in srgb, var(--mf-blue) 19%, var(--paper));
+}
+.math-figure .mf-node {
+  fill: var(--paper);
+  stroke: currentColor;
+  stroke-width: 2.5;
+}
+.math-figure .mf-halo {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  opacity: 0.2;
+}
+.math-figure .mf-container {
+  fill: color-mix(in srgb, var(--mf-blue) 3%, var(--paper));
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+.math-figure .mf-track {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2;
+}
+.math-figure .mf-link {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.math-figure .mf-back-link {
+  fill: none;
+  stroke: var(--mf-coral);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.math-figure .mf-outline {
+  fill: color-mix(in srgb, var(--mf-blue) 8%, transparent);
+  stroke: var(--mf-blue);
+  stroke-width: 2;
+}
+.math-figure .mf-axis {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+.math-figure .mf-grid {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.math-figure .mf-diagonal {
+  fill: none;
+  stroke: var(--muted);
+  stroke-dasharray: 5 6;
+  stroke-width: 1.5;
+}
+.math-figure .mf-curve {
+  fill: none;
+  stroke: var(--mf-blue);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+.math-figure .mf-cobweb {
+  fill: none;
+  stroke: var(--mf-coral);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.math-figure .mf-stair-fill {
+  fill: color-mix(in srgb, var(--mf-blue) 10%, var(--paper));
+  stroke: var(--mf-blue);
+  stroke-width: 2;
+}
+.math-figure .mf-cancel-line {
+  fill: none;
+  stroke: var(--mf-coral);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.math-figure-captions {
+  display: grid;
+  align-items: center;
+  min-height: 3.6cqw;
+  margin-top: 0.7cqw;
+  font-size: 1.55cqw;
+  text-align: center;
+  color: var(--blue);
+}
+.math-figure-captions > div {
+  grid-area: 1 / 1;
+}
+
+.math-figure .mf-teal-fill {
+  fill: var(--mf-teal);
+}
+.math-figure .mf-muted-fill {
+  fill: var(--line);
+}
+.math-figure .mf-dashed {
+  fill: none;
+  stroke: var(--muted);
+  stroke-dasharray: 5 5;
+  stroke-width: 2;
+}
+.math-figure .mf-token {
+  stroke: var(--paper);
+  stroke-width: 1.5;
+}
+.proof-slide:has(.math-figure) .proof-table td {
+  font-size: 1.55cqw;
+}
+.proof-slide:has(.math-figure) .proof-beats section > p:not(.proof-formula) {
+  font-size: 1.55cqw;
+}
+.proof-slide:has(.math-figure) .proof-beats {
+  gap: 1.15cqw;
+}
+.math-weighted .math-figure-captions {
+  font-size: 1.25cqw;
+}
+.math-figure .mf-white {
+  fill: var(--paper);
+}
+.math-figure .mf-ink-fill {
+  fill: var(--ink);
+}
+.math-figure .mf-bound-band {
+  fill: var(--mf-teal);
+  opacity: 0.07;
+}
+.math-figure .mf-bound-upper {
+  fill: none;
+  stroke: var(--mf-coral);
+  stroke-width: 2;
+  stroke-dasharray: 7 5;
+}
+.math-figure .mf-bound-lower {
+  fill: none;
+  stroke: var(--mf-teal);
+  stroke-width: 2;
+  stroke-dasharray: 7 5;
+}
+.math-figure .mf-function {
+  fill: none;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+.math-figure .mf-function-0 {
+  stroke: var(--mf-blue);
+}
+.math-figure .mf-function-1 {
+  stroke: var(--mf-coral);
+}
+.math-figure .mf-function-2 {
+  stroke: var(--mf-teal);
+}
+.math-figure .mf-function-3 {
+  stroke: var(--ink);
+}
+
+.proof-slide:has([data-animation-id="growth"]) .proof-formula {
+  font-size: 1.65cqw;
+}

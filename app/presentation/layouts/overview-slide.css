@@ -1,0 +1,183 @@
+.overview-slide {
+  background: var(--paper);
+  color: var(--ink);
+}
+.stage:has(.overview-slide) .theme-doodles img {
+  opacity: 0.18;
+}
+.overview-heading {
+  position: absolute;
+  inset: 6% 6% auto;
+}
+.overview-heading h1 {
+  margin: 0.8cqw 0 0;
+  font-size: 4.7cqw;
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+}
+.overview-intro {
+  margin: 1cqw 0 0;
+  color: var(--muted);
+  font-size: 1.7cqw;
+  line-height: 1.35;
+}
+.overview-beats {
+  position: absolute;
+  inset: 31% 6% 17%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2cqw;
+}
+.overview-beat {
+  --beat-accent: var(--blue);
+  position: relative;
+  min-width: 0;
+  padding: 2cqw;
+  border-top: 0.35cqw solid var(--beat-accent);
+  background: color-mix(in srgb, var(--beat-accent) 7%, var(--paper));
+}
+.overview-beat:nth-child(2) {
+  --beat-accent: var(--coral);
+}
+.overview-beat:nth-child(3) {
+  --beat-accent: var(--green);
+}
+.overview-beat:nth-child(4) {
+  --beat-accent: var(--blue);
+}
+.overview-formula {
+  margin: 0 0 2cqw;
+  color: var(--beat-accent);
+  font-family: "DejaVu Sans", "Segoe UI", sans-serif;
+  font-size: 5.5cqw;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+.overview-beat h2 {
+  margin: 0 0 0.6cqw;
+  font-size: 2.15cqw;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+.overview-beat-verb {
+  display: inline-block;
+  margin: 0 0 0.5cqw;
+  padding: 0.15cqw 0.6cqw;
+  border-radius: 999px;
+  background: var(--beat-accent);
+  color: var(--paper);
+  font-size: 1.05cqw;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.overview-beat-copy > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.7cqw;
+  line-height: 1.35;
+}
+.overview-recap[data-beat-count="4"] .overview-beats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  inset-block: 30% 14%;
+  gap: 1.7cqw;
+}
+.overview-recap[data-beat-count="4"] .overview-beat {
+  display: grid;
+  grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
+  align-items: center;
+  gap: 1.3cqw;
+  padding: 1.2cqw 1.6cqw;
+}
+.overview-recap[data-beat-count="4"] .overview-formula {
+  margin: 0;
+  font-size: 3.3cqw;
+}
+.overview-caption {
+  position: absolute;
+  inset: auto 6% 8.5%;
+  margin: 0;
+  font-size: 1.65cqw;
+  line-height: 1.35;
+  font-weight: 750;
+  color: var(--blue);
+}
+.overview-agenda .overview-heading {
+  right: 66%;
+}
+.overview-agenda .overview-heading h1 {
+  font-size: 6.3cqw;
+}
+.overview-agenda .overview-intro {
+  max-width: 17em;
+}
+.overview-art {
+  position: absolute;
+  inset: 43% 66% 15% 6%;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 0.4cqw 5cqw 0.4cqw 0.4cqw;
+}
+.overview-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.overview-agenda .overview-beats {
+  inset: 9% 6% 13% 40%;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 1.1cqw;
+}
+.overview-agenda .overview-beats::before {
+  position: absolute;
+  top: 6%;
+  bottom: 6%;
+  left: -2.15cqw;
+  width: 0.15cqw;
+  background: var(--line);
+  content: "";
+}
+.overview-agenda .overview-beat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 32%);
+  align-items: center;
+  gap: 1.2cqw;
+  padding: 1.1cqw 1.5cqw;
+  border-top: 0;
+  border-left: 0.3cqw solid var(--beat-accent);
+}
+.overview-stop {
+  position: absolute;
+  left: -3.7cqw;
+  top: calc(50% - 1.3cqw);
+  display: grid;
+  place-items: center;
+  width: 2.6cqw;
+  height: 2.6cqw;
+  border: 0.15cqw solid var(--beat-accent);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--beat-accent);
+  font-size: 1.1cqw;
+  font-weight: 800;
+}
+.overview-agenda .overview-formula {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  font-size: 2.5cqw;
+  text-align: center;
+}
+.overview-agenda .overview-beat-copy {
+  grid-column: 1;
+  grid-row: 1;
+}
+.overview-agenda .overview-beat h2 {
+  font-size: 2cqw;
+}
+.overview-agenda .overview-beat-copy > p {
+  font-size: 1.5cqw;
+}

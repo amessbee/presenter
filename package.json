@@ -1,0 +1,15 @@
+{
+  "name": "@amessbee/presenter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "app",
+    "scripts",
+    "public",
+    "install.mjs"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

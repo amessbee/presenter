@@ -1,0 +1,63 @@
+.code-analysis-slide .proof-heading h1 {
+  font-size: 3.35cqw;
+}
+.code-analysis-slide .proof-figure {
+  inset: 24% 49% 14% 6%;
+  overflow: visible;
+}
+.code-analysis-slide .proof-body {
+  inset: 24% 6% 14% 55%;
+  gap: 1cqw;
+}
+.code-analysis-panel {
+  padding: 1.3cqw;
+  border: 0.1cqw solid var(--line);
+  border-radius: 0.8cqw;
+  background: color-mix(in srgb, var(--blue) 5%, var(--paper));
+}
+.code-analysis-label {
+  color: var(--blue);
+  font-size: 1.1cqw;
+  font-weight: 750;
+  margin: 0 0 1cqw;
+}
+.code-analysis-panel pre {
+  margin: 0;
+  font-size: 1.38cqw;
+  line-height: 1.65;
+  tab-size: 4;
+  white-space: pre;
+}
+.code-analysis-panel code {
+  font-family: "DejaVu Sans Mono", monospace;
+}
+.code-analysis-line {
+  display: block;
+  white-space: pre;
+}
+.code-line-number {
+  display: inline-block;
+  width: 2.3em;
+  color: var(--muted);
+  font-size: 0.8em;
+  user-select: none;
+}
+.code-analysis-slide .proof-intro {
+  font-size: 1.7cqw;
+}
+.code-analysis-slide .proof-table td {
+  font-size: 1.5cqw;
+  padding: 0.45cqw 0.35cqw;
+}
+.code-analysis-slide .proof-formula {
+  font-size: 2cqw;
+}
+.code-analysis-slide .proof-beats {
+  gap: 1.1cqw;
+}
+.code-analysis-slide .proof-question > div > p {
+  font-size: 1.65cqw;
+}
+.code-analysis-slide .proof-question-answer p {
+  font-size: 1.5cqw;
+}

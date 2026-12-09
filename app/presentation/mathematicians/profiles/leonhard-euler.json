@@ -1,0 +1,77 @@
+{
+  "id": "leonhard-euler",
+  "name": "Leonhard Euler",
+  "lifespan": "1707-1783",
+  "region": "Switzerland · Russia",
+  "summary": "He gave mathematics notation, networks, and astonishing range.",
+  "motif": "V−E+F",
+  "artwork": {
+    "image": "/mathematicians/leonhard-euler/diptych.png",
+    "portraitAlt": "AI illustrated abstract digital portrait of Leonhard Euler with graph bridges and polyhedra.",
+    "sceneAlt": "Abstract digital Königsberg bridges, a walking route, formulas, and dictated pages."
+  },
+  "slides": [
+    {
+      "visualMode": "portrait",
+      "title": "Leonhard\nEuler",
+      "kicker": "MINDS BEHIND THE MATHEMATICS",
+      "body": "1707-1783 · Switzerland / Russia",
+      "caption": "One name appears almost everywhere because one mind went almost everywhere.",
+      "timing": "1 minute",
+      "note": "Introduce Euler's enormous range and his role in standardising much mathematical notation."
+    },
+    {
+      "visualMode": "scene",
+      "title": "Seven bridges,\none impossible walk",
+      "kicker": "EULER · THE PERSON",
+      "body": "Could a walk cross every bridge exactly once?",
+      "milestones": [
+        {
+          "label": "Move",
+          "detail": "Ignore distance and shape"
+        },
+        {
+          "label": "Keep",
+          "detail": "Land masses and connections"
+        }
+      ],
+      "caption": "A city puzzle became graph theory.",
+      "timing": "1 minute",
+      "note": "Invite a quick attempt, then show Euler's abstraction from geography to vertices and edges. Anecdote (reported): Even in old age Euler knew Virgil's Aeneid by heart and could name the first and last line on each page of the edition he had used as a youth."
+    },
+    {
+      "visualMode": "idea",
+      "title": "Count degrees,\nrule out the walk",
+      "kicker": "EULER · THE IDEA",
+      "body": "An Euler trail can have at most two odd-degree vertices.",
+      "formula": "odd degrees > 2 ⇒ impossible",
+      "caption": "A local count settles a global route.",
+      "timing": "1 minute",
+      "note": "This is a compact discrete-mathematics proof and a model of choosing the right invariant."
+    },
+    {
+      "visualMode": "legacy",
+      "title": "He kept creating\nafter losing sight",
+      "kicker": "EULER · THE LEGACY",
+      "body": "Euler dictated mathematics at a remarkable rate after becoming nearly blind.",
+      "milestones": [
+        {
+          "label": "Notation",
+          "detail": "f(x), e, i, Σ popularised or standardised"
+        },
+        {
+          "label": "Output",
+          "detail": "Hundreds of works across mathematics and physics"
+        }
+      ],
+      "caption": "The eye that mattered most was mathematical imagination.",
+      "timing": "1 minute",
+      "note": "Avoid inspiration clichés about disability; emphasise his memory, collaborators, family support, and sustained mathematical work."
+    }
+  ],
+  "sources": [
+    "https://mathshistory.st-andrews.ac.uk/Biographies/Euler/",
+    "https://www.maa.org/press/periodicals/convergence/eulers-konigsberg-theorem",
+    "https://mathshistory.st-andrews.ac.uk/Extras/Rudio_Euler/"
+  ]
+}

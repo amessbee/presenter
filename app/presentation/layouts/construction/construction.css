@@ -1,0 +1,52 @@
+.construction-figure .scene-shape {
+  fill: var(--scene-fill);
+  stroke: var(--scene-color);
+  stroke-width: 2.5;
+}
+.construction-figure .scene-edge {
+  fill: none;
+  stroke: var(--scene-color);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.construction-figure .scene-text {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--scene-color);
+  font-weight: 650;
+  line-height: 1.2;
+}
+.construction-figure .scene-label {
+  color: var(--scene-color);
+}
+.proof-slide:has(.construction-figure) .proof-body {
+  gap: 0.8cqw;
+}
+.proof-slide:has(.construction-figure) .proof-formula {
+  font-size: 1.8cqw;
+}
+.proof-slide:has(.construction-figure) .proof-beats .proof-formula {
+  font-size: 1.65cqw;
+}
+.proof-slide:has(.construction-figure) .proof-intro {
+  font-size: 1.7cqw;
+}
+.construction-figure .math-figure-captions:empty {
+  display: none;
+}
+/* Parts revealed one Next press at a time (see the slide's revealSteps). */
+.construction-figure [data-reveal-step] {
+  transition: opacity 0.35s ease;
+}
+.construction-figure [data-step-hidden] {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .construction-figure [data-reveal-step] {
+    transition: none;
+  }
+}

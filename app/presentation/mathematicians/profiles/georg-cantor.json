@@ -1,0 +1,76 @@
+{
+  "id": "georg-cantor",
+  "name": "Georg Cantor",
+  "lifespan": "1845-1918",
+  "region": "Germany",
+  "summary": "He proved that infinity comes in different sizes.",
+  "motif": "ℵ₀ < 𝔠",
+  "artwork": {
+    "image": "/mathematicians/georg-cantor/diptych.png",
+    "portraitAlt": "AI illustrated abstract digital portrait of Georg Cantor amid nested infinities.",
+    "sceneAlt": "Abstract digital infinite hotel, number lines, and a diagonal beam escaping a grid."
+  },
+  "slides": [
+    {
+      "visualMode": "portrait",
+      "title": "Georg\nCantor",
+      "kicker": "MINDS BEHIND THE MATHEMATICS",
+      "body": "1845-1918 · Germany",
+      "caption": "He asked a question that sounded impossible: how large is infinity?",
+      "timing": "1 minute",
+      "note": "Cantor founded set theory and developed a mathematics of infinite collections despite strong opposition."
+    },
+    {
+      "visualMode": "scene",
+      "title": "Pair them\nwithout stopping",
+      "kicker": "CANTOR · THE PERSON",
+      "body": "Two infinite sets can have the same size if their members pair perfectly.",
+      "milestones": [
+        {
+          "label": "Natural numbers",
+          "detail": "1, 2, 3, …"
+        },
+        {
+          "label": "Even numbers",
+          "detail": "2, 4, 6, …"
+        }
+      ],
+      "caption": "Part of an infinite set can match the whole.",
+      "timing": "1 minute",
+      "note": "Pair n with 2n. Let the surprise land before naming bijection as the comparison tool. Anecdote: Cantor spent part of his 1874 honeymoon in Interlaken discussing mathematics with Dedekind; after a later surprising result, he wrote that he could see it but scarcely believe it."
+    },
+    {
+      "visualMode": "idea",
+      "title": "The diagonal\nescapes every list",
+      "kicker": "CANTOR · THE IDEA",
+      "body": "Any proposed list of real numbers misses one we can construct.",
+      "formula": "|ℕ| < |ℝ|",
+      "caption": "Infinity has more than one size.",
+      "timing": "1 minute",
+      "note": "Sketch the diagonal argument as a construction, not a paradox. The new decimal differs from row n at digit n."
+    },
+    {
+      "visualMode": "legacy",
+      "title": "A paradise built\nfrom a dangerous idea",
+      "kicker": "CANTOR · THE LEGACY",
+      "body": "Set theory became a language beneath modern mathematics.",
+      "milestones": [
+        {
+          "label": "Resistance",
+          "detail": "His ideas were attacked by leading contemporaries"
+        },
+        {
+          "label": "Later",
+          "detail": "Hilbert defended the ‘paradise' Cantor created"
+        }
+      ],
+      "caption": "A strange question can redraw an entire subject.",
+      "timing": "1 minute",
+      "note": "Use Hilbert's later ‘paradise' line as a memorable image of how a rejected idea became foundational."
+    }
+  ],
+  "sources": [
+    "https://mathshistory.st-andrews.ac.uk/Biographies/Cantor/",
+    "https://plato.stanford.edu/entries/set-theory/"
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "id": "fan-chung",
+  "name": "Fan Chung",
+  "lifespan": "born 1949",
+  "region": "Taiwan · United States",
+  "woman": true,
+  "living": true,
+  "summary": "She found how a graph's spectrum reveals its hidden shape.",
+  "motif": "λ₂(G)",
+  "artwork": {
+    "image": "/mathematicians/fan-chung/diptych.png",
+    "portraitAlt": "AI illustrated abstract digital portrait of Fan Chung in a spectral network.",
+    "sceneAlt": "Abstract digital graph transformed into waves, eigenvalues, clusters, and web-like networks."
+  },
+  "slides": [
+    {
+      "visualMode": "portrait",
+      "title": "Fan\nChung",
+      "kicker": "MINDS BEHIND THE MATHEMATICS",
+      "body": "born 1949 · Taiwan / United States",
+      "caption": "She listens to a graph through its eigenvalues.",
+      "timing": "1 minute",
+      "note": "Introduce Chung as a leading researcher in graph theory, spectral graph theory, and network science."
+    },
+    {
+      "visualMode": "scene",
+      "title": "A graph can\nhave a sound",
+      "kicker": "CHUNG · THE PERSON",
+      "body": "The spectrum compresses global information into a sequence of numbers.",
+      "milestones": [
+        {
+          "label": "Nodes",
+          "detail": "Who or what exists"
+        },
+        {
+          "label": "Spectrum",
+          "detail": "How the whole network is shaped"
+        }
+      ],
+      "caption": "A network can be studied without staring at every edge.",
+      "timing": "1 minute",
+      "note": "Use ‘sound' as a metaphor for spectrum. It is a bridge to eigenvalues, not a literal acoustic claim. Anecdote: As a high-school student in Taiwan, Chung's engineer father told her that mathematics needed only pencil and paper; she later compared connected mathematics to a strong position in the game of Go."
+    },
+    {
+      "visualMode": "idea",
+      "title": "Expansion hides\nin an eigenvalue",
+      "kicker": "CHUNG · THE IDEA",
+      "body": "Spectral gaps reveal connectivity, mixing, and bottlenecks.",
+      "formula": "large gap ⇒ strong expansion",
+      "caption": "Algebra can detect a graph's global geometry.",
+      "timing": "1 minute",
+      "note": "Keep this qualitative unless eigenvalues are already familiar. Connect to random walks and robust networks."
+    },
+    {
+      "visualMode": "legacy",
+      "title": "From pure graphs\nto massive networks",
+      "kicker": "CHUNG · THE LEGACY",
+      "body": "Her work helped graph theory scale toward the web and complex networks.",
+      "milestones": [
+        {
+          "label": "Theory",
+          "detail": "Spectral graph methods"
+        },
+        {
+          "label": "World",
+          "detail": "Information and social networks"
+        }
+      ],
+      "caption": "The abstract graph was ready when the networked world arrived.",
+      "timing": "1 minute",
+      "note": "Connect theory and application without implying one researcher created network science alone."
+    }
+  ],
+  "sources": [
+    "https://www.math.ucsd.edu/people/profiles/fan-chung-graham",
+    "https://www.nasonline.org/directory-entry/fan-r-k-chung-uqkfmv/",
+    "https://fanchung.ucsd.edu/albers.html"
+  ]
+}

@@ -1,0 +1,26 @@
+.math-lecture-cover {
+  background: var(--paper);
+  color: var(--ink);
+}
+.math-lecture-cover-copy {
+  position: absolute;
+  inset: 19% 7% 19%;
+}
+.math-lecture-cover h1 {
+  font-size: 5.9cqw;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  margin: 1.7cqw 0 2.5cqw;
+  max-width: 14em;
+  white-space: pre-line;
+}
+.math-lecture-cover-body {
+  font-size: 2.1cqw;
+  line-height: 1.4;
+  max-width: 29em;
+}
+.math-lecture-cover-formula {
+  font-size: 2.7cqw;
+  color: var(--blue);
+  margin-top: 2.6cqw;
+}

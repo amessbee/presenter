@@ -1,0 +1,77 @@
+{
+  "id": "george-boole",
+  "name": "George Boole",
+  "lifespan": "1815-1864",
+  "region": "England · Ireland",
+  "summary": "He turned logical reasoning into algebra.",
+  "motif": "0 · 1",
+  "artwork": {
+    "portrait": "/lectures/lecture-05/george-boole-abstract-digital.png",
+    "scene": "/lectures/lecture-05/boole-self-taught-study-abstract-digital.png",
+    "portraitAlt": "Abstract digital portrait of George Boole in turquoise, cobalt, gold, and coral.",
+    "sceneAlt": "Abstract digital nineteenth-century study with books, notebook, lamplight, and school benches."
+  },
+  "slides": [
+    {
+      "visualMode": "portrait",
+      "title": "George\nBoole",
+      "kicker": "MINDS BEHIND THE MATHEMATICS",
+      "body": "1815-1864",
+      "caption": "Could reasoning become a calculation?",
+      "timing": "1 minute",
+      "note": "Give students a moment to look at the face before naming the connection: Boolean. Boole's ambition was to give logical reasoning an algebra."
+    },
+    {
+      "visualMode": "scene",
+      "title": "A self-taught\nschoolteacher",
+      "kicker": "GEORGE BOOLE · THE PERSON",
+      "body": "He never attended university.",
+      "milestones": [
+        {
+          "label": "16",
+          "detail": "Teaching to support his family"
+        },
+        {
+          "label": "1849",
+          "detail": "First maths professor at Cork"
+        }
+      ],
+      "caption": "Curiosity can build its own route.",
+      "timing": "1 minute",
+      "note": "Boole was largely self-taught, began teaching at sixteen, ran a school, and became the first mathematics professor at Queen's College Cork. Anecdote: When he left Lincoln for Cork, friends held a public supper and presented him with books and a silver inkstand; UCC still displays the ‘Boole Inkstand'."
+    },
+    {
+      "visualMode": "idea",
+      "title": "An algebra\nfor reasoning",
+      "kicker": "GEORGE BOOLE · THE IDEA",
+      "body": "The Laws of Thought · 1854",
+      "formula": "p ∧ p ≡ p",
+      "caption": "Repeating a condition changes nothing.",
+      "timing": "1 minute",
+      "note": "Ask what extra condition p AND p imposes. Boole made reasoning precise enough to calculate with; the notation shown is modern."
+    },
+    {
+      "visualMode": "legacy",
+      "title": "An idea inside\nyour devices",
+      "kicker": "GEORGE BOOLE · THE LEGACY",
+      "body": "Logic became a language for circuits.",
+      "milestones": [
+        {
+          "label": "1854",
+          "detail": "Boole: algebraic logic"
+        },
+        {
+          "label": "1937",
+          "detail": "Shannon: switching circuits"
+        }
+      ],
+      "caption": "What might today's abstract ideas make possible?",
+      "timing": "1 minute",
+      "note": "Claude Shannon later applied Boolean algebra to switching circuits. Boole did not build a computer; the connection came decades later."
+    }
+  ],
+  "sources": [
+    "https://www.ucc.ie/en/heritage/history/people/ucc-staff/professor-george-boole/",
+    "https://news.mit.edu/2001/shannon"
+  ]
+}

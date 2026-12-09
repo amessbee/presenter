@@ -1,0 +1,410 @@
+.edit-toolbar {
+  position: fixed;
+  z-index: 45;
+  top: 1rem;
+  left: 50%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  width: max-content;
+  max-width: min(46rem, calc(100vw - 2rem));
+  padding: 0.5rem 0.5rem 0.5rem 3rem;
+  border: 1px solid #ffffff38;
+  border-radius: 1.25rem;
+  background: #101010e8;
+  color: white;
+  box-shadow: 0 0.8rem 2rem #0007;
+  transform: translateX(-50%);
+  backdrop-filter: blur(12px);
+  overflow-x: auto;
+}
+.edit-toolbar button {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 1px solid #ffffff35;
+  border-radius: 1rem;
+  background: #ffffff12;
+  color: white;
+  font-size: 0.72rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.edit-toolbar .toolbar-close {
+  border-color: var(--yellow);
+  background: var(--yellow);
+  color: #111;
+  font-weight: 800;
+}
+.edit-toolbar .toolbar-close .control-icon {
+  filter: none;
+}
+.edit-toolbar button[aria-pressed="true"] {
+  border-color: var(--yellow);
+  background: var(--yellow);
+  color: #111;
+}
+.edit-toolbar :is(button, input, select):disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.edit-toolbar :is(button, input, select):focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 2px;
+}
+.text-format-group {
+  display: flex;
+  gap: 0.25rem;
+  padding-left: 0.5rem;
+  border-left: 1px solid #ffffff35;
+}
+.text-format-group button,
+.edit-toolbar .text-format-clear {
+  border-radius: 0.5rem;
+  font-size: 1rem;
+}
+.edit-toolbar .text-format-clear {
+  display: block;
+}
+.text-format-field {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: #c9cdd4;
+  font-size: 0.68rem;
+}
+.text-format-field select,
+.text-format-field input {
+  height: 2rem;
+  min-width: 0;
+  border: 1px solid #ffffff35;
+  border-radius: 0.4rem;
+  background: #292929;
+  color: white;
+  font: inherit;
+  font-size: 0.75rem;
+}
+.text-format-field select {
+  max-width: 8rem;
+  padding: 0 0.3rem;
+}
+.text-format-size select {
+  width: 4.4rem;
+}
+.text-format-color input {
+  width: 2rem;
+  padding: 0.15rem;
+  cursor: pointer;
+}
+.context-toolbar-pin {
+  display: none !important;
+}
+.presentation-shell[data-slide-fullscreen="true"] .context-toolbar-pin {
+  display: flex !important;
+}
+.context-toolbar-pin .control-icon {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+.context-toolbar-reveal-zone {
+  position: fixed;
+  z-index: 44;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 4rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  opacity: 0;
+  pointer-events: none;
+}
+.presentation-shell[data-slide-fullscreen="true"][data-context-toolbar-pinned="false"]
+  .context-toolbar-reveal-zone {
+  pointer-events: auto;
+}
+.presentation-shell[data-slide-fullscreen="true"][data-context-toolbar-pinned="false"]
+  :is(.edit-toolbar, .annotation-toolbar) {
+  top: -6rem;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    top 0.24s ease,
+    opacity 0.18s ease;
+}
+.presentation-shell[data-slide-fullscreen="true"][data-context-toolbar-pinned="false"]
+  .context-toolbar-reveal-zone:is(:hover, :focus-visible)
+  ~ :is(.edit-toolbar, .annotation-toolbar),
+.presentation-shell[data-slide-fullscreen="true"][data-context-toolbar-pinned="false"]
+  :is(.edit-toolbar, .annotation-toolbar):is(:hover, :focus-within) {
+  top: 1rem;
+  opacity: 1;
+  pointer-events: auto;
+}
+.edit-mode .stage {
+  cursor: text;
+}
+.edit-mode [contenteditable="true"] {
+  outline: 0.22cqw dashed var(--coral);
+  outline-offset: 0.25cqw;
+  background: #fff5d488;
+  cursor: text;
+}
+.edit-mode [contenteditable="true"]:focus {
+  outline-style: solid;
+}
+
+.notes-panel {
+  position: fixed;
+  z-index: 32;
+  right: 2.2vw;
+  top: 7vh;
+  bottom: 7vh;
+  width: 27vw;
+  padding: 4rem 2.2rem 2.2rem;
+  border: 1px solid #ffffff24;
+  border-radius: 1.2rem;
+  background: #171717f2;
+  color: white;
+  box-shadow: 0 2rem 5rem #0009;
+  overflow: auto;
+}
+.notes-panel .toolbar-close {
+  top: 1rem;
+  left: 1rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid #ffffff44;
+  border-radius: 50%;
+  background: #ffffff12;
+  cursor: pointer;
+}
+.notes-panel > div {
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid #ffffff24;
+}
+.notes-panel > div b {
+  color: var(--yellow);
+  font-size: 0.8rem;
+}
+.notes-panel h2 {
+  margin: 0.45rem 0 0;
+  font-size: 1.45rem;
+  line-height: 1.08;
+}
+.notes-panel > p {
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.notes-panel small {
+  display: block;
+  margin-top: 2rem;
+  color: #b8bdc7;
+  line-height: 1.5;
+}
+.notes-panel small b {
+  color: var(--coral);
+}
+
+.modal {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  background: #080808f7;
+  color: white;
+  overflow: auto;
+}
+.modal-close {
+  position: fixed;
+  z-index: 2;
+  left: 2rem;
+  top: 1.5rem;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid #ffffff44;
+  border-radius: 50%;
+  background: #ffffff12;
+  color: white;
+  font-size: 2rem;
+  cursor: pointer;
+}
+.modal-close:hover {
+  background: white;
+  color: black;
+}
+.overview-selection {
+  padding: 5rem 4rem 0;
+}
+.overview-selection h2 {
+  margin: 0;
+}
+.overview-selection p {
+  color: #bec5d1;
+  max-width: 48rem;
+}
+.overview-selection-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+.overview-selection-actions button {
+  padding: 0.6rem 1rem;
+  border: 1px solid #ffffff66;
+  border-radius: 0.5rem;
+  color: white;
+  background: #222;
+  cursor: pointer;
+}
+.overview-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.overview-card > button {
+  flex: 1;
+  width: 100%;
+}
+.overview-slide-selection {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  position: absolute;
+  z-index: 1;
+  right: 0.55rem;
+  bottom: 0.55rem;
+  padding: 0.5rem;
+  color: #e1e5ec;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.overview-slide-selection input {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--yellow);
+}
+.overview-card.unchecked-slide > button {
+  opacity: 0.55;
+  border-style: dashed;
+}
+@media (max-width: 700px) {
+  .overview-selection {
+    padding-inline: 1.25rem;
+  }
+}
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1rem;
+  padding: 1.5rem 4rem 5rem;
+}
+.overview-grid button {
+  min-height: 9rem;
+  padding: 1.25rem 1.25rem 3rem;
+  border: 1px solid #ffffff22;
+  border-radius: 0.8rem;
+  background: #151515;
+  color: white;
+  text-align: left;
+  cursor: pointer;
+}
+.overview-grid button:hover,
+.overview-grid button.current {
+  border-color: var(--yellow);
+  background: #222;
+}
+.overview-grid span {
+  color: var(--yellow);
+  font-size: 0.75rem;
+}
+.overview-grid b {
+  display: block;
+  margin: 0.8rem 0;
+  font-size: 1rem;
+}
+.overview-grid small {
+  color: #9197a3;
+}
+.overview-grid button.exercise-slide {
+  border-color: #51ba9f;
+  background: #123934;
+}
+.overview-grid button.exercise-slide span,
+.overview-grid button.exercise-slide small {
+  color: #bcebdc;
+}
+.overview-grid button.exercise-slide:hover,
+.overview-grid button.exercise-slide.current {
+  border-color: #b0f3df;
+  background: #205044;
+}
+.overview-grid button.exercise-slide.current {
+  box-shadow: inset 0 0 0 1px #b0f3df;
+}
+.overview-grid button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+.overview-grid button.hidden-slide {
+  border-style: dashed;
+  opacity: 0.68;
+}
+.overview-grid button.hidden-slide small {
+  color: var(--yellow);
+}
+.help {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5rem 1.5rem 3rem;
+}
+.help > h2 {
+  margin: 0 0 1rem;
+  font-size: 2.5rem;
+}
+.help > p {
+  width: min(100%, 38rem);
+  margin: 0 0 2rem;
+  color: #c9cdd4;
+  line-height: 1.5;
+}
+.help dl {
+  display: grid;
+  width: min(100%, 38rem);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 1rem 2rem;
+  font-size: 1.1rem;
+}
+.help dt {
+  color: var(--yellow);
+  font-weight: 900;
+}
+.help dd {
+  margin: 0;
+  color: #c9cdd4;
+}
+
+.overview-card.notes-card > button {
+  border: 2px solid #bda1ff;
+  background: #422761;
+  box-shadow: inset 0 0 0 1px #ffffff12;
+}
+.overview-card.notes-card > button:is(:hover, .current) {
+  background: #59357d;
+  border-color: #e7d6ff;
+}
+.overview-card.notes-card :is(span, small) {
+  color: #e7d6ff;
+}
+.overview-slide-selection input:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}

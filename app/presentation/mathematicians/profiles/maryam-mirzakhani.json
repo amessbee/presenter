@@ -1,0 +1,140 @@
+{
+  "id": "maryam-mirzakhani",
+  "name": "Maryam Mirzakhani",
+  "lifespan": "1977-2017",
+  "region": "Iran · United States",
+  "woman": true,
+  "summary": "She explored the changing geometry of curved worlds.",
+  "motif": "↝ ∞",
+  "artwork": {
+    "image": "/mathematicians/maryam-mirzakhani/diptych.png",
+    "portraitAlt": "AI illustrated abstract digital portrait of Maryam Mirzakhani with luminous curved surfaces.",
+    "sceneAlt": "Abstract digital scene of enormous sheets covered with paths and topological surfaces."
+  },
+  "slides": [
+    {
+      "visualMode": "portrait",
+      "title": "Maryam\nMirzakhani",
+      "kicker": "MINDS BEHIND THE MATHEMATICS",
+      "body": "1977-2017 · Iran / United States",
+      "caption": "She wanted to become a writer before mathematics captured her.",
+      "timing": "1 minute",
+      "note": "She was the first woman and first Iranian to receive the Fields Medal, in 2014."
+    },
+    {
+      "visualMode": "scene",
+      "title": "Think on a\nvery large page",
+      "kicker": "MIRZAKHANI · THE PERSON",
+      "body": "She drew paths over huge sheets of paper for hours.",
+      "milestones": [
+        {
+          "label": "Her daughter",
+          "detail": "Called it ‘painting'"
+        },
+        {
+          "label": "Her method",
+          "detail": "Let the whole landscape stay visible"
+        }
+      ],
+      "caption": "Deep work can look playful from across the room.",
+      "timing": "1 minute",
+      "note": "Stanford's remembrance describes her drawing on large sheets; her young daughter called it painting. Anecdote: A school principal changed course and let girls try for Iran's Olympiad team; Mirzakhani went on to win gold in 1994 and a perfect score in 1995."
+    },
+    {
+      "visualMode": "idea",
+      "title": "How many paths\nfit on a surface?",
+      "kicker": "MIRZAKHANI · THE IDEA",
+      "body": "Draw a loop that closes without crossing itself. Keep its length within a fixed limit.",
+      "formula": "length(loop) ≤ L",
+      "caption": "She counted simple closed geodesics on hyperbolic surfaces.",
+      "animation": {
+        "kind": "surface-loops",
+        "title": "DRAW · CLOSE · CHECK THE LENGTH",
+        "description": "Three sample loops are traced on a doughnut-shaped surface: around the tube, around the hole, and around both. Each closes within a length limit of 17 units. A fourth, longer path stops at the limit before it closes. Faint dashed portions pass behind the surface. This is a schematic illustration, not a model of hyperbolic geodesics.",
+        "limit": 17,
+        "limitLabel": "L = 17 units",
+        "lengthLabel": "Length drawn",
+        "readyLabel": "Start a path on the surface.",
+        "drawingLabel": "Follow the surface; watch the length grow.",
+        "closedLabel": "The loop closes within the length limit.",
+        "exceededLabel": "Limit reached before closing: this loop is too long.",
+        "summary": "Three sample loops fit; the longer one stops at the limit.",
+        "caption": "Illustrative torus, not hyperbolic geodesics. Faint dashes pass behind the surface.",
+        "loops": [
+          {
+            "label": "Around the tube",
+            "winding": [0, 1],
+            "offset": [0.9, 0],
+            "color": "#91f3da"
+          },
+          {
+            "label": "Around the hole",
+            "winding": [1, 0],
+            "offset": [0.9, 1.5707963267948966],
+            "color": "#ffd080"
+          },
+          {
+            "label": "Around both",
+            "winding": [1, 1],
+            "offset": [0.9, 0.55],
+            "color": "#a9b9ff"
+          },
+          {
+            "label": "A longer loop",
+            "winding": [2, 1],
+            "offset": [0.9, 0.3],
+            "color": "#f68ba8"
+          }
+        ],
+        "id": "surface-loops",
+        "pdf": {
+          "count": 4,
+          "frames": [
+            {
+              "id": "tube-loop",
+              "atMs": 4100
+            },
+            {
+              "id": "hole-loop",
+              "atMs": 8300
+            },
+            {
+              "id": "both-directions",
+              "atMs": 12500
+            },
+            {
+              "id": "length-limit",
+              "final": true
+            }
+          ]
+        }
+      },
+      "timing": "1 minute",
+      "note": "The repeating animation introduces simple loops and a length bound. Each of the first three sample loops closes without crossing itself on the torus; loops may cross one another. The fourth path reaches L before closing. Lengths are measured along this illustrative torus in arbitrary units, not in the screen projection. Dashed sections are hidden behind the surface. These four examples are not an exhaustive count, and the torus paths are not claimed to be geodesics. Mirzakhani's counting theorem concerns simple closed geodesics (locally straight closed paths) on hyperbolic surfaces; a closed hyperbolic surface has genus at least two. The torus only supplies visual intuition for loops and length. Motion repeats while the slide is visible; static views show all three completed loops and the rejected partial path."
+    },
+    {
+      "visualMode": "legacy",
+      "title": "Slow mathematics\ncan travel far",
+      "kicker": "MIRZAKHANI · THE LEGACY",
+      "body": "She described research as getting lost in a jungle and using every clue.",
+      "milestones": [
+        {
+          "label": "2014",
+          "detail": "First woman awarded the Fields Medal"
+        },
+        {
+          "label": "Invitation",
+          "detail": "Stay with a problem long enough to see its landscape"
+        }
+      ],
+      "caption": "Beauty often appears after the confusion.",
+      "timing": "1 minute",
+      "note": "Let students hear that uncertainty and long exploration are part of expert mathematics, not evidence that they do not belong."
+    }
+  ],
+  "sources": [
+    "https://news.stanford.edu/stories/2017/07/maryam-mirzakhani-stanford-mathematician-and-fields-medal-winner-dies",
+    "https://www.mathunion.org/imu-awards/fields-medal/fields-medals-2014",
+    "https://www.mathunion.org/fileadmin/IMU/Prizes/Fields/2014/news_release_mirzakhani.pdf"
+  ]
+}

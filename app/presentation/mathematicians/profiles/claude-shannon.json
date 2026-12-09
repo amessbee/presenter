@@ -1,0 +1,76 @@
+{
+  "id": "claude-shannon",
+  "name": "Claude Shannon",
+  "lifespan": "1916-2001",
+  "region": "United States",
+  "summary": "He measured information and connected logic to circuits.",
+  "motif": "H(X)",
+  "artwork": {
+    "image": "/mathematicians/claude-shannon/diptych.png",
+    "portraitAlt": "AI illustrated abstract digital portrait of Claude Shannon built from bits and signal waves.",
+    "sceneAlt": "Abstract digital unicycle, juggling balls, switching circuit, and noisy communication channel."
+  },
+  "slides": [
+    {
+      "visualMode": "portrait",
+      "title": "Claude\nShannon",
+      "kicker": "MINDS BEHIND THE MATHEMATICS",
+      "body": "1916-2001 · United States",
+      "caption": "He asked how much information a message contains.",
+      "timing": "1 minute",
+      "note": "Introduce Shannon through information theory and his earlier application of Boolean algebra to switching circuits."
+    },
+    {
+      "visualMode": "scene",
+      "title": "Juggle ideas - \nand objects",
+      "kicker": "SHANNON · THE PERSON",
+      "body": "At Bell Labs he built playful machines, juggled, and rode a unicycle.",
+      "milestones": [
+        {
+          "label": "Play",
+          "detail": "A way to test surprising questions"
+        },
+        {
+          "label": "Rigour",
+          "detail": "Turn the good questions into mathematics"
+        }
+      ],
+      "caption": "Serious thinking can have a sense of play.",
+      "timing": "1 minute",
+      "note": "Use the well-documented juggling and gadget-building as the human moment. Do not imply that play replaced sustained work. Anecdote: Bell Labs colleagues remembered Shannon riding a unicycle through the halls while juggling three balls; he also built an early chess-playing machine."
+    },
+    {
+      "visualMode": "idea",
+      "title": "Measure surprise\nin bits",
+      "kicker": "SHANNON · THE IDEA",
+      "body": "Rare messages carry more information than predictable ones.",
+      "formula": "H(X) = −Σ p(x) log₂ p(x)",
+      "caption": "Uncertainty becomes measurable.",
+      "timing": "1 minute",
+      "note": "Compare a fair coin with a coin that nearly always lands heads. The fair result carries more average uncertainty."
+    },
+    {
+      "visualMode": "legacy",
+      "title": "Reliable messages\nthrough noisy worlds",
+      "kicker": "SHANNON · THE LEGACY",
+      "body": "Coding can approach a channel's limit while correcting errors.",
+      "milestones": [
+        {
+          "label": "Bit",
+          "detail": "A unit of information"
+        },
+        {
+          "label": "Channel",
+          "detail": "A mathematical model of communication"
+        }
+      ],
+      "caption": "Every digital message inherits this abstraction.",
+      "timing": "1 minute",
+      "note": "Connect phones and networks to the theory while crediting the many engineers and researchers who built real systems."
+    }
+  ],
+  "sources": [
+    "https://news.mit.edu/2001/shannon",
+    "https://www.nokia.com/bell-labs/about/dennis-m-ritchie/shannon.html"
+  ]
+}

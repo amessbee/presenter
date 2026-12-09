@@ -1,0 +1,151 @@
+/* Course feedback slide: a hotkey overlay that covers, but never replaces, a slide. */
+.course-feedback-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+}
+
+.course-feedback-slide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 30cqw;
+  gap: 5cqw;
+  align-items: center;
+  padding: 5% 7% 9%;
+  background:
+    radial-gradient(circle at 104% -6%, var(--yellow) 0 15%, transparent 15.2%),
+    radial-gradient(circle at -4% 112%, var(--blue) 0 9%, transparent 9.2%),
+    var(--paper);
+}
+
+.course-feedback-copy h1 {
+  margin: 0.55cqw 0 1.2cqw;
+  font-size: 4.25cqw;
+  letter-spacing: -0.055em;
+  line-height: 1.02;
+}
+
+.course-feedback-body {
+  margin: 0 0 1.6cqw;
+  font-size: 1.75cqw;
+  line-height: 1.3;
+}
+
+.course-feedback-steps {
+  display: grid;
+  gap: 0.8cqw;
+  margin: 0 0 1.8cqw;
+  padding: 0;
+  list-style: none;
+}
+
+.course-feedback-steps li {
+  display: grid;
+  grid-template-columns: 3cqw 1fr;
+  align-items: baseline;
+  gap: 0.85cqw;
+  padding-bottom: 0.8cqw;
+  border-bottom: 0.11cqw solid var(--line);
+}
+
+.course-feedback-steps li > span {
+  color: var(--coral);
+  font-size: 1.1cqw;
+  font-weight: 950;
+  letter-spacing: 0.06em;
+}
+
+.course-feedback-steps p {
+  margin: 0;
+  font-size: 1.6cqw;
+  font-weight: 760;
+  line-height: 1.2;
+}
+
+.course-feedback-link {
+  color: var(--blue);
+  font-size: 2.3cqw;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.course-feedback-side {
+  display: grid;
+  gap: 1.6cqw;
+  justify-items: center;
+}
+
+.course-feedback-qr {
+  display: grid;
+  gap: 0.8cqw;
+  justify-items: center;
+  margin: 0;
+}
+
+/* Scanners need dark modules on light ground, whatever the theme. */
+.course-feedback-qr .qr-code {
+  display: block;
+  width: 24cqw;
+  height: 24cqw;
+  border-radius: 1.2cqw;
+  background: #fff;
+  box-shadow: 0 1.2cqw 3cqw color-mix(in srgb, var(--ink) 16%, transparent);
+}
+
+/* The inverted-colors mode filters the whole stage; undo it for the code. */
+.presentation-shell.colors-inverted .course-feedback-qr .qr-code {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+.course-feedback-qr figcaption {
+  color: var(--muted);
+  font-size: 1.2cqw;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* A button: clicking the clock restarts the countdown. */
+.course-feedback-clock {
+  display: grid;
+  justify-items: center;
+  min-width: 24cqw;
+  padding: 0.9cqw 1.6cqw 1.1cqw;
+  border: 0.18cqw solid var(--line);
+  border-radius: 1.2cqw;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.course-feedback-clock:hover,
+.course-feedback-clock:focus-visible {
+  border-color: var(--blue);
+  outline: none;
+}
+
+.course-feedback-clock span {
+  color: var(--muted);
+  font-size: 1.1cqw;
+  font-weight: 850;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.course-feedback-clock output {
+  font-size: 5.2cqw;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.course-feedback-clock[data-finished="true"] {
+  border-color: var(--coral);
+}
+
+.course-feedback-clock[data-finished="true"] span,
+.course-feedback-clock[data-finished="true"] output {
+  color: var(--coral);
+}

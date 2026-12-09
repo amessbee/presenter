@@ -1,0 +1,153 @@
+.relation-panels {
+  height: 100%;
+  display: grid;
+  gap: 1.2cqw;
+  padding: 0.8cqw;
+  background: transparent;
+  color: var(--ink);
+  border-radius: 1cqw;
+}
+.relation-panels.is-hidden {
+  visibility: hidden;
+}
+.relation-panel {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+.relation-panel h2 {
+  margin: 0;
+  font-size: 1.4cqw;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.relation-panel > p {
+  font-size: 1.15cqw;
+  line-height: 1.35;
+  margin: 0;
+  color: var(--muted);
+}
+.relation-panel-graph {
+  flex: 1;
+  min-height: 0;
+}
+.relation-panel-graph-static {
+  display: grid;
+  place-items: center;
+}
+.relation-panel svg {
+  width: 100%;
+  max-height: 100%;
+  overflow: visible;
+}
+.relation-panel-edge {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 3;
+}
+.relation-panel-edge.implied {
+  stroke: #bf792b;
+  stroke-dasharray: 8 6;
+}
+.relation-panel-edge.accent {
+  stroke: #168373;
+  stroke-width: 4;
+}
+.relation-panel-node circle {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.relation-panel-node.highlighted circle {
+  fill: var(--pale-blue);
+  stroke: #168373;
+}
+.relation-panel-node-label,
+.relation-panel-annotation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--ink);
+  font-size: 24px;
+  white-space: nowrap;
+}
+.relation-panel-annotation {
+  font-size: 21px;
+  color: var(--muted);
+}
+.proof-custom-figure .proof-figure {
+  inset: 25% 5% 17% 55%;
+  overflow: visible;
+}
+.proof-custom-figure.proof-large-figure .proof-figure {
+  inset: 23% 3% 13% 54%;
+}
+.proof-custom-figure .proof-body {
+  inset: 25% 48% 17% 6%;
+  gap: 1cqw;
+}
+.proof-custom-figure .proof-intro {
+  font-size: 1.7cqw;
+}
+.proof-custom-figure .proof-beats {
+  grid-template-columns: 1fr;
+  gap: 1.1cqw;
+}
+.proof-custom-figure .proof-beats section {
+  border-top: 0;
+  border-left: 0.2cqw solid var(--blue);
+  padding: 0 0 0 1cqw;
+}
+.proof-custom-figure .proof-beats h2 {
+  font-size: 1.25cqw;
+}
+.proof-custom-figure .proof-beats .proof-formula {
+  font-size: 1.65cqw;
+}
+.proof-custom-figure .proof-beats section > p:not(.proof-formula) {
+  font-size: 1.4cqw;
+}
+.proof-custom-figure .proof-question > div > p {
+  font-size: 1.6cqw;
+}
+.proof-custom-figure .proof-question-answer p {
+  font-size: 1.4cqw;
+}
+.stage:has(.proof-custom-figure) .theme-doodles {
+  display: none;
+}
+.proof-art-figure {
+  position: absolute;
+  z-index: 2;
+  inset: 17% 5% 15% 57%;
+  margin: 0;
+}
+.proof-art-custom-figure > img {
+  display: none;
+}
+.proof-art-custom-figure .proof-art-copy {
+  width: 48%;
+}
+.proof-art-custom-figure .proof-art-copy h1 {
+  font-size: 5.2cqw;
+}
+.stage:has(.proof-art-custom-figure) .theme-doodles {
+  display: none;
+}
+
+.proof-art-hero.proof-art-custom-figure .proof-art-figure {
+  bottom: 28%;
+}
+
+.proof-custom-figure .proof-body > .proof-formula {
+  font-size: 1.85cqw;
+}
+
+.proof-custom-figure.proof-image-banner .proof-figure {
+  inset: 23% 8% 30%;
+}
+.proof-custom-figure.proof-image-banner .proof-body {
+  inset: 74% 7% 8%;
+}

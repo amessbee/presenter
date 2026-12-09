@@ -1,0 +1,77 @@
+{
+  "id": "edsger-dijkstra",
+  "name": "Edsger W. Dijkstra",
+  "lifespan": "1930-2002",
+  "region": "Netherlands · United States",
+  "summary": "He made clarity a design principle for algorithms and programs.",
+  "motif": "dist[v]",
+  "artwork": {
+    "image": "/mathematicians/edsger-dijkstra/diptych.png",
+    "portraitAlt": "AI illustrated abstract digital portrait of Edsger Dijkstra with a shortest-path network.",
+    "sceneAlt": "Abstract digital fountain pen, handwritten EWD manuscript, and glowing weighted graph."
+  },
+  "slides": [
+    {
+      "visualMode": "portrait",
+      "title": "Edsger\nDijkstra",
+      "kicker": "MINDS BEHIND THE MATHEMATICS",
+      "body": "1930-2002 · Netherlands / United States",
+      "caption": "He treated programming as a branch of mathematical reasoning.",
+      "timing": "1 minute",
+      "note": "Introduce Dijkstra through shortest paths, concurrency, program correctness, and disciplined exposition."
+    },
+    {
+      "visualMode": "scene",
+      "title": "A fountain pen\nagainst confusion",
+      "kicker": "DIJKSTRA · THE PERSON",
+      "body": "He circulated hundreds of carefully handwritten EWD memos.",
+      "milestones": [
+        {
+          "label": "Tool",
+          "detail": "Fountain pen"
+        },
+        {
+          "label": "Audience",
+          "detail": "Colleagues around the world"
+        }
+      ],
+      "caption": "Clear thinking was worth rewriting by hand.",
+      "timing": "1 minute",
+      "note": "The EWD archive preserves his manuscripts. Use this as a prompt about writing as part of problem solving. Anecdote: Dijkstra recalled designing the shortest-path algorithm in about twenty minutes over coffee on an Amsterdam café terrace while shopping with his fiancée."
+    },
+    {
+      "visualMode": "idea",
+      "title": "Grow the nearest\nknown frontier",
+      "kicker": "DIJKSTRA · THE IDEA",
+      "body": "Repeatedly settle the closest unvisited vertex.",
+      "formula": "dist[v] ← min(dist[v], dist[u] + w(u,v))",
+      "caption": "A greedy local choice produces global shortest paths when weights are nonnegative.",
+      "timing": "1 minute",
+      "note": "Trace one relaxation step. Name the condition on edge weights."
+    },
+    {
+      "visualMode": "legacy",
+      "title": "Simplicity is\nhard work",
+      "kicker": "DIJKSTRA · THE LEGACY",
+      "body": "He argued that programs should be designed so people can reason about them.",
+      "milestones": [
+        {
+          "label": "Algorithm",
+          "detail": "Make the invariant visible"
+        },
+        {
+          "label": "Program",
+          "detail": "Make correctness explainable"
+        }
+      ],
+      "caption": "Elegance is compressed understanding.",
+      "timing": "1 minute",
+      "note": "Connect his style to proofs, readable code, and the discipline of stating invariants."
+    }
+  ],
+  "sources": [
+    "https://www.cs.utexas.edu/~EWD/",
+    "https://amturing.acm.org/award_winners/dijkstra_1053701.cfm",
+    "https://conservancy.umn.edu/bitstreams/7a97387c-e045-4647-925c-d6d94a312f6e/download"
+  ]
+}

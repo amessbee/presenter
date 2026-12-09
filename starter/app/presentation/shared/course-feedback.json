@@ -1,0 +1,22 @@
+{
+  "kicker": "COURSE FEEDBACK \u00b7 TAKE 5 MINUTES NOW",
+  "title": "Tell us how the course went.",
+  "body": "Your feedback shapes how this course is taught next time. Please fill in the course evaluation form now.",
+  "steps": [
+    "Scan the QR code or type the address below.",
+    "Select this course in the evaluation form.",
+    "Specific comments help most: what worked, and what should change?"
+  ],
+  "url": "https://evaluation.lums.edu.pk/",
+  "urlLabel": "evaluation.lums.edu.pk",
+  "qrCaption": "Scan to open the form",
+  "minutes": 5,
+  "clockLabel": "Time remaining",
+  "finishedLabel": "Time's up. Thank you!",
+  "restartLabel": "Click to restart the clock",
+  "footer": [
+    "",
+    "",
+    "COURSE FEEDBACK"
+  ]
+}

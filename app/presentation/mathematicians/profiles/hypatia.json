@@ -1,0 +1,77 @@
+{
+  "id": "hypatia",
+  "name": "Hypatia",
+  "lifespan": "c. 355-415",
+  "region": "Alexandria, Egypt",
+  "woman": true,
+  "summary": "She made mathematics a public act of teaching.",
+  "motif": "◯ / △",
+  "artwork": {
+    "image": "/mathematicians/hypatia/diptych.png",
+    "portraitAlt": "AI illustrated abstract digital portrait of Hypatia beside geometric constellations.",
+    "sceneAlt": "Abstract digital scene of an Alexandrian teaching circle, diagrams, and an astrolabe."
+  },
+  "slides": [
+    {
+      "visualMode": "portrait",
+      "title": "Hypatia",
+      "kicker": "MINDS BEHIND THE MATHEMATICS",
+      "body": "c. 355-415 · Alexandria",
+      "caption": "A mathematician whose classroom became legendary.",
+      "timing": "1 minute",
+      "note": "Introduce Hypatia as a mathematician, astronomer, philosopher, and influential public teacher in Alexandria."
+    },
+    {
+      "visualMode": "scene",
+      "title": "Knowledge\nin public",
+      "kicker": "HYPATIA · THE PERSON",
+      "body": "Students travelled to learn from her.",
+      "milestones": [
+        {
+          "label": "Teach",
+          "detail": "Explain difficult ideas clearly"
+        },
+        {
+          "label": "Write",
+          "detail": "Preserve and improve mathematical texts"
+        }
+      ],
+      "caption": "A classroom can carry ideas across centuries.",
+      "timing": "1 minute",
+      "note": "Her teaching and commentaries helped mathematical works circulate. Anecdote: Her former student Synesius, later a bishop, still wrote asking her technical advice about constructing an astrolabe and a hydroscope."
+    },
+    {
+      "visualMode": "idea",
+      "title": "Make hard ideas\nworkable",
+      "kicker": "HYPATIA · THE WORK",
+      "body": "Commentaries guided readers through conics and equations.",
+      "formula": "x² + y² = r²",
+      "caption": "A good explanation is itself a contribution.",
+      "timing": "1 minute",
+      "note": "Use the circle as an accessible conic. Explain that commentary can reconstruct arguments, correct copies, and make advanced work teachable."
+    },
+    {
+      "visualMode": "legacy",
+      "title": "A voice that\nstill reaches us",
+      "kicker": "HYPATIA · THE LEGACY",
+      "body": "Her life shows how much mathematics depends on communities of learning.",
+      "milestones": [
+        {
+          "label": "Human detail",
+          "detail": "A former student asked her how to build an astrolabe"
+        },
+        {
+          "label": "Question",
+          "detail": "Whose teaching opened mathematics for you?"
+        }
+      ],
+      "caption": "Teaching leaves mathematical descendants.",
+      "timing": "1 minute",
+      "note": "The astrolabe request comes from surviving correspondence. Keep the focus on her intellectual life rather than sensationalising her death."
+    }
+  ],
+  "sources": [
+    "https://mathshistory.st-andrews.ac.uk/Biographies/Hypatia/",
+    "https://www.britannica.com/biography/Hypatia"
+  ]
+}

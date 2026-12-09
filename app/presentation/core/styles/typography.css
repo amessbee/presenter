@@ -1,0 +1,161 @@
+.slide h1,
+.slide h2,
+.slide p {
+  margin-top: 0;
+}
+.slide-header {
+  position: absolute;
+  z-index: 3;
+  top: 5.8%;
+  left: 4.2%;
+  right: 4.2%;
+}
+.slide-header .kicker {
+  margin-bottom: 1.2cqw;
+}
+.slide-header h1 {
+  margin: 0;
+  max-width: 95%;
+  font-size: 4.25cqw;
+  line-height: 1.01;
+  letter-spacing: -0.045em;
+}
+.kicker {
+  margin: 0;
+  color: var(--blue);
+  font-size: 1.48cqw;
+  font-weight: 800;
+  letter-spacing: 0.025em;
+}
+.kicker.coral,
+.coral-text {
+  color: var(--coral);
+}
+.kicker.yellow,
+.yellow {
+  color: var(--yellow);
+}
+.blue-text {
+  color: var(--blue);
+}
+.light {
+  color: white;
+}
+.subtle {
+  color: var(--muted);
+}
+.display {
+  margin: 0;
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.052em;
+}
+.display.huge {
+  font-size: 6.1cqw;
+}
+.display.big {
+  font-size: 4.7cqw;
+}
+.display.medium {
+  font-size: 4cqw;
+}
+.under-title {
+  position: absolute;
+  left: 4.2%;
+  top: 20%;
+  color: var(--muted);
+  font-size: 1.7cqw;
+}
+.bottom-thought {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 10%;
+  margin: 0;
+  color: var(--muted);
+  text-align: center;
+  font-size: max(var(--exercise-text-floor, 0cqw), 1.75cqw);
+  font-style: italic;
+  line-height: 1.25;
+}
+.center-callout {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 10%;
+  margin: 0;
+  text-align: center;
+  font-size: 2.7cqw;
+  font-weight: 800;
+}
+.eyebrow {
+  font-size: 1.4cqw;
+  font-weight: 800;
+}
+.slide-footer {
+  position: absolute;
+  left: 4.2%;
+  right: 4.2%;
+  bottom: 3.2%;
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 1.05cqw;
+  font-weight: 800;
+}
+.slide-footer a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.slide-footer-reference {
+  display: block;
+  margin-top: 0.2em;
+  font-weight: 600;
+}
+.slide-footer a:hover,
+.slide-footer a:focus-visible {
+  text-decoration-thickness: 0.15em;
+}
+.slide-joke {
+  position: absolute;
+  z-index: 5;
+  right: 7%;
+  bottom: 6.7%;
+  left: 7%;
+  margin: 0;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 1.05cqw;
+  font-style: italic;
+  line-height: 1.2;
+  text-align: left;
+}
+.footer-name {
+  font-size: 0.78cqw;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  opacity: 0.65;
+}
+
+/* A quiet presenter cue; the separate print deck retains the authored footer. */
+.stage[data-exercise-next="true"] .slide-footer .footer-name {
+  color: var(--coral);
+  opacity: 1;
+}
+.presentation-shell {
+  --exercise-title-color: #c62828;
+}
+.presentation-shell:is(
+  [data-theme="deep-blue"],
+  [data-theme="spacetime"],
+  [data-theme="sunset"],
+  [data-theme="dawn"]
+) {
+  --exercise-title-color: #ff7777;
+}
+/* Semantic exercise styling applies to every layout and to the print renderer.
+   Keep this independent of palette controls, which can recolor --red itself. */
+.presentation-shell :is(.stage, .print-slide)[data-slide-kind="exercise"] h1,
+.presentation-shell :is(.stage, .print-slide)[data-slide-kind="exercise"] h1 * {
+  color: var(--exercise-title-color) !important;
+}

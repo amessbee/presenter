@@ -1,0 +1,69 @@
+.authored-slide-style {
+  width: 100%;
+  height: 100%;
+}
+.authored-slide-style[style*="--authored-title-size"] h1 {
+  font-size: var(--authored-title-size) !important;
+}
+.authored-slide-style[style*="--authored-title-color"] h1 {
+  color: var(--authored-title-color) !important;
+}
+.authored-slide-style[style*="--authored-title-align"] h1 {
+  text-align: var(--authored-title-align) !important;
+}
+.authored-slide-style[style*="--authored-title-weight"] h1 {
+  font-weight: var(--authored-title-weight) !important;
+}
+.authored-slide-style[style*="--authored-title-italic"] h1 {
+  font-style: var(--authored-title-italic) !important;
+}
+.authored-slide-style[style*="--authored-body-size"]
+  :is(
+    .proof-intro,
+    .graph-cover-question,
+    .math-intro,
+    .slide-body p,
+    .proof-question > div > p
+  ) {
+  font-size: var(--authored-body-size) !important;
+}
+.authored-slide-style[style*="--authored-body-color"]
+  :is(
+    .proof-intro,
+    .graph-cover-question,
+    .math-intro,
+    .slide-body p,
+    .proof-question > div > p
+  ) {
+  color: var(--authored-body-color) !important;
+}
+.authored-slide-style[style*="--authored-body-align"]
+  :is(
+    .proof-intro,
+    .graph-cover-question,
+    .math-intro,
+    .slide-body p,
+    .proof-question > div > p
+  ) {
+  text-align: var(--authored-body-align) !important;
+}
+.authored-slide-style[style*="--authored-body-weight"]
+  :is(
+    .proof-intro,
+    .graph-cover-question,
+    .math-intro,
+    .slide-body p,
+    .proof-question > div > p
+  ) {
+  font-weight: var(--authored-body-weight) !important;
+}
+.authored-slide-style[style*="--authored-body-italic"]
+  :is(
+    .proof-intro,
+    .graph-cover-question,
+    .math-intro,
+    .slide-body p,
+    .proof-question > div > p
+  ) {
+  font-style: var(--authored-body-italic) !important;
+}

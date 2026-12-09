@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 350" width="250" height="350" role="img" aria-label="queen of hearts">
+<title>queen of hearts</title>
+<rect x="2" y="2" width="246" height="346" rx="16" fill="#ffffff" stroke="#8f98a3" stroke-width="3"/>
+<g fill="#c62f3a">
+<g><text x="27" y="52" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="40">Q</text><g transform="translate(27 76) translate(-12 -12) scale(0.24)"><path d="M50 94C20 72 0 52 0 30C0 12 13 2 27 2C38 2 46 9 50 19C54 9 62 2 73 2C87 2 100 12 100 30C100 52 80 72 50 94Z"/></g></g>
+<g transform="rotate(180 125 175)"><g><text x="27" y="52" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="40">Q</text><g transform="translate(27 76) translate(-12 -12) scale(0.24)"><path d="M50 94C20 72 0 52 0 30C0 12 13 2 27 2C38 2 46 9 50 19C54 9 62 2 73 2C87 2 100 12 100 30C100 52 80 72 50 94Z"/></g></g></g>
+<rect x="52" y="56" width="146" height="238" rx="8" fill="#fbecec" stroke="#c62f3a" stroke-width="3"/><rect x="60" y="64" width="130" height="222" rx="5" fill="none" stroke="#c62f3a" stroke-width="1.5" opacity="0.6"/><path d="M60 175H190" stroke="#c62f3a" stroke-width="1.5" opacity="0.6"/><text x="132" y="150" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="70">Q</text><text x="132" y="150" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="70" transform="rotate(180 125 175)">Q</text><g transform="translate(79 86) translate(-13 -13) scale(0.26)"><path d="M50 94C20 72 0 52 0 30C0 12 13 2 27 2C38 2 46 9 50 19C54 9 62 2 73 2C87 2 100 12 100 30C100 52 80 72 50 94Z"/></g><g transform="translate(171 264) rotate(180) translate(-13 -13) scale(0.26)"><path d="M50 94C20 72 0 52 0 30C0 12 13 2 27 2C38 2 46 9 50 19C54 9 62 2 73 2C87 2 100 12 100 30C100 52 80 72 50 94Z"/></g>
+</g>
+</svg>

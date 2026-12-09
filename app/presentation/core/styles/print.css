@@ -1,0 +1,102 @@
+@page {
+  size: 13.333333in 7.5in;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body,
+  body:has(.presentation-shell) {
+    width: 13.333333in;
+    min-height: 7.5in;
+    overflow: visible;
+    background: white;
+  }
+  .presentation-shell {
+    display: block;
+    width: 13.333333in;
+    min-height: 7.5in;
+    padding: 0;
+    background: white;
+  }
+  .presentation-shell > :not(.print-deck) {
+    display: none !important;
+  }
+  .print-deck {
+    display: block;
+  }
+  .print-slide {
+    width: 13.333333in;
+    height: 7.5in;
+    overflow: hidden;
+    break-after: page;
+    container-type: inline-size;
+  }
+  .print-slide:last-child {
+    break-after: auto;
+  }
+  .print-notes-page {
+    position: relative;
+  }
+  .print-notes-page .annotation-layer {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .print-notes-page .blank-notes-slide > header > span {
+    display: none;
+  }
+  .print-slide .slide-motion,
+  .print-slide .slide {
+    width: 100%;
+    height: 100%;
+  }
+  .print-slide .slide {
+    box-shadow: none;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .print-deck *,
+  .print-deck *::before,
+  .print-deck *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  .print-deck .graph-lines line,
+  .print-deck .graph-lines polyline,
+  .print-deck .graph-lines polygon {
+    stroke-dashoffset: 0 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+  .graph-lines line,
+  .graph-lines polyline,
+  .graph-lines polygon {
+    stroke-dashoffset: 0 !important;
+  }
+}
+
+/* Raise the established 16.32pt exercise floor by 4pt on a 960pt slide. */
+:is(
+  .lecture-one-exercise-slide,
+  .lecture-two-exercise-slide,
+  .lecture-three-exercise-slide
+) {
+  --exercise-text-floor: 2.116667cqw;
+}
+.slide-footer,
+.kicker,
+.slide-joke,
+.lecture-three-joke {
+  --exercise-text-floor: 0cqw;
+}
+.lecture-one-exercise-slide .bottom-thought {
+  font-size: 2.166667cqw;
+}

@@ -1,0 +1,76 @@
+{
+  "id": "al-khwarizmi",
+  "name": "Muhammad ibn Musa al-Khwarizmi",
+  "lifespan": "c. 780-850",
+  "region": "Khwarazm · Baghdad",
+  "summary": "His name and work helped give us algebra and algorithms.",
+  "motif": "step → step",
+  "artwork": {
+    "image": "/mathematicians/al-khwarizmi/diptych.png",
+    "portraitAlt": "AI imagined abstract digital portrait of al-Khwarizmi with geometric manuscript patterns.",
+    "sceneAlt": "Abstract digital House of Wisdom, maps, equations, and ordered computational steps."
+  },
+  "slides": [
+    {
+      "visualMode": "portrait",
+      "title": "Al-Khwarizmi",
+      "kicker": "MINDS BEHIND THE MATHEMATICS",
+      "body": "c. 780-850 · Khwarazm / Baghdad",
+      "caption": "His name became a word we use every day: algorithm.",
+      "timing": "1 minute",
+      "note": "No reliable portrait survives; this is AI imagined. Place him in the multilingual scholarly world of Abbasid Baghdad."
+    },
+    {
+      "visualMode": "scene",
+      "title": "A library where\nworlds met",
+      "kicker": "AL-KHWARIZMI · THE PERSON",
+      "body": "He worked in Baghdad's scholarly culture of translation, astronomy, geography, and calculation.",
+      "milestones": [
+        {
+          "label": "Gather",
+          "detail": "Greek, Indian, Persian, and other knowledge"
+        },
+        {
+          "label": "Create",
+          "detail": "New methods for practical problems"
+        }
+      ],
+      "caption": "Mathematics grows when ideas travel.",
+      "timing": "1 minute",
+      "note": "Avoid the simplistic claim that one building or one person ‘invented' all of algebra. Emphasise transmission and synthesis. Anecdote in language: His name reached Latin as ‘Algoritmi', giving us algorithm, while al-jabr in his book's title gave us algebra."
+    },
+    {
+      "visualMode": "idea",
+      "title": "Restore and\nbalance",
+      "kicker": "AL-KHWARIZMI · THE IDEA",
+      "body": "Systematic operations solve families of equations.",
+      "formula": "x² + 10x = 39",
+      "caption": "Al-jabr named a method before algebra became symbolic.",
+      "timing": "1 minute",
+      "note": "His algebra was rhetorical rather than our modern symbols. Solve or complete the square conceptually."
+    },
+    {
+      "visualMode": "legacy",
+      "title": "A name becomes\na process",
+      "kicker": "AL-KHWARIZMI · THE LEGACY",
+      "body": "Latin forms of his name became algorism, then algorithm.",
+      "milestones": [
+        {
+          "label": "Al-jabr",
+          "detail": "Gives us ‘algebra'"
+        },
+        {
+          "label": "Al-Khwarizmi",
+          "detail": "Gives us ‘algorithm'"
+        }
+      ],
+      "caption": "Two everyday words carry a scholar's long journey.",
+      "timing": "1 minute",
+      "note": "This is the memorable human-language moment: students already say his mathematical legacy whenever they say algorithm."
+    }
+  ],
+  "sources": [
+    "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/",
+    "https://www.britannica.com/biography/al-Khwarizmi"
+  ]
+}

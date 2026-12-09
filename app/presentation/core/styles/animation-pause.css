@@ -1,0 +1,5 @@
+/* No visible pause affordance: the figure itself is the click target. */
+.stage [data-animation-paused="true"],
+.stage [data-animation-paused="true"] * {
+  animation-play-state: paused !important;
+}

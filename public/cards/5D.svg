@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 350" width="250" height="350" role="img" aria-label="5 of diamonds">
+<title>5 of diamonds</title>
+<rect x="2" y="2" width="246" height="346" rx="16" fill="#ffffff" stroke="#8f98a3" stroke-width="3"/>
+<g fill="#c62f3a">
+<g><text x="27" y="52" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="40">5</text><g transform="translate(27 76) translate(-12 -12) scale(0.24)"><path d="M50 0L88 50L50 100L12 50Z"/></g></g>
+<g transform="rotate(180 125 175)"><g><text x="27" y="52" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="40">5</text><g transform="translate(27 76) translate(-12 -12) scale(0.24)"><path d="M50 0L88 50L50 100L12 50Z"/></g></g></g>
+<g transform="translate(80 80) translate(-23 -23) scale(0.46)"><path d="M50 0L88 50L50 100L12 50Z"/></g><g transform="translate(170 80) translate(-23 -23) scale(0.46)"><path d="M50 0L88 50L50 100L12 50Z"/></g><g transform="translate(125 175) translate(-23 -23) scale(0.46)"><path d="M50 0L88 50L50 100L12 50Z"/></g><g transform="translate(80 270) rotate(180) translate(-23 -23) scale(0.46)"><path d="M50 0L88 50L50 100L12 50Z"/></g><g transform="translate(170 270) rotate(180) translate(-23 -23) scale(0.46)"><path d="M50 0L88 50L50 100L12 50Z"/></g>
+</g>
+</svg>

@@ -1,0 +1,473 @@
+/* Graph-unit art direction. Shared controls, fitting, and print stay intact. */
+.graph-deck-theme {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  color: var(--ink);
+}
+.graph-deck-theme .slide {
+  background: var(--paper);
+}
+.graph-deck-theme .proof-slide .proof-heading {
+  top: 4%;
+  left: 5.5%;
+  right: 5.5%;
+}
+.graph-deck-theme .proof-slide .proof-heading .kicker {
+  font-size: 0.95cqw;
+  letter-spacing: 0.13em;
+  color: var(--blue);
+  margin-bottom: 1cqw;
+}
+.graph-deck-theme .proof-slide .proof-heading h1 {
+  font-size: 3.6cqw;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+  padding-bottom: 0.25cqw;
+  max-width: 100%;
+}
+.graph-deck-theme .proof-slide .proof-body {
+  inset: 25% 6% 16%;
+  gap: 1.8cqw;
+}
+.graph-deck-theme .proof-slide.proof-illustrated .proof-body {
+  right: 59%;
+  gap: 1.35cqw;
+}
+.graph-deck-theme .proof-slide .proof-figure {
+  inset: 23% 4.5% 16% 45%;
+  padding: 1.2cqw 0.7cqw 0.5cqw;
+  border: 1px solid var(--line);
+  border-radius: 1.2cqw;
+  background: color-mix(in srgb, var(--blue) 3%, var(--paper));
+  overflow: visible;
+}
+.graph-deck-theme .proof-slide .proof-intro {
+  font-size: 1.85cqw;
+  line-height: 1.45;
+}
+.graph-deck-theme .proof-slide .proof-formula {
+  font-size: 2.3cqw;
+  line-height: 1.65;
+  color: var(--blue);
+  letter-spacing: 0;
+  font-weight: 500;
+}
+.graph-deck-theme .proof-slide.proof-illustrated .proof-formula {
+  font-size: 1.8cqw;
+}
+.graph-deck-theme .proof-slide .proof-caption {
+  left: 6%;
+  right: 6%;
+  bottom: 8.4%;
+  padding: 1cqw 0 0;
+  border-top: 1px solid var(--line);
+  font-size: 1.17cqw;
+  font-weight: 600;
+  text-align: left;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.graph-deck-theme .slide-footer {
+  left: 5.5%;
+  right: 5.5%;
+  font-size: 0.65cqw;
+}
+.graph-deck-theme .math-figure-captions {
+  min-height: 2.2cqw;
+  margin-top: 0.25cqw;
+  font-size: 1.15cqw;
+  line-height: 1.4;
+}
+.graph-deck-theme .construction-figure .scene-shape {
+  stroke-width: 2.7;
+}
+.graph-deck-theme .construction-figure .scene-edge {
+  stroke-width: 3.5;
+}
+.graph-deck-theme .proof-slide .proof-beats {
+  gap: 1.4cqw;
+}
+.graph-deck-theme .proof-slide .proof-beats section {
+  border-width: 0.18cqw;
+  padding-left: 1.1cqw;
+}
+.graph-deck-theme .proof-slide .proof-beats h2 {
+  font-size: 0.95cqw;
+  letter-spacing: 0.08em;
+  color: var(--blue);
+}
+.graph-deck-theme .proof-slide .proof-beats section > p:not(.proof-formula) {
+  font-size: 1.45cqw;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.graph-deck-theme .proof-slide .proof-beats .proof-formula {
+  font-size: 1.8cqw;
+}
+.graph-deck-theme-theorem .proof-slide .proof-figure {
+  inset: 26% 5% 18% 56%;
+}
+.graph-deck-theme-theorem .proof-slide .proof-body {
+  right: 49%;
+}
+.graph-deck-theme-theorem .proof-slide .proof-formula {
+  font-size: 2.35cqw;
+  padding: 1cqw 0;
+}
+.graph-deck-theme-theorem .proof-slide .proof-beats {
+  grid-template-columns: 1fr 1fr;
+}
+.graph-deck-theme-theorem .proof-slide .proof-beats section > p {
+  font-size: 1.25cqw;
+}
+.graph-deck-theme-statement .proof-slide .proof-body {
+  inset: 25% 9% 18%;
+}
+.graph-deck-theme-statement .proof-slide .proof-formula {
+  font-size: 4.6cqw;
+  margin: 0.5cqw 0 1cqw;
+}
+.graph-deck-theme-statement .proof-slide .proof-beats {
+  grid-template-columns: 1fr 1fr;
+  gap: 6cqw;
+}
+.graph-deck-theme-table .proof-slide .proof-body {
+  justify-content: center;
+  gap: 1.5cqw;
+}
+.graph-deck-theme-applications .proof-slide .proof-body {
+  inset: 25% 6% 16%;
+}
+.graph-deck-theme.graph-deck-theme-applications .proof-slide .proof-table td {
+  font-size: 1.35cqw;
+  padding: 0.7cqw 1cqw;
+}
+.graph-deck-theme .proof-slide .proof-table th {
+  font-size: 1cqw;
+  letter-spacing: 0.07em;
+  padding: 0.8cqw 1.2cqw;
+  color: var(--blue);
+  border-bottom: 0.16cqw solid var(--blue);
+}
+.graph-deck-theme .proof-slide .proof-table td {
+  font-size: 1.85cqw;
+  padding: 1.05cqw 1.2cqw;
+}
+.graph-deck-theme .proof-slide .proof-table tbody tr:nth-child(odd) {
+  background: color-mix(in srgb, var(--blue) 4%, var(--paper));
+}
+.graph-deck-theme-comparison .proof-slide .proof-figure {
+  inset: 20% 7% 42%;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+.graph-deck-theme-comparison .proof-slide .proof-body {
+  inset: 60% 7% 15%;
+}
+.graph-deck-theme-comparison .proof-slide .proof-table td {
+  font-size: 1.3cqw;
+  padding: 0.35cqw 1cqw;
+}
+.graph-deck-theme-comparison .proof-slide .proof-table th {
+  font-size: 0.9cqw;
+  padding: 0.3cqw 1cqw;
+}
+.graph-deck-theme-matrix .proof-slide .proof-figure {
+  left: 40%;
+}
+.graph-deck-theme-matrix .proof-slide .proof-body {
+  right: 64%;
+}
+.graph-deck-theme-matrix .proof-slide .proof-intro {
+  font-size: 1.65cqw;
+}
+.graph-deck-theme-matrix .proof-slide .proof-formula {
+  font-size: 1.6cqw;
+}
+.graph-deck-theme .proof-exercise {
+  border-left: none;
+}
+.graph-deck-theme .proof-exercise .kicker {
+  color: var(--coral);
+}
+.graph-quiz-question .proof-slide,
+.graph-quiz-answer .proof-slide {
+  overflow: hidden;
+}
+.graph-quiz-question .proof-slide::before,
+.graph-quiz-answer .proof-slide::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 auto;
+  height: 0.7cqw;
+  background: linear-gradient(90deg, var(--coral), var(--yellow), var(--blue));
+}
+.graph-quiz-question .proof-slide::after,
+.graph-quiz-answer .proof-slide::after {
+  position: absolute;
+  z-index: 0;
+  right: 4%;
+  bottom: 10%;
+  color: color-mix(in srgb, var(--blue) 8%, transparent);
+  font-size: 15cqw;
+  font-weight: 900;
+  line-height: 1;
+  pointer-events: none;
+}
+.graph-quiz-question .proof-slide::after {
+  content: "?";
+}
+.graph-quiz-answer .proof-slide::after {
+  content: "ANSWER";
+  right: 3%;
+  bottom: 12%;
+  font-size: 5cqw;
+  letter-spacing: 0.08em;
+  transform: rotate(-8deg);
+}
+.graph-quiz-question .proof-heading,
+.graph-quiz-question .proof-body,
+.graph-quiz-question .proof-caption,
+.graph-quiz-answer .proof-heading,
+.graph-quiz-answer .proof-body,
+.graph-quiz-answer .proof-caption {
+  z-index: 1;
+}
+.graph-quiz-question .proof-heading .kicker,
+.graph-quiz-answer .proof-heading .kicker {
+  color: var(--coral);
+  font-weight: 800;
+}
+.graph-quiz-question .proof-heading h1 {
+  font-size: 4.15cqw;
+  max-width: 90%;
+}
+.graph-quiz-answer .proof-heading h1 {
+  color: var(--blue);
+}
+.graph-deck-theme-quiz-answer .proof-slide .proof-body {
+  inset: 24% 8% 17%;
+  justify-content: center;
+}
+.graph-deck-theme-quiz-answer .proof-slide .proof-intro {
+  font-size: 2.15cqw;
+  font-weight: 650;
+}
+.graph-deck-theme-quiz-answer .proof-slide .proof-formula {
+  font-size: 3.25cqw;
+  font-weight: 700;
+}
+.graph-deck-theme-quiz-answer .proof-slide .proof-beats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3cqw;
+}
+.graph-deck-theme .proof-slide .proof-questions {
+  gap: 2.8cqw;
+}
+.graph-deck-theme .proof-slide .proof-question {
+  position: relative;
+  display: block;
+  padding: 1.5cqw 1.8cqw;
+  border: 1px solid var(--line);
+  border-top: 0.25cqw solid var(--coral);
+  border-radius: 0 0 0.8cqw 0.8cqw;
+  background: color-mix(in srgb, var(--coral) 3%, var(--paper));
+}
+.graph-deck-theme .proof-slide .proof-question-number {
+  display: block;
+  font-size: 1cqw;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.8cqw;
+}
+.graph-deck-theme .proof-slide .proof-question > div > p {
+  font-size: 1.65cqw;
+  line-height: 1.45;
+  font-weight: 600;
+}
+.graph-deck-theme .proof-slide .proof-question-answer p {
+  margin-top: 1cqw;
+  font-size: 1.4cqw;
+  line-height: 1.45;
+  font-weight: 500;
+}
+.graph-deck-theme-exercise-wide .proof-slide .proof-body {
+  inset: 23% 6% 14%;
+}
+.graph-deck-theme-exercise-wide .proof-slide .proof-questions {
+  gap: 1.1cqw;
+}
+.graph-deck-theme-exercise-wide .proof-slide .proof-question {
+  padding: 0.8cqw 1.5cqw;
+  display: flex;
+}
+.graph-deck-theme-exercise-wide .proof-slide .proof-question-number {
+  padding-top: 0.2cqw;
+}
+.graph-deck-theme-exercise-wide .proof-slide .proof-question > div > p {
+  font-size: 1.4cqw;
+}
+.graph-deck-theme-exercise-wide .proof-slide .proof-question-answer p {
+  margin-top: 0.4cqw;
+  font-size: 1.25cqw;
+}
+.graph-deck-theme-exercise-diagram .proof-slide .proof-questions {
+  gap: 1cqw;
+}
+.graph-deck-theme-exercise-diagram .proof-slide .proof-question {
+  padding: 0.8cqw 1cqw;
+}
+.graph-deck-theme-exercise-diagram .proof-slide .proof-question > div > p {
+  font-size: 1.35cqw;
+}
+.graph-deck-theme-exercise-diagram .proof-slide .proof-question-answer p {
+  font-size: 1.15cqw;
+}
+.graph-deck-theme-exercise-diagram .proof-slide .proof-question-number {
+  margin-bottom: 0.4cqw;
+}
+.graph-deck-theme-poll .proof-slide .proof-body {
+  inset: 24% 6% 19%;
+  justify-content: space-between;
+}
+.graph-deck-theme-poll .proof-slide .proof-question {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.graph-deck-theme-poll .proof-slide .proof-question-number,
+.graph-deck-theme-poll .proof-slide .proof-question > div > p {
+  display: none;
+}
+.graph-poll-options {
+  position: absolute;
+  inset: 39% 6% auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5cqw;
+}
+.graph-poll-options > div {
+  border: 1px solid var(--line);
+  border-radius: 0.7cqw;
+  padding: 1.5cqw;
+  font-size: 1.5cqw;
+  background: var(--paper);
+}
+.graph-poll-options b {
+  display: block;
+  color: var(--coral);
+  margin-bottom: 1.2cqw;
+  font-size: 1.15cqw;
+}
+.graph-cover {
+  overflow: hidden;
+}
+.graph-cover-art {
+  position: absolute;
+  inset: 0 0 0 50%;
+  overflow: hidden;
+}
+.graph-cover-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 66% center;
+}
+.graph-cover-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--paper), transparent 25%);
+}
+.graph-cover-copy {
+  position: absolute;
+  inset: 10% 46% 13% 6%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.graph-cover-copy .kicker {
+  color: var(--blue);
+  font-size: 1cqw;
+  letter-spacing: 0.13em;
+}
+.graph-cover-copy h1 {
+  font-size: 6.2cqw;
+  line-height: 1.04;
+  letter-spacing: -0.065em;
+  margin: 1.6cqw 0;
+  white-space: pre-line;
+}
+.graph-cover-question {
+  font-size: 1.7cqw;
+  line-height: 1.4;
+  margin: 0 0 1cqw;
+}
+.graph-cover-formula {
+  color: var(--blue);
+  font-size: 2.5cqw;
+  margin: 0.3cqw 0 1.5cqw;
+}
+.graph-agenda {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: agenda;
+  display: grid;
+  gap: 0.85cqw;
+}
+.graph-agenda li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9cqw;
+  font-size: 1.15cqw;
+  line-height: 1.4;
+}
+.graph-agenda li::before {
+  counter-increment: agenda;
+  content: "0" counter(agenda);
+  color: var(--coral);
+  font-size: 0.85cqw;
+  font-weight: 700;
+}
+.graph-deck-theme .graph-cover .slide-footer {
+  background: var(--paper);
+  padding: 0.6cqw;
+  left: 5%;
+  right: 5%;
+  border-radius: 0.4cqw;
+}
+.graph-closing .graph-cover-copy {
+  right: 47%;
+  top: 8%;
+  bottom: 18%;
+}
+.graph-closing .graph-cover-copy h1 {
+  font-size: 4.6cqw;
+}
+.graph-closing-figure {
+  position: absolute;
+  inset: 23% 4% 21% 56%;
+  margin: 0;
+}
+.graph-closing-next {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 9%;
+  padding-top: 1cqw;
+  border-top: 1px solid var(--line);
+  color: var(--blue);
+  font-size: 1.2cqw;
+}
+@media print {
+  .graph-deck-theme *,
+  .graph-deck-theme *::before,
+  .graph-deck-theme *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

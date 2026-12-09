@@ -1,0 +1,87 @@
+.spotlight-picker {
+  position: absolute;
+  z-index: 15;
+  right: 4.8%;
+  bottom: 7%;
+  width: min(38cqw, 580px);
+  max-width: calc(100% - 16px);
+  padding: 1.05cqw 1.2cqw 0.95cqw;
+  border: 1px solid #ffffff45;
+  border-radius: 1.15cqw;
+  background: #071329d9;
+  color: #fff;
+  box-shadow: 0 1.1cqw 3cqw #0005;
+  backdrop-filter: blur(18px);
+}
+.spotlight-picker-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1cqw;
+  margin-bottom: 0.7cqw;
+  color: #8de9df;
+  font-size: 0.83cqw;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+.spotlight-drag-handle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5cqw;
+  padding: 0.3cqw 0;
+  border: 0;
+  border-radius: 0.25cqw;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.spotlight-drag-handle:focus-visible {
+  outline: 2px solid #8de9df;
+  outline-offset: 3px;
+}
+.spotlight-picker[data-dragging="true"] .spotlight-drag-handle {
+  cursor: grabbing;
+}
+.spotlight-select-label,
+.spotlight-select-label select {
+  display: block;
+  width: 100%;
+}
+.spotlight-select-label select {
+  min-height: 2.65cqw;
+  padding: 0.55cqw 2.6cqw 0.55cqw 0.75cqw;
+  border: 1px solid #ffffff40;
+  border-radius: 0.65cqw;
+  background: #ffffff12;
+  color: #fff;
+  font: inherit;
+  font-size: 1.25cqw;
+}
+.spotlight-select-label select:disabled {
+  opacity: 0.45;
+}
+.spotlight-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4cqw;
+  color: #fff;
+  font-size: 0.75cqw;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+}
+.spotlight-switch input {
+  width: 1.15cqw;
+  height: 1.15cqw;
+  accent-color: #35d1c1;
+}
+@media print {
+  .spotlight-picker {
+    display: none !important;
+  }
+}

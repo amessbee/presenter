@@ -1,0 +1,106 @@
+.rule-slide {
+  background: var(--paper);
+  color: var(--ink);
+}
+.rule-heading {
+  top: 5.5%;
+  left: 6%;
+  right: 6%;
+}
+.rule-heading h1 {
+  max-width: 98%;
+  font-size: 3.8cqw;
+  line-height: 1.06;
+}
+.rule-name-meaning {
+  margin: 0.75cqw 0 0;
+  color: var(--muted);
+  font-size: 1.05cqw;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.rule-body {
+  position: absolute;
+  inset: 25% 7% 16%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.rule-caption {
+  position: absolute;
+  bottom: 8.5%;
+  left: 7%;
+  right: 7%;
+  margin: 0;
+  color: var(--blue);
+  font-size: 1.5cqw;
+  line-height: 1.35;
+  font-weight: 750;
+  text-align: center;
+}
+.rule-composition {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  gap: 7cqw;
+  align-items: center;
+}
+.rule-inference {
+  font-family: "DejaVu Sans", sans-serif;
+  font-size: 3cqw;
+  line-height: 1.45;
+}
+.rule-inference p {
+  margin: 0 0 1cqw;
+}
+.rule-inference strong {
+  display: block;
+  margin-top: 1.3cqw;
+  border-top: 0.25cqw solid var(--blue);
+  padding: 1.2cqw 0 0;
+  font-weight: 700;
+  color: var(--blue);
+}
+.rule-example {
+  display: grid;
+  gap: 2cqw;
+}
+.rule-example h2 {
+  margin: 0 0 0.6cqw;
+  color: var(--coral);
+  font-size: 1.15cqw;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.rule-example p {
+  margin: 0;
+  font-size: 1.9cqw;
+  line-height: 1.4;
+}
+.presentation-shell:is([data-animation-level="2"], [data-animation-level="3"])
+  .slide-motion
+  :is(.rule-example section, .rule-inference p) {
+  animation: rule-enter 0.6s ease both;
+  animation-delay: calc(var(--order) * 0.45s);
+}
+@keyframes rule-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.6cqw);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rule-slide * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media print {
+  .rule-slide * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

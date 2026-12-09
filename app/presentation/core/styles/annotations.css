@@ -1,0 +1,410 @@
+.annotation-layer {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.annotation-layer.active {
+  pointer-events: auto;
+  touch-action: none;
+  overscroll-behavior: contain;
+  user-select: none;
+  cursor: crosshair;
+}
+.annotation-layer.active.tool-pen {
+  cursor:
+    url("/cursors/pen.svg") 4 28,
+    crosshair;
+}
+.annotation-layer.active.tool-highlighter {
+  cursor:
+    url("/cursors/highlighter.svg") 4 28,
+    crosshair;
+}
+.annotation-layer .highlighter {
+  mix-blend-mode: multiply;
+}
+.annotation-layer .blackout {
+  mix-blend-mode: normal;
+}
+.annotation-layer polyline {
+  shape-rendering: geometricPrecision;
+}
+.annotation-shape-outline,
+.shape-hit-target,
+.shape-selection {
+  pointer-events: none;
+}
+.annotation-layer.active.tool-shape .shape-hit-target {
+  pointer-events: all;
+  cursor: move;
+}
+.shape-selection-box {
+  stroke: #168bd2;
+  stroke-width: 1.4;
+  stroke-dasharray: 5 4;
+}
+.shape-rotation-stem {
+  stroke: #168bd2;
+  stroke-width: 1.4;
+}
+.annotation-layer.active.tool-shape :is(.shape-resize-handle, .shape-rotate-handle) {
+  fill: white;
+  stroke: #168bd2;
+  stroke-width: 2;
+  pointer-events: all;
+  cursor: crosshair;
+}
+.annotation-layer.active.tool-shape .shape-rotate-handle {
+  fill: #d2f6ff;
+  cursor: grab;
+}
+
+.blank-notes-slide {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--line) 28%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--line) 22%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 2.8cqw 2.8cqw;
+}
+.blank-notes-slide::after {
+  position: absolute;
+  inset: 7% 5%;
+  border: 0.1cqw dashed color-mix(in srgb, var(--line) 36%, transparent);
+  border-radius: 1.2cqw;
+  content: "";
+  pointer-events: none;
+}
+.blank-notes-slide > header {
+  position: absolute;
+  z-index: 1;
+  top: 3.2%;
+  left: 4.5%;
+  right: 4.5%;
+  display: flex;
+  justify-content: space-between;
+  color: color-mix(in srgb, var(--muted) 62%, transparent);
+  font-size: 0.9cqw;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+}
+.blank-notes-slide > header p {
+  margin: 0;
+}
+.scratch-truth-table {
+  position: absolute;
+  z-index: 1;
+  inset: 11% 7% 8%;
+  display: flex;
+  flex-direction: column;
+  padding: 2.1cqw;
+  border: 0.1cqw solid color-mix(in srgb, var(--line) 58%, transparent);
+  border-radius: 1.55cqw;
+  background:
+    radial-gradient(circle at 96% 0%, #32c7d522 0 14%, transparent 34%),
+    linear-gradient(150deg, color-mix(in srgb, var(--paper) 96%, white), var(--paper));
+  box-shadow:
+    0 1.8cqw 4cqw color-mix(in srgb, var(--ink) 12%, transparent),
+    inset 0 0.1cqw 0 #ffffffb8;
+  pointer-events: none;
+  overflow: hidden;
+}
+.scratch-truth-table::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0.5cqw;
+  background: linear-gradient(90deg, var(--cyan), var(--yellow), var(--coral));
+  content: "";
+}
+.scratch-truth-table-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  margin-bottom: 1.35cqw;
+  color: var(--ink);
+}
+.scratch-truth-table-heading > div {
+  display: grid;
+  gap: 0.28cqw;
+}
+.scratch-truth-table-heading span {
+  color: var(--coral);
+  font-size: 0.78cqw;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+}
+.scratch-truth-table-heading strong {
+  font-family: var(--font-display);
+  font-size: 1.42cqw;
+  letter-spacing: -0.025em;
+}
+.scratch-truth-table-heading p {
+  margin: 0;
+  padding: 0.55cqw 0.95cqw;
+  border: 0.1cqw solid color-mix(in srgb, var(--cyan) 45%, var(--line));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--cyan) 10%, var(--paper));
+  color: color-mix(in srgb, var(--ink) 78%, var(--cyan));
+  font-size: 0.9cqw;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+.scratch-truth-table-grid {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  border: 0.14cqw solid color-mix(in srgb, var(--ink) 46%, var(--line));
+  border-radius: 0.9cqw;
+  background: color-mix(in srgb, var(--paper) 94%, white);
+  box-shadow: inset 0 0 0 0.28cqw color-mix(in srgb, var(--paper) 72%, transparent);
+  overflow: hidden;
+}
+.scratch-truth-table-cell {
+  display: grid;
+  place-items: center;
+  border-right: 0.08cqw solid color-mix(in srgb, var(--ink) 30%, var(--line));
+  border-bottom: 0.08cqw solid color-mix(in srgb, var(--ink) 30%, var(--line));
+  background: color-mix(in srgb, var(--paper) 97%, white);
+  color: color-mix(in srgb, var(--ink) 86%, var(--cyan));
+}
+.scratch-truth-table-cell.is-header {
+  border-bottom-width: 0.15cqw;
+  border-bottom-color: color-mix(in srgb, var(--cyan) 48%, var(--ink));
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--cyan) 14%, var(--paper)),
+    color-mix(in srgb, var(--yellow) 11%, var(--paper))
+  );
+  font-family: var(--font-display);
+  font-size: 1.45cqw;
+  font-style: italic;
+  font-weight: 900;
+}
+.scratch-truth-table-cell.is-first-column:not(.is-header) {
+  background: color-mix(in srgb, var(--cyan) 5%, var(--paper));
+}
+.scratch-table-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 1rem;
+  background: transparent;
+}
+.scratch-table-controls.is-open {
+  padding-right: 0.3rem;
+  border: 1px solid #ffffff25;
+  background: #ffffff0b;
+}
+.annotation-toolbar .scratch-table-controls label {
+  gap: 0.22rem;
+  height: 1.85rem;
+  padding: 0 0.18rem 0 0.4rem;
+  border: 1px solid #ffffff22;
+  border-radius: 0.85rem;
+  background: #05070a66;
+}
+.scratch-table-controls input[type="number"] {
+  width: 2.6rem;
+  height: 1.45rem;
+  padding: 0 0.15rem;
+  border: 0;
+  border-radius: 0.55rem;
+  background: #ffffff0e;
+  color: white;
+  font: 800 0.74rem/1 var(--font-sans);
+  text-align: center;
+}
+.annotation-toolbar {
+  position: fixed;
+  z-index: 46;
+  top: 1rem;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  max-width: calc(100vw - 2rem);
+  padding: 0.5rem 0.5rem 0.5rem 3rem;
+  border: 1px solid #ffffff45;
+  border-radius: 2rem;
+  background: #101319f2;
+  color: white;
+  box-shadow: 0 0.8rem 2rem #0008;
+  transform: translateX(-50%);
+  backdrop-filter: blur(16px);
+  overflow-x: auto;
+}
+.annotation-tool-mark {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 auto;
+  border: 1px solid color-mix(in srgb, var(--yellow) 68%, #ffffff35);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--yellow) 17%, #ffffff08);
+  color: var(--yellow);
+}
+.annotation-toolbar.blackout-mode {
+  border-color: #ffffff80;
+  background: #050505f2;
+}
+.annotation-toolbar.blackout-mode .annotation-tool-mark {
+  border-color: #ffffff75;
+  background: #ffffff12;
+  color: white;
+}
+.annotation-toolbar label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #d8dce3;
+  font-size: 0.72rem;
+}
+.annotation-toolbar .annotation-setting {
+  height: 2rem;
+  flex: 0 0 auto;
+  padding: 0 0.42rem;
+  border: 1px solid #ffffff24;
+  border-radius: 1rem;
+  background: #ffffff0a;
+}
+.annotation-toolbar input[type="color"] {
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0.1rem;
+  border: 1px solid #ffffff45;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.annotation-toolbar input[type="range"] {
+  width: 6rem;
+  accent-color: var(--yellow);
+}
+.annotation-toolbar button {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 1px solid #ffffff35;
+  border-radius: 50%;
+  background: #ffffff10;
+  color: white;
+  cursor: pointer;
+}
+.annotation-toolbar button:is(:hover, :focus-visible) {
+  border-color: #ffffff85;
+  background: #ffffff1d;
+}
+.annotation-toolbar .scratch-table-toggle[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--cyan) 72%, white);
+  background: color-mix(in srgb, var(--cyan) 28%, #ffffff10);
+}
+.annotation-toolbar .annotation-done {
+  border-color: var(--yellow);
+  background: var(--yellow);
+  color: #111;
+}
+.annotation-toolbar button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.annotation-toolbar .control-icon {
+  width: 1rem;
+  height: 1rem;
+}
+.annotation-toolbar .annotation-tool-mark .control-icon {
+  width: 1.08rem;
+  height: 1.08rem;
+}
+.annotation-toolbar .annotation-done .control-icon {
+  filter: none;
+}
+.annotation-toolbar.shape-mode {
+  width: max-content;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  border-radius: 1.1rem;
+  padding: 0.5rem;
+}
+.annotation-toolbar.shape-mode .toolbar-close {
+  position: sticky;
+  top: auto;
+  left: 0;
+  z-index: 1;
+}
+.shape-actions,
+.shape-fill-controls {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.3rem;
+}
+.shape-actions button > span {
+  font-size: 1.35rem;
+}
+.shape-actions {
+  flex-wrap: nowrap;
+  justify-content: center;
+}
+.shape-actions svg,
+.shape-fill-controls svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.shape-fill-controls input:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.shape-picker {
+  display: flex;
+  gap: 0.25rem;
+  flex: 0 0 auto;
+  border-left: 1px solid #ffffff20;
+  padding-left: 0.4rem;
+}
+.annotation-toolbar .shape-picker button {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  min-width: 2rem;
+  height: 2rem;
+  border-radius: 0.4rem;
+}
+.shape-picker svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.annotation-toolbar .shape-picker button[aria-pressed="true"] {
+  border-color: #8de9df;
+  background: #164b48;
+  color: #c5fff2;
+}

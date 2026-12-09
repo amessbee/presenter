@@ -1,0 +1,208 @@
+/* Auditorium legibility: exercise prompts must read clearly from the back row. */
+.lecture-one-exercise-slide .slide-header h1 {
+  max-width: 98%;
+  font-size: 4.55cqw;
+}
+
+.lecture-one-exercise-slide .vote-copy > p,
+.lecture-one-exercise-slide .birthday-vote > p {
+  font-size: 2.45cqw;
+}
+
+.lecture-one-exercise-slide .vote-copy small,
+.lecture-one-exercise-slide .birthday-vote small,
+.lecture-one-exercise-slide .cover-count small {
+  font-size: max(var(--exercise-text-floor, 0cqw), 1.55cqw);
+}
+
+.lecture-one-exercise-slide .cover-count p,
+.lecture-one-exercise-slide .case-row p,
+.lecture-one-exercise-slide .claim-grid b {
+  font-size: max(var(--exercise-text-floor, 0cqw), 1.95cqw);
+}
+
+.lecture-one-exercise-slide .case-row small {
+  font-size: 1.08cqw;
+}
+
+.lecture-one-exercise-slide .translation-prompt {
+  font-size: 3.55cqw;
+}
+
+.lecture-one-exercise-slide .translation-vars,
+.lecture-one-exercise-slide .demorgan-words p {
+  font-size: 2.25cqw;
+}
+
+.lecture-one-exercise-slide .truth-table th,
+.lecture-one-exercise-slide .truth-table td {
+  font-size: 1.6cqw;
+}
+
+/* Auditorium legibility floor: instructional text stays readable from the back row. */
+.lecture-one-slide .kicker,
+.lecture-one-slide .eyebrow {
+  font-size: 1.7cqw;
+}
+
+.lecture-one-slide .slide-joke {
+  font-size: 1.4cqw;
+}
+
+.lecture-one-slide :is(.cover-byline, .prompt-layout .subtle) {
+  font-size: 1.7cqw;
+}
+
+.lecture-one-slide
+  :is(
+    .cover-byline small,
+    .bio-timeline small,
+    .team-profile dt,
+    .contact-email small,
+    .office-cards small,
+    .rules-poster li > span,
+    .rules-poster li > small,
+    .book-cover small,
+    .book-cover span,
+    .book-cover i,
+    .hub-slack small,
+    .hub-site small,
+    .classroom-code small,
+    .classroom-code span,
+    .homework-zero small,
+    .concept-orbit > *,
+    .phone-gift small,
+    .model-tags span,
+    .calendar-card span,
+    .birthday-vote small,
+    .case-row small,
+    .detective-mark > small,
+    .atom small,
+    .logic-subtopics span,
+    .logic-first-stop b,
+    .logic-first-stop p,
+    .lecture-outline-track span,
+    .worksheet-mode-today small,
+    .connective-rule-strip span,
+    .connective-practice-grid span,
+    .connective-practice-grid small,
+    .connective-challenge-answers p,
+    .truth-table > .tr .reason,
+    .counterexample small
+  ) {
+  font-size: max(var(--exercise-text-floor, 0cqw), 1.7cqw);
+}
+
+.lecture-one-slide
+  :is(
+    .instructor-avatar > small,
+    .bio-timeline p > b,
+    .name-strip,
+    .team-role-rail span,
+    .team-portrait-wrap > span,
+    .team-role-name,
+    .contact-email b,
+    .rules-poster li > b,
+    .rules-seal > span,
+    .rules-seal > small,
+    .rules-signature,
+    .book-spine,
+    .book-facts p span,
+    .book-facts strong,
+    .book-facts small,
+    .hub-slack span,
+    .hub-site span,
+    .today-task em,
+    .today-task p,
+    .today-task ol,
+    .grade-wheel small,
+    .grade-legend b,
+    .homework-zero span,
+    .grade-ladder .band span,
+    .scale-note,
+    .course-equation span,
+    .phone-gift span,
+    .friend-ripple b,
+    .model-copy p b,
+    .model-copy p span,
+    .model-copy strong,
+    .cover-count > b,
+    .cover-count small,
+    .picture-cards h2,
+    .tip-cards h2,
+    .journey-dot,
+    .journey b,
+    .sheet-tag,
+    .vote-copy small,
+    .node,
+    .proof-copy small,
+    .locker-grid b,
+    .pair-tag,
+    .divisor-compare p span,
+    .divisor-compare em,
+    .birthday-vote > div span,
+    .birthday-result p,
+    .doubling b,
+    .answer-timeline b,
+    .answer-timeline p,
+    .habit-cols h2,
+    .habit-cols small,
+    .case-letter,
+    .detective-mark > span,
+    .claim-grid span,
+    .connector-box b,
+    .logic-subtopics p,
+    .worksheet-frequency b,
+    .worksheet-boundaries b,
+    .worksheet-boundaries span,
+    .worksheet-modes b,
+    .connective-rule-strip b,
+    .connective-practice-grid b,
+    .promise-states b
+  ) {
+  font-size: max(var(--exercise-text-floor, 0cqw), 1.7cqw);
+}
+
+.lecture-one-slide
+  :is(
+    .team-profile dd,
+    .team-invite,
+    .office-cards span,
+    .structured-title-slide > p:not(.kicker),
+    .structured-closing-slide > p:not(.kicker),
+    .hub-caption,
+    .grade-legend span,
+    .cover-count p,
+    .picture-cards p,
+    .tip-cards p,
+    .proof-copy small,
+    .birthday-product i,
+    .pair-count p,
+    .habit-cols p,
+    .logic-subtopics b,
+    .worksheet-boundaries .worksheet-plagiarism b,
+    .worksheet-modes p,
+    .connective-table-instruction,
+    .connective-practice-instruction,
+    .connective-challenge-instruction,
+    .connective-truth-table th,
+    .connective-truth-table td,
+    .connective-challenge-table th,
+    .connective-challenge-table td,
+    .connective-practice-grid p,
+    .truth-table > .tr span,
+    .equivalence > small,
+    .exit-checks span,
+    .closing > p:not(.kicker):not(.display)
+  ) {
+  font-size: max(var(--exercise-text-floor, 0cqw), 1.7cqw);
+}
+
+.lecture-one-slide .birthday-crowd span,
+.lecture-one-slide .birthday-match {
+  font-size: max(var(--exercise-text-floor, 0cqw), 1.1cqw);
+}
+
+.lecture-one-slide .birthday-crowd .birthday-match {
+  font-size: 1.7cqw;
+}

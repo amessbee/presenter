@@ -1,0 +1,82 @@
+.animation-transition-menu {
+  position: fixed;
+  z-index: 10000;
+  width: min(272px, calc(100vw - 16px));
+  max-height: calc(100dvh - 16px);
+  overflow-y: auto;
+  padding: 8px;
+  border: 1px solid #dce0e6;
+  border-radius: 12px;
+  background: #fff;
+  color: #172231;
+  box-shadow: 0 12px 36px #0003;
+  font:
+    14px/1.4 system-ui,
+    sans-serif;
+}
+.animation-transition-menu-title {
+  padding: 6px 10px;
+  color: #617084;
+  font-size: 12px;
+  font-weight: 600;
+}
+.animation-transition-menu button {
+  display: block;
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.animation-transition-menu button:hover:not(:disabled),
+.animation-transition-menu button:focus-visible {
+  outline: none;
+  background: #edf3ff;
+}
+.animation-transition-menu button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.animation-menu-group {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid #e6e9ee;
+}
+.animation-menu-speeds {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3px;
+}
+.animation-menu-speeds button {
+  padding: 8px 2px;
+  text-align: center;
+  font-size: 13px;
+}
+.animation-menu-speeds [aria-checked="true"] {
+  background: #e6efff;
+  color: #1261a0;
+  font-weight: 650;
+}
+.animation-transition-menu .animation-menu-speeds [aria-checked="true"]::after {
+  content: none;
+}
+.animation-transition-menu [aria-checked="true"]::after {
+  content: "✓";
+  float: right;
+  color: #1261a0;
+}
+.animation-transition-menu small {
+  display: block;
+  padding: 8px 10px 4px;
+  color: #617084;
+  font-size: 11px;
+}
+@media print {
+  .animation-transition-menu {
+    display: none;
+  }
+}

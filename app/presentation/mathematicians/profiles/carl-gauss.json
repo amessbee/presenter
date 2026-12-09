@@ -1,0 +1,73 @@
+{
+  "id": "carl-gauss",
+  "name": "Carl Friedrich Gauss",
+  "lifespan": "1777-1855",
+  "region": "Germany",
+  "summary": "He found hidden order across arithmetic, geometry, astronomy, and data.",
+  "motif": "Σ 1…n",
+  "artwork": {
+    "image": "/mathematicians/carl-gauss/diptych.png",
+    "portraitAlt": "AI illustrated abstract digital portrait of Carl Friedrich Gauss with number spirals.",
+    "sceneAlt": "Abstract digital classroom slate showing paired sums beside an observatory and bell curve."
+  },
+  "slides": [
+    {
+      "visualMode": "portrait",
+      "title": "Carl Friedrich\nGauss",
+      "kicker": "MINDS BEHIND THE MATHEMATICS",
+      "body": "1777-1855 · Germany",
+      "caption": "He kept finding one structure behind very different problems.",
+      "timing": "1 minute",
+      "note": "Introduce Gauss's breadth without using the title ‘prince of mathematicians' as a substitute for examples."
+    },
+    {
+      "visualMode": "scene",
+      "title": "Add 1 to 100 - \nbefore class gets quiet",
+      "kicker": "GAUSS · THE SCHOOL STORY",
+      "body": "A famous early biography says young Gauss paired the first and last terms.",
+      "milestones": [
+        {
+          "label": "1 + 100",
+          "detail": "101"
+        },
+        {
+          "label": "50 pairs",
+          "detail": "50 × 101"
+        }
+      ],
+      "caption": "A memorable story - reported later, with versions that vary.",
+      "timing": "1 minute",
+      "note": "Tell the school story as tradition, not a classroom transcript. Its mathematical pattern is sound even if details vary. Anecdote (school tradition): At seven Gauss reportedly summed 1 through 100 almost instantly by pairing terms that add to 101."
+    },
+    {
+      "visualMode": "idea",
+      "title": "Pair the ends,\nsee the structure",
+      "kicker": "GAUSS · THE IDEA",
+      "body": "An arithmetic series can be counted by symmetry.",
+      "formula": "1 + ··· + n = n(n+1)/2",
+      "caption": "Rearrangement can turn a long computation into one idea.",
+      "timing": "1 minute",
+      "note": "Derive the formula by writing the sum forwards and backwards or pairing terms."
+    },
+    {
+      "visualMode": "legacy",
+      "title": "Arithmetic became\na connected landscape",
+      "kicker": "GAUSS · THE LEGACY",
+      "body": "Congruences made remainders into a systematic language.",
+      "milestones": [
+        {
+          "label": "Clock arithmetic",
+          "detail": "a ≡ b (mod n)"
+        },
+        {
+          "label": "Reach",
+          "detail": "Cryptography, coding, algorithms"
+        }
+      ],
+      "caption": "The familiar remainder can carry a whole theory.",
+      "timing": "1 minute",
+      "note": "Connect Disquisitiones Arithmeticae and modular notation to discrete mathematics and current computing."
+    }
+  ],
+  "sources": ["https://mathshistory.st-andrews.ac.uk/Biographies/Gauss/"]
+}

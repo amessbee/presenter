@@ -1,0 +1,76 @@
+{
+  "id": "srinivasa-ramanujan",
+  "name": "Srinivasa Ramanujan",
+  "lifespan": "1887-1920",
+  "region": "India",
+  "summary": "He saw startling patterns in numbers and turned them into deep mathematics.",
+  "motif": "1729",
+  "artwork": {
+    "image": "/mathematicians/srinivasa-ramanujan/diptych.png",
+    "portraitAlt": "AI illustrated abstract digital portrait of Srinivasa Ramanujan surrounded by infinite series.",
+    "sceneAlt": "Abstract digital taxi number 1729, notebooks, partitions, and temple-inspired number patterns."
+  },
+  "slides": [
+    {
+      "visualMode": "portrait",
+      "title": "Srinivasa\nRamanujan",
+      "kicker": "MINDS BEHIND THE MATHEMATICS",
+      "body": "1887-1920 · India",
+      "caption": "Pages of unproved formulas carried an extraordinary mind across oceans.",
+      "timing": "1 minute",
+      "note": "Introduce his largely self-developed work in number theory and his correspondence with G. H. Hardy."
+    },
+    {
+      "visualMode": "scene",
+      "title": "A dull taxi\nnumber?",
+      "kicker": "RAMANUJAN · THE STORY",
+      "body": "Hardy mentioned taxi 1729. Ramanujan immediately saw something special.",
+      "milestones": [
+        {
+          "label": "1729",
+          "detail": "1³ + 12³"
+        },
+        {
+          "label": "also",
+          "detail": "9³ + 10³"
+        }
+      ],
+      "caption": "The smallest number expressible as two positive cubes in two ways.",
+      "timing": "1 minute",
+      "note": "Tell the taxi anecdote briefly. It is memorable because Ramanujan's reply reveals how richly he knew the integers. Anecdote: When Hardy called taxi number 1729 dull, Ramanujan immediately recognised it as the smallest number expressible as two positive cubes in two different ways."
+    },
+    {
+      "visualMode": "idea",
+      "title": "How many ways\ncan a number break apart?",
+      "kicker": "RAMANUJAN · THE IDEA",
+      "body": "Partitions count unordered sums.",
+      "formula": "4 = 4 = 3+1 = 2+2 = 2+1+1 = 1+1+1+1",
+      "caption": "Simple counting questions can hide astonishing patterns.",
+      "timing": "1 minute",
+      "note": "Connect partitions to combinatorics and mention Ramanujan's congruences without technical detail."
+    },
+    {
+      "visualMode": "legacy",
+      "title": "Intuition needs\na mathematical home",
+      "kicker": "RAMANUJAN · THE LEGACY",
+      "body": "His notebooks still generate research questions.",
+      "milestones": [
+        {
+          "label": "Gift",
+          "detail": "Exceptional pattern recognition"
+        },
+        {
+          "label": "Partnership",
+          "detail": "Hardy helped connect intuition with proof and publication"
+        }
+      ],
+      "caption": "A result can arrive as a glimpse; mathematics asks us to make it shareable.",
+      "timing": "1 minute",
+      "note": "Resist the myth of effortless genius. His achievements grew from sustained work, notebooks, collaboration, and proof."
+    }
+  ],
+  "sources": [
+    "https://mathshistory.st-andrews.ac.uk/Biographies/Ramanujan/",
+    "https://www.imsc.res.in/~rao/ramanujan/newnow/1729.htm"
+  ]
+}

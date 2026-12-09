@@ -1,0 +1,223 @@
+@media (max-width: 1200px) {
+  .studio-workspace {
+    grid-template-columns: 185px minmax(280px, 1fr) 290px;
+  }
+  .studio-preview-area {
+    padding: 18px 15px;
+  }
+  .studio-header {
+    gap: 15px;
+    padding: 0 17px;
+  }
+  .studio-brand {
+    min-width: 170px;
+  }
+  .studio-save-status {
+    display: none;
+  }
+  .studio-toolbar {
+    padding: 0 12px;
+  }
+  .studio-toolbar a {
+    display: none;
+  }
+  .studio-inspector-body {
+    padding: 18px 15px;
+  }
+  .studio-tabs {
+    margin: 10px 8px 0;
+  }
+  .studio-tabs button {
+    padding: 6px 3px;
+  }
+  .studio-preview-caption {
+    flex-direction: column;
+    gap: 5px;
+  }
+}
+@media (max-width: 900px) {
+  .studio-workspace {
+    grid-template-columns: 150px minmax(260px, 1fr) 260px;
+  }
+  .studio-brand {
+    min-width: 40px;
+  }
+  .studio-brand > div {
+    display: none;
+  }
+  .studio-toolbar button {
+    font-size: 10px;
+    padding: 5px;
+  }
+  .studio-toolbar .studio-autosave {
+    font-size: 10px;
+  }
+  .studio-toolbar .studio-actions {
+    gap: 2px;
+  }
+  .studio-header {
+    height: 64px;
+    min-height: 64px;
+  }
+  .studio-slide-card {
+    gap: 7px !important;
+    padding: 10px 7px !important;
+  }
+  .studio-slide-glyph,
+  .studio-slide-card img {
+    display: none;
+  }
+  .studio-slide-copy strong {
+    font-size: 10px;
+  }
+  .studio-header-actions {
+    gap: 5px;
+  }
+  .studio-tabs button {
+    font-size: 10px;
+    padding: 6px 3px;
+  }
+  .studio-preview-heading .studio-actions > span {
+    display: none;
+  }
+  .studio-inspector-body {
+    padding: 14px 12px;
+  }
+  .studio-preview-area {
+    padding: 16px 10px;
+  }
+  .studio-notes-strip {
+    padding: 10px;
+  }
+  .studio-preview-caption {
+    font-size: 8px;
+  }
+  .studio-toolbar button span {
+    display: none;
+  }
+}
+@media (max-width: 680px) {
+  .slide-studio {
+    overflow: auto;
+    height: auto;
+    min-height: 100dvh;
+  }
+  .studio-header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    padding: 0 10px;
+  }
+  .studio-lecture-picker {
+    min-width: 80px;
+  }
+  .studio-lecture-picker select {
+    max-width: 190px;
+    font-size: 11px !important;
+  }
+  .studio-toolbar {
+    flex-wrap: wrap;
+    padding: 8px;
+    gap: 5px;
+  }
+  .studio-workspace {
+    display: grid;
+    grid-template-columns: 105px minmax(0, 1fr);
+    min-height: calc(100dvh - 120px);
+  }
+  .studio-sidebar {
+    grid-row: 1/3;
+    max-height: calc(100dvh - 120px);
+    position: sticky;
+    top: 64px;
+  }
+  .studio-sidebar-heading {
+    padding: 14px 9px;
+  }
+  .studio-sidebar-heading h2 {
+    font-size: 11px;
+  }
+  .studio-sidebar-heading .studio-dot {
+    display: none;
+  }
+  .studio-search {
+    padding: 0 6px 10px;
+  }
+  .studio-search > .studio-icon {
+    display: none;
+  }
+  .studio-slide-list {
+    padding: 0 5px;
+  }
+  .studio-slide-number {
+    display: none;
+  }
+  .studio-slide-copy small {
+    font-size: 6px;
+  }
+  .studio-slide-copy strong {
+    font-size: 9px;
+  }
+  .studio-sidebar-footer {
+    font-size: 8px;
+    padding: 8px;
+  }
+  .studio-preview-area {
+    height: 420px;
+  }
+  .studio-preview-heading {
+    margin-bottom: 10px;
+  }
+  .studio-preview-wrap {
+    min-height: 240px;
+  }
+  .studio-preview-caption {
+    margin: 7px 0;
+  }
+  .studio-notes-strip {
+    display: none;
+  }
+  .studio-inspector {
+    grid-column: 2;
+    max-height: none;
+    border-top: 1px solid var(--studio-line);
+  }
+  .studio-inspector-body {
+    overflow: visible;
+  }
+  .studio-tabs {
+    position: sticky;
+    top: 64px;
+    z-index: 3;
+  }
+  .studio-tabs button {
+    flex: 1;
+  }
+  .studio-presenting {
+    height: 100dvh;
+    overflow: hidden;
+  }
+  .studio-presenting .studio-workspace {
+    min-height: 0;
+    height: 100%;
+  }
+  .studio-presenting .studio-preview-area {
+    height: 100dvh;
+  }
+  .studio-alert {
+    padding: 10px;
+    font-size: 10px;
+  }
+  .studio-header .studio-primary {
+    padding: 8px;
+    font-size: 11px;
+  }
+  .studio-header-actions > button:first-of-type {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide-studio * {
+    transition: none !important;
+  }
+}

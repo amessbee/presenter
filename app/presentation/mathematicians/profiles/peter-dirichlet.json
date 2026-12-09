@@ -1,0 +1,73 @@
+{
+  "id": "peter-dirichlet",
+  "name": "Peter Gustav Lejeune Dirichlet",
+  "lifespan": "1805-1859",
+  "region": "Germany",
+  "summary": "He helped define functions and found certainty in counting containers.",
+  "motif": "n+1 → n",
+  "artwork": {
+    "image": "/mathematicians/peter-dirichlet/diptych.png",
+    "portraitAlt": "AI illustrated abstract digital portrait of Peter Dirichlet with numbered drawers.",
+    "sceneAlt": "Abstract digital pigeons, drawers, functions, and arithmetic progressions."
+  },
+  "slides": [
+    {
+      "visualMode": "portrait",
+      "title": "Peter\nDirichlet",
+      "kicker": "MINDS BEHIND THE MATHEMATICS",
+      "body": "1805-1859 · Germany",
+      "caption": "A tiny counting fact became a universal proof tool.",
+      "timing": "1 minute",
+      "note": "Introduce Dirichlet through number theory, the modern function concept, and the principle bearing his name."
+    },
+    {
+      "visualMode": "scene",
+      "title": "Pigeons - or\ndrawers?",
+      "kicker": "DIRICHLET · THE PERSON",
+      "body": "In several languages, the pigeonhole principle is the drawer principle.",
+      "milestones": [
+        {
+          "label": "Objects",
+          "detail": "The things being placed"
+        },
+        {
+          "label": "Boxes",
+          "detail": "The categories receiving them"
+        }
+      ],
+      "caption": "The birds are optional. The collision is inevitable.",
+      "timing": "1 minute",
+      "note": "Use the naming difference as the light moment. The mathematical content is independent of the metaphor. Anecdote: A visitor described Dirichlet becoming so absorbed in a lecture that he checked his watch, saw it was after three, and ran out without finishing the sentence."
+    },
+    {
+      "visualMode": "idea",
+      "title": "Too many objects,\nnot enough boxes",
+      "kicker": "DIRICHLET · THE IDEA",
+      "body": "Place n + 1 objects into n boxes.",
+      "formula": "some box has ≥ 2",
+      "caption": "Existence can be proved without finding the object.",
+      "timing": "1 minute",
+      "note": "Ask students to predict the conclusion before showing it. Stress the nonconstructive flavour."
+    },
+    {
+      "visualMode": "legacy",
+      "title": "A simple idea with\nsharp consequences",
+      "kicker": "DIRICHLET · THE LEGACY",
+      "body": "The principle finds repetitions in strings, graphs, schedules, and number theory.",
+      "milestones": [
+        {
+          "label": "Move",
+          "detail": "Choose the right objects"
+        },
+        {
+          "label": "Move",
+          "detail": "Choose the right boxes"
+        }
+      ],
+      "caption": "The creativity lies in deciding what counts as a box.",
+      "timing": "1 minute",
+      "note": "Give one quick application from the current lecture topic and invite students to name objects and boxes."
+    }
+  ],
+  "sources": ["https://mathshistory.st-andrews.ac.uk/Biographies/Dirichlet/"]
+}

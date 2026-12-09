@@ -1,0 +1,73 @@
+{
+  "id": "euclid",
+  "name": "Euclid",
+  "lifespan": "fl. c. 300 BCE",
+  "region": "Alexandria, Egypt",
+  "summary": "He showed how a few starting rules can support a vast theory.",
+  "motif": "a² + b²",
+  "artwork": {
+    "image": "/mathematicians/euclid/diptych.png",
+    "portraitAlt": "AI imagined abstract digital portrait of Euclid with luminous geometric constructions.",
+    "sceneAlt": "Abstract digital scene of compass, straightedge, proofs, and Alexandrian architecture."
+  },
+  "slides": [
+    {
+      "visualMode": "portrait",
+      "title": "Euclid",
+      "kicker": "MINDS BEHIND THE MATHEMATICS",
+      "body": "fl. c. 300 BCE · Alexandria",
+      "caption": "What if every step had to earn the next one?",
+      "timing": "1 minute",
+      "note": "No reliable portrait survives; this is an AI imagined illustration. Euclid is known mainly through the mathematical tradition around the Elements."
+    },
+    {
+      "visualMode": "scene",
+      "title": "Start small.\nBuild carefully.",
+      "kicker": "EUCLID · THE METHOD",
+      "body": "Definitions. Postulates. Proofs.",
+      "milestones": [
+        {
+          "label": "13 books",
+          "detail": "Geometry, number, proportion"
+        },
+        {
+          "label": "2,000 years",
+          "detail": "A model for rigorous exposition"
+        }
+      ],
+      "caption": "Structure can be a discovery.",
+      "timing": "1 minute",
+      "note": "The Elements organised known mathematics into a deductive system; the architecture of the argument was transformative. Anecdote (later tradition): After a student asked what profit geometry would bring, Euclid reportedly told a servant to give the student a few coins because he needed to earn from learning."
+    },
+    {
+      "visualMode": "idea",
+      "title": "A proof can be\nan algorithm",
+      "kicker": "EUCLID · THE IDEA",
+      "body": "Repeatedly replace the larger number by a remainder.",
+      "formula": "gcd(252, 105) = 21",
+      "caption": "An ancient method still runs inside modern software.",
+      "timing": "1 minute",
+      "note": "Walk through 252 = 2·105 + 42, 105 = 2·42 + 21. The Euclidean algorithm is a bridge from proof to procedure."
+    },
+    {
+      "visualMode": "legacy",
+      "title": "No royal road\nto geometry",
+      "kicker": "EUCLID · THE STORY",
+      "body": "A later ancient story says a king asked for a shortcut.",
+      "milestones": [
+        {
+          "label": "The reply",
+          "detail": "There is no special road for kings"
+        },
+        {
+          "label": "The point",
+          "detail": "Understanding still asks us to do the steps"
+        }
+      ],
+      "caption": "A good story - reported centuries later, not a transcript.",
+      "timing": "1 minute",
+      "note": "Proclus tells the ‘no royal road' story many centuries later. Label it as tradition, then connect it to productive struggle."
+    }
+  ],
+  "sources": ["https://mathshistory.st-andrews.ac.uk/Biographies/Euclid/"]
+}

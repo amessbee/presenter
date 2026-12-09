@@ -1,0 +1,77 @@
+{
+  "id": "ada-lovelace",
+  "name": "Ada Lovelace",
+  "lifespan": "1815-1852",
+  "region": "United Kingdom",
+  "woman": true,
+  "summary": "She imagined that machines could manipulate symbols, not only numbers.",
+  "motif": "Σ ↻",
+  "artwork": {
+    "image": "/mathematicians/ada-lovelace/diptych.png",
+    "portraitAlt": "AI illustrated abstract digital portrait of Ada Lovelace woven with algorithmic patterns.",
+    "sceneAlt": "Abstract digital analytical engine gears, punched cards, musical notation, and a flying-machine sketch."
+  },
+  "slides": [
+    {
+      "visualMode": "portrait",
+      "title": "Ada\nLovelace",
+      "kicker": "MINDS BEHIND THE MATHEMATICS",
+      "body": "1815-1852 · United Kingdom",
+      "caption": "She looked at a calculating engine and saw a general symbol machine.",
+      "timing": "1 minute",
+      "note": "Introduce Lovelace through her collaboration around Charles Babbage's proposed Analytical Engine and her extensive published notes."
+    },
+    {
+      "visualMode": "scene",
+      "title": "First, build\nwings",
+      "kicker": "LOVELACE · THE PERSON",
+      "body": "At twelve, Ada studied birds and materials for a flying-machine project.",
+      "milestones": [
+        {
+          "label": "Project",
+          "detail": "She called it Flyology"
+        },
+        {
+          "label": "Habit",
+          "detail": "Combine imagination with close technical study"
+        }
+      ],
+      "caption": "An ambitious wrong turn can train the right muscles.",
+      "timing": "1 minute",
+      "note": "Use the youthful ‘Flyology' project as a warm human detail, then connect disciplined imagination to her later work. Anecdote: At twelve she studied birds, tested materials, drew wings, and gathered the project into a book she called ‘Flyology'."
+    },
+    {
+      "visualMode": "idea",
+      "title": "An algorithm\nfor a machine",
+      "kicker": "LOVELACE · THE IDEA",
+      "body": "Her notes traced steps for computing Bernoulli numbers.",
+      "formula": "input → operations → output",
+      "caption": "A procedure can be written before the hardware exists.",
+      "timing": "1 minute",
+      "note": "The engine was never completed in her lifetime. Her table is often discussed as an early published computer program."
+    },
+    {
+      "visualMode": "legacy",
+      "title": "Numbers could stand\nfor more than quantity",
+      "kicker": "LOVELACE · THE LEGACY",
+      "body": "She imagined the engine operating on music or symbols when rules could encode them.",
+      "milestones": [
+        {
+          "label": "Insight",
+          "detail": "Representation changes what a machine can process"
+        },
+        {
+          "label": "Question",
+          "detail": "What can today's symbols represent?"
+        }
+      ],
+      "caption": "Computing begins when meaning meets procedure.",
+      "timing": "1 minute",
+      "note": "Her most modern insight is the separation between the machine's operations and the things its symbols can represent."
+    }
+  ],
+  "sources": [
+    "https://www.scienceandindustrymuseum.org.uk/objects-and-stories/ada-lovelace",
+    "https://www.computerhistory.org/babbage/adalovelace/"
+  ]
+}

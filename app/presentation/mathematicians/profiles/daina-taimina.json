@@ -1,0 +1,78 @@
+{
+  "id": "daina-taimina",
+  "name": "Daina Taimina",
+  "lifespan": "born 1954",
+  "region": "Latvia · United States",
+  "woman": true,
+  "living": true,
+  "summary": "She crocheted a geometry people had struggled to see.",
+  "motif": "⌁⌁⌁",
+  "artwork": {
+    "image": "/mathematicians/daina-taimina/diptych.png",
+    "portraitAlt": "AI illustrated abstract digital portrait of Daina Taimina with vivid hyperbolic crochet.",
+    "sceneAlt": "Abstract digital hands crocheting coral-like hyperbolic surfaces with geometric grids."
+  },
+  "slides": [
+    {
+      "visualMode": "portrait",
+      "title": "Daina\nTaimina",
+      "kicker": "MINDS BEHIND THE MATHEMATICS",
+      "body": "born 1954 · Latvia / United States",
+      "caption": "She made impossible-looking geometry fit in your hands.",
+      "timing": "1 minute",
+      "note": "Introduce Taimina as a mathematician whose tactile models changed how hyperbolic geometry is taught and seen."
+    },
+    {
+      "visualMode": "scene",
+      "title": "The model that\nwould not break",
+      "kicker": "TAIMINA · THE PERSON",
+      "body": "Paper models tore. Crochet kept the growing edge flexible.",
+      "milestones": [
+        {
+          "label": "Problem",
+          "detail": "Existing models were fragile and awkward"
+        },
+        {
+          "label": "Move",
+          "detail": "Add stitches at a steady rate"
+        }
+      ],
+      "caption": "Sometimes the right proof aid comes from a craft basket.",
+      "timing": "1 minute",
+      "note": "Her crocheted model was a practical response to teaching difficulties, not a decorative afterthought. Anecdote: In a 1997 workshop she saw a tattered paper hyperbolic plane, tried knitting, found it too floppy, and switched to crochet to make a sturdy model."
+    },
+    {
+      "visualMode": "idea",
+      "title": "Let every circle\ngrow too fast",
+      "kicker": "TAIMINA · THE IDEA",
+      "body": "Negative curvature creates more room than a flat plane.",
+      "formula": "repeat: increase every k stitches",
+      "caption": "A local rule produces a global geometric world.",
+      "timing": "1 minute",
+      "note": "Connect repeated increases to an algorithm. Students can understand the construction even before formal curvature."
+    },
+    {
+      "visualMode": "legacy",
+      "title": "Mathematics can be\nseen, touched, and shared",
+      "kicker": "TAIMINA · THE LEGACY",
+      "body": "Her models entered classrooms, museums, and collaborative art projects.",
+      "milestones": [
+        {
+          "label": "Tactile",
+          "detail": "Geometry becomes physically explorable"
+        },
+        {
+          "label": "Public",
+          "detail": "A theorem-shaped object invites conversation"
+        }
+      ],
+      "caption": "A new representation can create new learners.",
+      "timing": "1 minute",
+      "note": "Invite students to imagine another abstract object that needs a physical model."
+    }
+  ],
+  "sources": [
+    "https://pi.math.cornell.edu/~dtaimina/hypplanes.htm",
+    "https://math.cornell.edu/news/taimina-shares-viral-crocheting-technique-alumni"
+  ]
+}

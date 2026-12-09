@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 350" width="250" height="350" role="img" aria-label="2 of clubs">
+<title>2 of clubs</title>
+<rect x="2" y="2" width="246" height="346" rx="16" fill="#ffffff" stroke="#8f98a3" stroke-width="3"/>
+<g fill="#1b1f24">
+<g><text x="27" y="52" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="40">2</text><g transform="translate(27 76) translate(-12 -12) scale(0.24)"><circle cx="50" cy="27" r="23"/><circle cx="25" cy="60" r="23"/><circle cx="75" cy="60" r="23"/><path d="M45 55C45 80 40 92 31 100H69C60 92 55 80 55 55Z"/></g></g>
+<g transform="rotate(180 125 175)"><g><text x="27" y="52" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="40">2</text><g transform="translate(27 76) translate(-12 -12) scale(0.24)"><circle cx="50" cy="27" r="23"/><circle cx="25" cy="60" r="23"/><circle cx="75" cy="60" r="23"/><path d="M45 55C45 80 40 92 31 100H69C60 92 55 80 55 55Z"/></g></g></g>
+<g transform="translate(125 80) translate(-23 -23) scale(0.46)"><circle cx="50" cy="27" r="23"/><circle cx="25" cy="60" r="23"/><circle cx="75" cy="60" r="23"/><path d="M45 55C45 80 40 92 31 100H69C60 92 55 80 55 55Z"/></g><g transform="translate(125 270) rotate(180) translate(-23 -23) scale(0.46)"><circle cx="50" cy="27" r="23"/><circle cx="25" cy="60" r="23"/><circle cx="75" cy="60" r="23"/><path d="M45 55C45 80 40 92 31 100H69C60 92 55 80 55 55Z"/></g>
+</g>
+</svg>

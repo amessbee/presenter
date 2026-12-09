@@ -1,0 +1,79 @@
+{
+  "id": "karen-uhlenbeck",
+  "name": "Karen Uhlenbeck",
+  "lifespan": "born 1942",
+  "region": "United States",
+  "woman": true,
+  "living": true,
+  "summary": "She reshaped geometric analysis and widened who could imagine belonging there.",
+  "motif": "shape ↔ field",
+  "artwork": {
+    "image": "/mathematicians/karen-uhlenbeck/diptych.png",
+    "portraitAlt": "AI illustrated abstract digital portrait of Karen Uhlenbeck among flowing geometric fields.",
+    "sceneAlt": "Abstract digital curved surfaces, gauge fields, and a young reader beneath a library constellation."
+  },
+  "slides": [
+    {
+      "visualMode": "portrait",
+      "title": "Karen\nUhlenbeck",
+      "kicker": "MINDS BEHIND THE MATHEMATICS",
+      "body": "born 1942 · United States",
+      "caption": "The first woman to receive the Abel Prize.",
+      "timing": "1 minute",
+      "note": "Uhlenbeck received the 2019 Abel Prize for pioneering achievements in geometric partial differential equations, gauge theory, and integrable systems."
+    },
+    {
+      "visualMode": "scene",
+      "title": "A reader becomes\na geometer",
+      "kicker": "UHLENBECK · THE PERSON",
+      "body": "Books about science opened worlds larger than her school curriculum.",
+      "milestones": [
+        {
+          "label": "Curiosity",
+          "detail": "Read beyond the assigned path"
+        },
+        {
+          "label": "Courage",
+          "detail": "Enter a field with few visible women"
+        }
+      ],
+      "caption": "Sometimes a subject finds you through a library shelf.",
+      "timing": "1 minute",
+      "note": "Use her recollections about reading and scientific curiosity as an invitation to self-directed exploration. Anecdote: Uhlenbeck recalled reading under her desk at school and eventually exhausting the library's supply of science books."
+    },
+    {
+      "visualMode": "idea",
+      "title": "Control the wild\nbehaviour of shapes",
+      "kicker": "UHLENBECK · THE IDEA",
+      "body": "She found tools to understand fields that concentrate, twist, or develop singularities.",
+      "formula": "local control ⇒ global insight",
+      "caption": "Analysis and geometry can discipline one another.",
+      "timing": "1 minute",
+      "note": "Keep the technical idea qualitative: estimates and compactness let mathematicians understand where geometric objects can misbehave."
+    },
+    {
+      "visualMode": "legacy",
+      "title": "Be the person\nyou needed to see",
+      "kicker": "UHLENBECK · THE LEGACY",
+      "body": "Her work and mentorship changed both mathematics and its community.",
+      "milestones": [
+        {
+          "label": "2019",
+          "detail": "Abel Prize"
+        },
+        {
+          "label": "Beyond the theorem",
+          "detail": "Co-founded programs supporting women in mathematics"
+        }
+      ],
+      "caption": "A mathematical legacy includes who gets to continue it.",
+      "timing": "1 minute",
+      "note": "Connect excellence and mentorship. Avoid presenting representation as a substitute for the depth of her mathematical work."
+    }
+  ],
+  "sources": [
+    "https://abelprize.no/abel-prize-laureates/2019",
+    "https://www.ias.edu/scholars/uhlenbeck",
+    "https://celebratio.org/Uhlenbeck_K/article/634/"
+  ]
+}

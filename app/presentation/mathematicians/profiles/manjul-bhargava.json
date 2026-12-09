@@ -1,0 +1,78 @@
+{
+  "id": "manjul-bhargava",
+  "name": "Manjul Bhargava",
+  "lifespan": "born 1974",
+  "region": "Canada · India · United States",
+  "living": true,
+  "summary": "He found new composition laws by seeing old number theory differently.",
+  "motif": "2 × 2 × 2",
+  "artwork": {
+    "image": "/mathematicians/manjul-bhargava/diptych.png",
+    "portraitAlt": "AI illustrated abstract digital portrait of Manjul Bhargava with number cubes and rhythmic patterns.",
+    "sceneAlt": "Abstract digital tabla rhythms becoming binary cubes and arithmetic orbits."
+  },
+  "slides": [
+    {
+      "visualMode": "portrait",
+      "title": "Manjul\nBhargava",
+      "kicker": "MINDS BEHIND THE MATHEMATICS",
+      "body": "born 1974 · Canada / India / United States",
+      "caption": "He made a 200-year-old idea look new again.",
+      "timing": "1 minute",
+      "note": "Bhargava received the 2014 Fields Medal for new methods in the geometry of numbers and arithmetic invariant theory."
+    },
+    {
+      "visualMode": "scene",
+      "title": "Hear a pattern,\nthen count it",
+      "kicker": "BHARGAVA · THE PERSON",
+      "body": "He is an accomplished tabla player and has spoken about links between rhythm and mathematics.",
+      "milestones": [
+        {
+          "label": "Rhythm",
+          "detail": "Structured patterns in time"
+        },
+        {
+          "label": "Number theory",
+          "detail": "Structured patterns in integers"
+        }
+      ],
+      "caption": "Different languages can train the same attention.",
+      "timing": "1 minute",
+      "note": "Treat music as a parallel practice and source of pattern intuition, not a claim that a theorem came directly from a beat. Anecdote: A 2 × 2 × 2 Rubik's Cube helped Bhargava visualise a simpler route into Gauss composition; he numbered its corners and saw three quadratic forms emerge."
+    },
+    {
+      "visualMode": "idea",
+      "title": "Compose objects,\nnot just numbers",
+      "kicker": "BHARGAVA · THE IDEA",
+      "body": "A cube of integers can encode several quadratic forms at once.",
+      "formula": "integer cube → arithmetic laws",
+      "caption": "Change the object and a hidden operation becomes visible.",
+      "timing": "1 minute",
+      "note": "Keep the composition-law mathematics visual and conceptual. The insight was to find a richer representation."
+    },
+    {
+      "visualMode": "legacy",
+      "title": "Elementary questions,\nmodern tools",
+      "kicker": "BHARGAVA · THE LEGACY",
+      "body": "How often does an equation have a rational solution? Simple wording can demand deep mathematics.",
+      "milestones": [
+        {
+          "label": "2014",
+          "detail": "Fields Medal"
+        },
+        {
+          "label": "Invitation",
+          "detail": "Revisit an old problem with a new representation"
+        }
+      ],
+      "caption": "A classic question is not a closed question.",
+      "timing": "1 minute",
+      "note": "Use his work as evidence that number theory remains alive and inventive."
+    }
+  ],
+  "sources": [
+    "https://www.mathunion.org/imu-awards/fields-medal/fields-medals-2014",
+    "https://www.math.princeton.edu/people/manjul-bhargava",
+    "https://paw.princeton.edu/article/play-fields-math"
+  ]
+}

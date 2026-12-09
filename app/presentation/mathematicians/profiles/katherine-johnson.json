@@ -1,0 +1,77 @@
+{
+  "id": "katherine-johnson",
+  "name": "Katherine Johnson",
+  "lifespan": "1918-2020",
+  "region": "United States",
+  "woman": true,
+  "summary": "Her calculations helped send people into orbit and bring them home.",
+  "motif": "orbit → home",
+  "artwork": {
+    "image": "/mathematicians/katherine-johnson/diptych.png",
+    "portraitAlt": "AI illustrated abstract digital portrait of Katherine Johnson with orbital arcs.",
+    "sceneAlt": "Abstract digital NASA calculation room, chalk trajectories, and a spacecraft orbiting Earth."
+  },
+  "slides": [
+    {
+      "visualMode": "portrait",
+      "title": "Katherine\nJohnson",
+      "kicker": "MINDS BEHIND THE MATHEMATICS",
+      "body": "1918-2020 · United States",
+      "caption": "When the path had to be right, astronauts trusted her numbers.",
+      "timing": "1 minute",
+      "note": "Introduce Johnson as a NASA mathematician whose trajectory work supported early human spaceflight and later missions."
+    },
+    {
+      "visualMode": "scene",
+      "title": "She counted\neverything",
+      "kicker": "JOHNSON · THE PERSON",
+      "body": "Steps. Plates. Stars. Anything that could be counted.",
+      "milestones": [
+        {
+          "label": "School",
+          "detail": "Entered high school at ten"
+        },
+        {
+          "label": "Work",
+          "detail": "Asked to join briefings where women had not been included"
+        }
+      ],
+      "caption": "Curiosity can sound like: how many?",
+      "timing": "1 minute",
+      "note": "NASA's biography recounts her childhood love of counting. Pair talent with the barriers she navigated as a Black woman. Anecdote: As a child she counted steps, dishes, and anything else available; decades later John Glenn personally asked her to recheck the computer's orbit figures before Friendship 7."
+    },
+    {
+      "visualMode": "idea",
+      "title": "Where will the\nspacecraft meet Earth?",
+      "kicker": "JOHNSON · THE IDEA",
+      "body": "Orbit and rotation turn return into a timing problem.",
+      "formula": "position(t) + Earth(t)",
+      "caption": "A correct equation is also a safe journey home.",
+      "timing": "1 minute",
+      "note": "Keep the orbital mechanics conceptual. Emphasise modeling, calculation, verification, and consequences."
+    },
+    {
+      "visualMode": "legacy",
+      "title": "Check the computer's\nnumbers",
+      "kicker": "JOHNSON · THE LEGACY",
+      "body": "John Glenn asked Johnson to verify the electronic computer's trajectory calculations.",
+      "milestones": [
+        {
+          "label": "1962",
+          "detail": "Glenn orbits Earth"
+        },
+        {
+          "label": "Confidence",
+          "detail": "Human understanding validates automated output"
+        }
+      ],
+      "caption": "Trust grows from verification, not mystery.",
+      "timing": "1 minute",
+      "note": "Use the famous verification request to connect mathematical judgment with computing."
+    }
+  ],
+  "sources": [
+    "https://www.nasa.gov/people/katherine-johnson-biography/",
+    "https://www.nasa.gov/history/katherine-johnson-the-girl-who-loved-to-count/"
+  ]
+}

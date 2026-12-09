@@ -1,0 +1,76 @@
+{
+  "id": "paul-erdos",
+  "name": "Paul Erdős",
+  "lifespan": "1913-1996",
+  "region": "Hungary · worldwide",
+  "summary": "He turned mathematics into a worldwide conversation.",
+  "motif": "G = (V,E)",
+  "artwork": {
+    "image": "/mathematicians/paul-erdos/diptych.png",
+    "portraitAlt": "AI illustrated abstract digital portrait of Paul Erdős inside a glowing collaboration graph.",
+    "sceneAlt": "Abstract digital suitcase, coffee cup, handwritten conjectures, and a world network of collaborators."
+  },
+  "slides": [
+    {
+      "visualMode": "portrait",
+      "title": "Paul\nErdős",
+      "kicker": "MINDS BEHIND THE MATHEMATICS",
+      "body": "1913-1996 · Hungary / worldwide",
+      "caption": "He had no permanent home - and more collaborators than anyone expected.",
+      "timing": "1 minute",
+      "note": "Introduce Erdős through combinatorics, number theory, and his itinerant collaborative life."
+    },
+    {
+      "visualMode": "scene",
+      "title": "My brain\nis open",
+      "kicker": "ERDŐS · THE PERSON",
+      "body": "He arrived with a suitcase, shared problems, and moved to the next collaborator.",
+      "milestones": [
+        {
+          "label": "1,500+",
+          "detail": "Research papers"
+        },
+        {
+          "label": "500+",
+          "detail": "Coauthors"
+        }
+      ],
+      "caption": "He called children ‘epsilons' - small, positive quantities.",
+      "timing": "1 minute",
+      "note": "Use his characteristic greeting and ‘epsilons' vocabulary as sourced lightness. Do not glamorise the unhealthy parts of his lifestyle. Anecdote: In 1941 Erdős and two colleagues were arrested near a military radio transmitter after becoming so absorbed in mathematics that they missed a no-trespassing sign."
+    },
+    {
+      "visualMode": "idea",
+      "title": "Prove existence\nwith randomness",
+      "kicker": "ERDŐS · THE IDEA",
+      "body": "If a random object has positive probability of being good, a good object exists.",
+      "formula": "P(good) > 0 ⇒ ∃ good",
+      "caption": "A proof can show something exists without constructing it.",
+      "timing": "1 minute",
+      "note": "Give a simple colouring intuition. This is the probabilistic method's central surprise."
+    },
+    {
+      "visualMode": "legacy",
+      "title": "A graph of\nmathematical friendship",
+      "kicker": "ERDŐS · THE LEGACY",
+      "body": "Your Erdős number is your collaboration distance from him.",
+      "milestones": [
+        {
+          "label": "1",
+          "detail": "Coauthored with Erdős"
+        },
+        {
+          "label": "2",
+          "detail": "Coauthored with one of his coauthors"
+        }
+      ],
+      "caption": "The joke became a real network dataset.",
+      "timing": "1 minute",
+      "note": "Connect the Erdős number to graph distance and to mathematics as a social activity."
+    }
+  ],
+  "sources": [
+    "https://mathshistory.st-andrews.ac.uk/Biographies/Erdos/",
+    "https://www.oakland.edu/enp/"
+  ]
+}

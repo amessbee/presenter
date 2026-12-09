@@ -1,0 +1,73 @@
+{
+  "id": "blaise-pascal",
+  "name": "Blaise Pascal",
+  "lifespan": "1623-1662",
+  "region": "France",
+  "summary": "He connected chance, counting, and computation.",
+  "motif": "△",
+  "artwork": {
+    "image": "/mathematicians/blaise-pascal/diptych.png",
+    "portraitAlt": "AI illustrated abstract digital portrait of Blaise Pascal with a glowing number triangle.",
+    "sceneAlt": "Abstract digital Pascaline mechanism beside letters about games of chance."
+  },
+  "slides": [
+    {
+      "visualMode": "portrait",
+      "title": "Blaise\nPascal",
+      "kicker": "MINDS BEHIND THE MATHEMATICS",
+      "body": "1623-1662 · France",
+      "caption": "A wager helped launch the mathematics of chance.",
+      "timing": "1 minute",
+      "note": "Present Pascal as a mathematician, physicist, inventor, and writer whose short life connected several fields."
+    },
+    {
+      "visualMode": "scene",
+      "title": "Build it for\nsomeone you love",
+      "kicker": "PASCAL · THE PERSON",
+      "body": "He designed a calculating machine to help his father's tax work.",
+      "milestones": [
+        {
+          "label": "19",
+          "detail": "Begins the Pascaline"
+        },
+        {
+          "label": "Problem",
+          "detail": "French money did not use one neat base"
+        }
+      ],
+      "caption": "Even the arithmetic machine had to fight the currency system.",
+      "timing": "1 minute",
+      "note": "The Pascaline handled additions and subtractions. Its design was complicated by the era's mixed-base French currency. Anecdote: Pascal's father removed the mathematics books until age fifteen; at twelve, Pascal worked out geometry on his own, convincing his father to give him Euclid."
+    },
+    {
+      "visualMode": "idea",
+      "title": "Chance has\na structure",
+      "kicker": "PASCAL · THE IDEA",
+      "body": "Count the equally possible paths.",
+      "formula": "C(n,k) = C(n−1,k−1) + C(n−1,k)",
+      "caption": "The triangle turns choices into numbers.",
+      "timing": "1 minute",
+      "note": "Link Pascal's correspondence with Fermat about games of chance to combinations and the triangle known in many cultures long before him."
+    },
+    {
+      "visualMode": "legacy",
+      "title": "A pocket-sized\nmathematical world",
+      "kicker": "PASCAL · THE LEGACY",
+      "body": "Probability now guides science, algorithms, risk, and inference.",
+      "milestones": [
+        {
+          "label": "Machines",
+          "detail": "Arithmetic made mechanical"
+        },
+        {
+          "label": "Uncertainty",
+          "detail": "Chance made mathematical"
+        }
+      ],
+      "caption": "Which uncertain decision would you like to measure?",
+      "timing": "1 minute",
+      "note": "Invite a quick example from students. Stress that uncertainty is not the absence of mathematics; it is a subject for mathematics."
+    }
+  ],
+  "sources": ["https://mathshistory.st-andrews.ac.uk/Biographies/Pascal/"]
+}

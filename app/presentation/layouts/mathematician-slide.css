@@ -1,0 +1,319 @@
+.mathematician-slide {
+  background:
+    radial-gradient(ellipse at 90% 15%, #ffc56b45, transparent 50%),
+    linear-gradient(125deg, var(--paper), color-mix(in srgb, var(--paper) 78%, #56cdb9));
+  color: var(--ink);
+}
+.mathematician-slide::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0.6cqw;
+  z-index: 2;
+  background: linear-gradient(90deg, #6264d9, #22b9ae 45%, #ffbc70 75%, #f48292);
+}
+.math-person-document {
+  background:
+    radial-gradient(ellipse at 90% 15%, #ffc56b50, transparent 50%),
+    linear-gradient(125deg, var(--paper), color-mix(in srgb, var(--paper) 76%, #a892eb));
+}
+.math-person-portrait .math-person-image img {
+  border-radius: 1.6cqw;
+}
+.math-person-document .math-person-image img {
+  filter: drop-shadow(0.7cqw 0.7cqw 0 #7c65bc35);
+}
+.math-person-image {
+  position: absolute;
+  inset: 5% 5% 12% 51%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.math-person-image img {
+  width: 100%;
+  height: 94%;
+  object-fit: contain;
+  min-height: 0;
+}
+
+.math-person-image-crop {
+  width: 100%;
+  height: 94%;
+  border-radius: 1.6cqw;
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 200% 100%;
+}
+.math-person-image.crop-right .math-person-image-crop {
+  background-position: right center;
+}
+.math-person-image figcaption {
+  margin-top: 0.65cqw;
+  font-size: 0.8cqw;
+  line-height: 1.3;
+  color: var(--muted);
+  text-align: center;
+}
+.math-person-copy {
+  position: absolute;
+  inset: 12% 52% 15% 6%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.math-person-copy h1 {
+  margin: 1cqw 0 1.5cqw;
+  font-size: 4.6cqw;
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+  white-space: pre-line;
+}
+.math-person-intro {
+  font-size: 1.9cqw;
+  line-height: 1.35;
+  margin: 0;
+}
+.math-person-milestones {
+  display: flex;
+  gap: 1.3cqw;
+  margin: 3cqw 0 0;
+}
+.math-person-milestones > div {
+  flex: 1;
+  min-width: 0;
+  padding: 0.8cqw 1cqw;
+  border-radius: 0.7cqw;
+  border-top: 0.2cqw solid #ffc58e;
+  background: #efa15718;
+}
+.math-person-milestones > div:nth-child(even) {
+  border-color: #86e4d8;
+  background: #4cd4cc18;
+}
+.math-person-milestones dt {
+  color: var(--blue);
+  font-size: 2.9cqw;
+  font-weight: 750;
+}
+.math-person-milestones dd {
+  margin: 0.4cqw 0 0;
+  font-size: 1.35cqw;
+  line-height: 1.35;
+}
+.math-person-formula {
+  margin: 3cqw 0 0.8cqw;
+  padding: 0.9cqw 1.3cqw;
+  width: fit-content;
+  border-radius: 0.8cqw;
+  border-left: 0.35cqw solid #edaa58;
+  background: color-mix(in srgb, var(--paper) 85%, #a892eb);
+  font-size: 3.2cqw;
+  color: var(--blue);
+  font-family: "DejaVu Sans", "Segoe UI", sans-serif;
+}
+.math-person-caption {
+  margin: 1.4cqw 0 0;
+  font-size: 1.4cqw;
+  line-height: 1.4;
+  white-space: pre-line;
+}
+.math-person-scene {
+  background: #061021;
+  color: #fff;
+}
+.math-person-scene .math-person-image {
+  inset: 0;
+  display: block;
+}
+.math-person-scene .math-person-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.math-person-scene .math-person-image-crop {
+  height: 100%;
+  border-radius: 0;
+}
+.math-person-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, #201a4df5, #152c48b8 40%, transparent 72%);
+  pointer-events: none;
+}
+.math-person-scene .math-person-copy {
+  z-index: 1;
+  right: 55%;
+}
+.math-person-scene .kicker,
+.math-person-scene .math-person-milestones dt {
+  color: #ffc58e;
+}
+.math-person-scene .math-person-milestones > div:nth-child(even) dt {
+  color: #86e4d8;
+}
+.math-person-scene .math-person-image figcaption {
+  position: absolute;
+  right: 5%;
+  bottom: 8%;
+  z-index: 1;
+  color: #fff;
+  text-shadow: 0 1px 4px #000;
+}
+.math-person-scene .slide-footer {
+  z-index: 1;
+  color: #d5dfec;
+}
+.math-person-idea,
+.math-person-legacy {
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 78% 30%, #2bced055, transparent 22%),
+    radial-gradient(circle at 84% 70%, #ffba6655, transparent 30%),
+    linear-gradient(130deg, #091630, #20245c 52%, #4a2866);
+  color: #fff;
+}
+.math-person-legacy {
+  background:
+    radial-gradient(circle at 78% 25%, #fb7c9650, transparent 25%),
+    radial-gradient(circle at 84% 72%, #58d7ca50, transparent 28%),
+    linear-gradient(130deg, #18143b, #253f67 58%, #284b51);
+}
+.math-person-idea .math-person-copy,
+.math-person-legacy .math-person-copy {
+  z-index: 2;
+  inset: 10% 57% 13% 6%;
+  justify-content: center;
+}
+.math-person-idea .kicker,
+.math-person-legacy .kicker {
+  color: #8ff3df;
+}
+.math-person-idea .math-person-copy h1,
+.math-person-legacy .math-person-copy h1 {
+  font-size: 3.85cqw;
+}
+.math-person-idea .math-person-intro,
+.math-person-legacy .math-person-intro {
+  max-width: 32cqw;
+  color: #e8edff;
+  font-size: 1.55cqw;
+}
+.math-person-idea .math-person-image,
+.math-person-legacy .math-person-image {
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 0 47%;
+  display: block;
+}
+.math-person-idea .math-person-image-crop,
+.math-person-legacy .math-person-image-crop {
+  height: 100%;
+  border-radius: 0;
+}
+.math-person-idea::after,
+.math-person-legacy::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(90deg, #111942 0 41%, #111942ee 46%, transparent 72%);
+  pointer-events: none;
+}
+.math-person-legacy::after {
+  background: linear-gradient(90deg, #17274c 0 41%, #17274cee 46%, transparent 72%);
+}
+.math-person-idea .math-person-image figcaption,
+.math-person-legacy .math-person-image figcaption {
+  position: absolute;
+  right: 4%;
+  bottom: 8%;
+  z-index: 2;
+  color: #fff;
+  text-shadow: 0 1px 4px #000;
+}
+.math-person-idea .math-person-formula {
+  margin-top: 1.6cqw;
+  padding: 0.75cqw 0 0.75cqw 1.1cqw;
+  max-width: 35cqw;
+  border-left-color: #ffc470;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 2.25cqw;
+}
+.math-person-idea .math-person-caption,
+.math-person-legacy .math-person-caption {
+  margin-top: 0.8cqw;
+  color: #dfeaff;
+  font-size: 1.2cqw;
+}
+.math-person-legacy .math-person-milestones {
+  position: relative;
+  flex-direction: column;
+  gap: 0.8cqw;
+  margin-top: 1.3cqw;
+  padding-left: 1.15cqw;
+  border-left: 0.14cqw solid #ffffff55;
+}
+.math-person-legacy .math-person-milestones > div {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.math-person-legacy .math-person-milestones dt {
+  color: #8ff3df;
+  font-size: 1.45cqw;
+}
+.math-person-legacy .math-person-milestones > div:nth-child(even) dt {
+  color: #ffc678;
+}
+.math-person-legacy .math-person-milestones dd {
+  margin-top: 0.18cqw;
+  color: #f1f4ff;
+  font-size: 1.08cqw;
+  line-height: 1.25;
+}
+.math-person-motif {
+  position: absolute;
+  inset: 8% 4% 8% 56%;
+  display: grid;
+  place-items: center;
+  border: 0.12cqw solid #ffffff22;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(
+      circle at center,
+      transparent 0 2.2cqw,
+      #ffffff14 2.3cqw 2.4cqw
+    ),
+    conic-gradient(from 20deg, #58dbc988, #4f73dc55, #f49a7d88, #ffca6d55, #58dbc988);
+  box-shadow: 0 0 5cqw #64dcca33;
+}
+.math-person-motif::before,
+.math-person-motif::after {
+  content: "";
+  position: absolute;
+  width: 74%;
+  height: 0.15cqw;
+  background: linear-gradient(90deg, transparent, #fff9, transparent);
+  transform: rotate(35deg);
+}
+.math-person-motif::after {
+  transform: rotate(-55deg);
+}
+.math-person-motif span {
+  position: relative;
+  z-index: 1;
+  font-family: "DejaVu Sans", "Segoe UI", sans-serif;
+  font-size: 7.5cqw;
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 0 2.5cqw #77ead5;
+}
+.math-person-idea .slide-footer,
+.math-person-legacy .slide-footer {
+  color: #cfdbef;
+}

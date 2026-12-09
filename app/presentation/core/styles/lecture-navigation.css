@@ -1,0 +1,36 @@
+.lecture-navigation {
+  position: absolute;
+  right: 4.2%;
+  top: 3.2%;
+  z-index: 6;
+  display: flex;
+  gap: 0.7cqw;
+  font-size: 1.25cqw;
+  font-weight: 700;
+}
+
+.lecture-navigation a {
+  padding: 0.7cqw 1.1cqw;
+  border: 1px solid currentColor;
+  border-radius: 0.5cqw;
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.lecture-navigation a:hover,
+.lecture-navigation a:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.lecture-navigation a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media print {
+  .lecture-navigation {
+    display: none;
+  }
+}

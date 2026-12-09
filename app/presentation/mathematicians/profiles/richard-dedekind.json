@@ -1,0 +1,76 @@
+{
+  "id": "richard-dedekind",
+  "name": "Richard Dedekind",
+  "lifespan": "1831-1916",
+  "region": "Germany",
+  "summary": "He made the number line rigorous using sets and cuts.",
+  "motif": "A | B",
+  "artwork": {
+    "image": "/mathematicians/richard-dedekind/diptych.png",
+    "portraitAlt": "AI illustrated abstract digital portrait of Richard Dedekind beside a luminous cut in a number line.",
+    "sceneAlt": "Abstract digital number line split around an irrational point beside cello strings."
+  },
+  "slides": [
+    {
+      "visualMode": "portrait",
+      "title": "Richard\nDedekind",
+      "kicker": "MINDS BEHIND THE MATHEMATICS",
+      "body": "1831-1916 · Germany",
+      "caption": "He asked what a number really is.",
+      "timing": "1 minute",
+      "note": "Dedekind worked on algebraic number theory and the foundations of the real and natural numbers."
+    },
+    {
+      "visualMode": "scene",
+      "title": "Listen for\nthe missing note",
+      "kicker": "DEDEKIND · THE PERSON",
+      "body": "He played cello in a family musical ensemble.",
+      "milestones": [
+        {
+          "label": "Music",
+          "detail": "Continuity heard as movement"
+        },
+        {
+          "label": "Mathematics",
+          "detail": "Continuity rebuilt from order"
+        }
+      ],
+      "caption": "A number line has no audible gaps - but proving that takes work.",
+      "timing": "1 minute",
+      "note": "Use the cello as a human detail, then carefully separate metaphor from historical cause. Anecdote: Dedekind was an accomplished pianist and cellist and even composed a chamber opera to a libretto written by his brother."
+    },
+    {
+      "visualMode": "idea",
+      "title": "Create a number\nfrom a cut",
+      "kicker": "DEDEKIND · THE IDEA",
+      "body": "Split rational numbers into a lower set and an upper set.",
+      "formula": "A | B → one real number",
+      "caption": "Even √2 can be located without writing all its digits.",
+      "timing": "1 minute",
+      "note": "Describe a Dedekind cut intuitively: every lower rational lies below every upper rational, and the boundary defines a real number."
+    },
+    {
+      "visualMode": "legacy",
+      "title": "Infinity through\nself-matching",
+      "kicker": "DEDEKIND · THE LEGACY",
+      "body": "An infinite set can match a proper part of itself.",
+      "milestones": [
+        {
+          "label": "Finite",
+          "detail": "A proper part is smaller"
+        },
+        {
+          "label": "Infinite",
+          "detail": "A proper part may pair with the whole"
+        }
+      ],
+      "caption": "Definitions can turn intuition into a theorem.",
+      "timing": "1 minute",
+      "note": "Link his set-based definition of infinity to bijections and later foundational work."
+    }
+  ],
+  "sources": [
+    "https://mathshistory.st-andrews.ac.uk/Biographies/Dedekind/",
+    "https://mathshistory.st-andrews.ac.uk/DSB/Dedekind.pdf"
+  ]
+}

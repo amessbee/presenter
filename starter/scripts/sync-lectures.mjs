@@ -1,0 +1,1 @@
+../.presenter/scripts/sync-lectures.mjs

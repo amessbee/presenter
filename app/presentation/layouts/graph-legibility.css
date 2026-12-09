@@ -1,0 +1,166 @@
+/* Projection typography for Lectures 26–28 only. Body copy is never shrunk to fit. */
+.graph-unit {
+  width: 100%;
+  height: 100%;
+}
+.graph-unit .slide.proof-slide .proof-heading {
+  inset: 4% 5.5% auto;
+}
+.graph-unit .slide.proof-slide .proof-heading h1 {
+  font-size: 3.6cqw;
+  line-height: 1.12;
+}
+.graph-unit .slide.proof-slide .proof-heading .kicker,
+.graph-unit .graph-cover-copy .kicker {
+  font-size: 1.1cqw;
+  margin-bottom: 0.8cqw;
+}
+.graph-unit .slide.proof-slide .proof-body {
+  inset: 25% 6% 18%;
+  gap: 1.1cqw;
+}
+.graph-unit .slide.proof-slide.proof-illustrated .proof-body {
+  right: 52%;
+}
+.graph-unit .slide.proof-slide .proof-figure {
+  inset: 24% 4% 18% 51%;
+  padding: 0.5cqw;
+}
+.graph-unit .slide.proof-slide .proof-intro,
+.graph-unit .slide.proof-slide .proof-question > div > p {
+  font-size: 2.2cqw;
+  line-height: 1.3;
+}
+.graph-unit .slide.proof-slide .proof-formula {
+  font-size: 2.4cqw;
+  line-height: 1.35;
+  padding: 0;
+}
+.graph-unit .slide.proof-slide .proof-beats {
+  grid-template-columns: 1fr;
+  gap: 1cqw;
+}
+.graph-unit .slide.proof-slide .proof-beats h2 {
+  font-size: 1.55cqw;
+  line-height: 1.25;
+}
+.graph-unit .slide.proof-slide .proof-beats section > p:not(.proof-formula),
+.graph-unit .slide.proof-slide .proof-question-answer p,
+.graph-unit .slide.proof-slide .proof-answer p {
+  font-size: 2.05cqw;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.graph-unit .slide.proof-slide .proof-question-answer p {
+  color: var(--blue);
+}
+.graph-unit .slide.proof-slide .proof-caption {
+  left: 6%;
+  right: 6%;
+  bottom: 8.5%;
+  font-size: 1.8cqw;
+  line-height: 1.25;
+  padding-top: 0.65cqw;
+  text-align: left;
+  color: var(--ink);
+}
+.graph-unit .slide.proof-slide .proof-table th {
+  font-size: 1.5cqw;
+  line-height: 1.25;
+  padding: 0.5cqw 0.7cqw;
+}
+.graph-unit .slide.proof-slide .proof-table td {
+  font-size: 2.05cqw;
+  line-height: 1.25;
+  padding: 0.6cqw 0.7cqw;
+}
+.graph-unit .slide.proof-slide .proof-questions {
+  gap: 1.2cqw;
+}
+.graph-unit .slide.proof-slide .proof-question {
+  padding: 0.9cqw 1.1cqw;
+}
+.graph-unit .slide.proof-slide .proof-question-number {
+  font-size: 1.2cqw;
+  margin-bottom: 0.5cqw;
+}
+.graph-unit .slide.proof-slide .proof-question-answer p {
+  margin-top: 0.6cqw;
+}
+.graph-unit .math-figure .math-figure-captions {
+  font-size: 1.7cqw;
+  line-height: 1.25;
+  min-height: 0;
+  color: var(--ink);
+}
+.graph-unit .relation-panel h2 {
+  font-size: 1.8cqw;
+}
+.graph-unit .relation-panel > p {
+  font-size: 1.7cqw;
+  color: var(--ink);
+}
+.graph-unit .graph-cover-copy {
+  right: 43%;
+}
+.graph-unit .graph-cover-question,
+.graph-unit .math-lecture-cover-body,
+.graph-unit .proof-art-copy > p:not(.kicker):not(.proof-formula) {
+  font-size: 2.25cqw;
+  line-height: 1.3;
+}
+.graph-unit .graph-agenda li,
+.graph-unit .graph-closing-next {
+  font-size: 1.85cqw;
+  line-height: 1.3;
+}
+.graph-unit .graph-agenda {
+  gap: 1cqw;
+}
+.graph-unit .graph-agenda li::before {
+  font-size: 1.2cqw;
+}
+.graph-unit .slide .slide-footer {
+  font-size: 0.85cqw;
+}
+.graph-unit .graph-poll-options > div {
+  font-size: 2.1cqw;
+}
+.graph-unit .graph-poll-options b {
+  font-size: 1.5cqw;
+}
+.graph-unit .graph-deck-theme-poll .proof-body {
+  justify-content: flex-end;
+}
+.graph-unit .graph-deck-theme-poll .proof-intro {
+  position: absolute;
+  top: 0;
+}
+/* Paired drawings need a full-width figure, followed by the task. */
+.graph-unit-wide-figure .slide.proof-slide .proof-figure {
+  inset: 22% 6% 42%;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.graph-unit-wide-figure .slide.proof-slide.proof-illustrated .proof-body {
+  inset: 60% 6% 17%;
+}
+.graph-unit-wide-figure .slide.proof-slide .proof-intro {
+  font-size: 2.05cqw;
+}
+.graph-unit-wide-figure .slide.proof-slide .proof-beats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3cqw;
+}
+.graph-unit-wide-figure .slide.proof-slide .proof-question {
+  padding: 0.5cqw 0;
+  border: 0;
+  background: none;
+}
+.graph-unit-wide-figure .slide.proof-slide .proof-question-number {
+  display: none;
+}
+.graph-unit-wide-figure .slide.proof-slide .proof-table td {
+  padding: 0.3cqw 0.7cqw;
+}

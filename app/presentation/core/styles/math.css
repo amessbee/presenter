@@ -1,0 +1,11 @@
+/* Inline LaTeX rendered by MathText.tsx (see docs/MAINTAINING.md, "Math and
+   LaTeX"). KaTeX ships without a text color, so this only needs to make sure
+   nothing in the cascade accidentally overrides the inherited theme color or
+   breaks its baseline alignment with surrounding text. */
+.math-inline,
+.math-inline .katex {
+  color: inherit;
+}
+.math-inline {
+  white-space: normal;
+}

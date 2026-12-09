@@ -1,0 +1,76 @@
+{
+  "id": "yang-hui",
+  "name": "Yang Hui",
+  "lifespan": "c. 1238-1298",
+  "region": "China",
+  "summary": "He taught algorithms through diagrams centuries before modern notation.",
+  "motif": "1 3 3 1",
+  "artwork": {
+    "image": "/mathematicians/yang-hui/diptych.png",
+    "portraitAlt": "AI imagined abstract digital portrait of Yang Hui beside a luminous counting triangle.",
+    "sceneAlt": "Abstract digital Chinese mathematical manuscript, rods, magic squares, and number triangles."
+  },
+  "slides": [
+    {
+      "visualMode": "portrait",
+      "title": "Yang Hui",
+      "kicker": "MINDS BEHIND THE MATHEMATICS",
+      "body": "c. 1238-1298 · China",
+      "caption": "A familiar triangle had a long life before Pascal.",
+      "timing": "1 minute",
+      "note": "No reliable portrait survives; this is AI imagined. Introduce Yang Hui as a Chinese mathematician and teacher of computational methods."
+    },
+    {
+      "visualMode": "scene",
+      "title": "A diagram travels\nthrough time",
+      "kicker": "YANG HUI · THE PERSON",
+      "body": "His 1261 book printed a triangular array credited to earlier Chinese work.",
+      "milestones": [
+        {
+          "label": "1261",
+          "detail": "A surviving printed triangle"
+        },
+        {
+          "label": "Before Pascal",
+          "detail": "About four centuries earlier"
+        }
+      ],
+      "caption": "Names can hide a mathematical idea's many homes.",
+      "timing": "1 minute",
+      "note": "Call it Yang Hui's triangle in this context. Explain that related arrays appeared in several mathematical cultures. Anecdote from his books: Yang selected representative problems, explained their logic, solved a numerical case, and then showed students how to adapt the method instead of relying on rote learning."
+    },
+    {
+      "visualMode": "idea",
+      "title": "Each entry remembers\ntwo parents",
+      "kicker": "YANG HUI · THE IDEA",
+      "body": "Build a new row by adding adjacent entries above.",
+      "formula": "C(n,k) = C(n−1,k−1) + C(n−1,k)",
+      "caption": "One pattern links counting, algebra, and probability.",
+      "timing": "1 minute",
+      "note": "Have students generate the next row and name two places the coefficients appear."
+    },
+    {
+      "visualMode": "legacy",
+      "title": "History has\nmore than one centre",
+      "kicker": "YANG HUI · THE LEGACY",
+      "body": "Mathematical ideas often emerge, move, and reappear across languages.",
+      "milestones": [
+        {
+          "label": "Look again",
+          "detail": "Who recorded the idea?"
+        },
+        {
+          "label": "Look wider",
+          "detail": "Where else did it develop?"
+        }
+      ],
+      "caption": "A broader history makes the mathematics richer.",
+      "timing": "1 minute",
+      "note": "Use the naming surprise to cultivate curiosity rather than a contest over a single inventor."
+    }
+  ],
+  "sources": [
+    "https://mathshistory.st-andrews.ac.uk/Biographies/Yang_Hui/",
+    "https://www.britannica.com/science/Pascals-triangle"
+  ]
+}

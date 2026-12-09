@@ -1,0 +1,304 @@
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+[data-deck-shared],
+[data-deck-shared] * {
+  animation: none !important;
+  transition: none !important;
+}
+::view-transition-group(deck-stage) {
+  overflow: hidden;
+  border-radius: 1.1rem;
+  animation-duration: 1s;
+  animation-timing-function: cubic-bezier(0.22, 0.72, 0.22, 1);
+}
+html[data-slide-frame-rounded="false"]::view-transition-group(deck-stage) {
+  border-radius: 0;
+}
+::view-transition-old(deck-stage),
+::view-transition-new(deck-stage) {
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: normal;
+  backface-visibility: hidden;
+  transform-origin: center;
+}
+
+html[data-slide-transition="morph"]::view-transition-old(deck-stage) {
+  animation: deckMorphOut 1.35s ease-in-out both;
+}
+html[data-slide-transition="morph"]::view-transition-new(deck-stage) {
+  animation: deckMorphIn 1.35s ease-in-out both;
+}
+html[data-slide-transition="crossfade"]::view-transition-old(deck-stage) {
+  animation: deckFadeOut 0.75s ease both;
+}
+html[data-slide-transition="crossfade"]::view-transition-new(deck-stage) {
+  animation: deckFadeIn 0.75s ease both;
+}
+html[data-slide-transition="dissolve"]::view-transition-old(deck-stage) {
+  animation: deckDissolveOut 1.05s ease-in both;
+}
+html[data-slide-transition="dissolve"]::view-transition-new(deck-stage) {
+  animation: deckDissolveIn 1.05s ease-out both;
+}
+html[data-slide-transition="slide-left"]::view-transition-old(deck-stage) {
+  animation: deckSlideLeftOut 0.72s ease-in-out both;
+}
+html[data-slide-transition="slide-left"]::view-transition-new(deck-stage) {
+  animation: deckSlideLeftIn 0.72s ease-in-out both;
+}
+html[data-slide-transition="slide-right"]::view-transition-old(deck-stage) {
+  animation: deckSlideRightOut 0.72s ease-in-out both;
+}
+html[data-slide-transition="slide-right"]::view-transition-new(deck-stage) {
+  animation: deckSlideRightIn 0.72s ease-in-out both;
+}
+html[data-slide-transition="push-up"]::view-transition-old(deck-stage) {
+  animation: deckPushUpOut 0.78s ease-in-out both;
+}
+html[data-slide-transition="push-up"]::view-transition-new(deck-stage) {
+  animation: deckPushUpIn 0.78s ease-in-out both;
+}
+html[data-slide-transition="push-down"]::view-transition-old(deck-stage) {
+  animation: deckPushDownOut 0.78s ease-in-out both;
+}
+html[data-slide-transition="push-down"]::view-transition-new(deck-stage) {
+  animation: deckPushDownIn 0.78s ease-in-out both;
+}
+html[data-slide-transition="zoom-in"]::view-transition-old(deck-stage) {
+  animation: deckZoomInOut 0.82s ease both;
+}
+html[data-slide-transition="zoom-in"]::view-transition-new(deck-stage) {
+  animation: deckZoomInIn 0.82s ease both;
+}
+html[data-slide-transition="zoom-out"]::view-transition-old(deck-stage) {
+  animation: deckZoomOutOut 0.82s ease both;
+}
+html[data-slide-transition="zoom-out"]::view-transition-new(deck-stage) {
+  animation: deckZoomOutIn 0.82s ease both;
+}
+html[data-slide-transition="flip"]::view-transition-old(deck-stage) {
+  animation: deckFlipOut 0.9s ease-in both;
+}
+html[data-slide-transition="flip"]::view-transition-new(deck-stage) {
+  animation: deckFlipIn 0.9s ease-out both;
+}
+html[data-slide-transition="cube"]::view-transition-old(deck-stage) {
+  animation: deckCubeOut 0.95s ease-in-out both;
+}
+html[data-slide-transition="cube"]::view-transition-new(deck-stage) {
+  animation: deckCubeIn 0.95s ease-in-out both;
+}
+html[data-slide-transition="iris"]::view-transition-old(deck-stage) {
+  animation: deckIrisOut 0.92s ease-in both;
+}
+html[data-slide-transition="iris"]::view-transition-new(deck-stage) {
+  animation: deckIrisIn 0.92s ease-out both;
+}
+html[data-slide-transition="blur"]::view-transition-old(deck-stage) {
+  animation: deckBlurOut 0.92s ease-in both;
+}
+html[data-slide-transition="blur"]::view-transition-new(deck-stage) {
+  animation: deckBlurIn 0.92s ease-out both;
+}
+
+/* Directional transitions mirror themselves when navigating backward. */
+html[data-slide-direction="backward"][data-slide-transition="slide-left"]::view-transition-old(
+    deck-stage
+  ) {
+  animation-name: deckSlideRightOut;
+}
+html[data-slide-direction="backward"][data-slide-transition="slide-left"]::view-transition-new(
+    deck-stage
+  ) {
+  animation-name: deckSlideRightIn;
+}
+html[data-slide-direction="backward"][data-slide-transition="slide-right"]::view-transition-old(
+    deck-stage
+  ) {
+  animation-name: deckSlideLeftOut;
+}
+html[data-slide-direction="backward"][data-slide-transition="slide-right"]::view-transition-new(
+    deck-stage
+  ) {
+  animation-name: deckSlideLeftIn;
+}
+html[data-slide-direction="backward"][data-slide-transition="push-up"]::view-transition-old(
+    deck-stage
+  ) {
+  animation-name: deckPushDownOut;
+}
+html[data-slide-direction="backward"][data-slide-transition="push-up"]::view-transition-new(
+    deck-stage
+  ) {
+  animation-name: deckPushDownIn;
+}
+html[data-slide-direction="backward"][data-slide-transition="push-down"]::view-transition-old(
+    deck-stage
+  ) {
+  animation-name: deckPushUpOut;
+}
+html[data-slide-direction="backward"][data-slide-transition="push-down"]::view-transition-new(
+    deck-stage
+  ) {
+  animation-name: deckPushUpIn;
+}
+
+@keyframes deckMorphOut {
+  to {
+    opacity: 0.16;
+    filter: blur(18px) saturate(0.7);
+    transform: scale(0.975);
+  }
+}
+@keyframes deckMorphIn {
+  from {
+    opacity: 0.12;
+    filter: blur(22px) saturate(1.35);
+    transform: scale(1.025);
+  }
+}
+@keyframes deckFadeOut {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes deckFadeIn {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes deckDissolveOut {
+  to {
+    opacity: 0;
+    filter: blur(10px) contrast(1.8);
+  }
+}
+@keyframes deckDissolveIn {
+  from {
+    opacity: 0;
+    filter: blur(10px) contrast(1.8);
+  }
+}
+@keyframes deckSlideLeftOut {
+  to {
+    opacity: 0;
+    transform: translateX(-14%);
+  }
+}
+@keyframes deckSlideLeftIn {
+  from {
+    opacity: 0;
+    transform: translateX(14%);
+  }
+}
+@keyframes deckSlideRightOut {
+  to {
+    opacity: 0;
+    transform: translateX(14%);
+  }
+}
+@keyframes deckSlideRightIn {
+  from {
+    opacity: 0;
+    transform: translateX(-14%);
+  }
+}
+@keyframes deckPushUpOut {
+  to {
+    transform: translateY(-100%);
+  }
+}
+@keyframes deckPushUpIn {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes deckPushDownOut {
+  to {
+    transform: translateY(100%);
+  }
+}
+@keyframes deckPushDownIn {
+  from {
+    transform: translateY(-100%);
+  }
+}
+@keyframes deckZoomInOut {
+  to {
+    opacity: 0;
+    filter: blur(5px);
+    transform: scale(1.16);
+  }
+}
+@keyframes deckZoomInIn {
+  from {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+}
+@keyframes deckZoomOutOut {
+  to {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+}
+@keyframes deckZoomOutIn {
+  from {
+    opacity: 0;
+    filter: blur(5px);
+    transform: scale(1.16);
+  }
+}
+@keyframes deckFlipOut {
+  to {
+    opacity: 0;
+    transform: perspective(1200px) rotateY(-88deg);
+  }
+}
+@keyframes deckFlipIn {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) rotateY(88deg);
+  }
+}
+@keyframes deckCubeOut {
+  to {
+    opacity: 0.4;
+    transform: perspective(1200px) translateX(-48%) rotateY(72deg);
+  }
+}
+@keyframes deckCubeIn {
+  from {
+    opacity: 0.4;
+    transform: perspective(1200px) translateX(48%) rotateY(-72deg);
+  }
+}
+@keyframes deckIrisOut {
+  to {
+    opacity: 0;
+    clip-path: circle(0 at 50% 50%);
+  }
+}
+@keyframes deckIrisIn {
+  from {
+    clip-path: circle(0 at 50% 50%);
+  }
+  to {
+    clip-path: circle(75% at 50% 50%);
+  }
+}
+@keyframes deckBlurOut {
+  to {
+    opacity: 0;
+    filter: blur(28px);
+  }
+}
+@keyframes deckBlurIn {
+  from {
+    opacity: 0;
+    filter: blur(28px);
+  }
+}

@@ -1,0 +1,116 @@
+.relation-copy {
+  position: absolute;
+  inset: 27% 54% 17% 7%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.8cqw;
+}
+.relation-copy .proof-formula {
+  font-size: 1.85cqw;
+  line-height: 1.55;
+}
+.relation-copy .proof-answer p {
+  font-size: 1.65cqw;
+}
+.relation-figure {
+  position: absolute;
+  inset: 24% 6% 16% 49%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+.relation-figure svg {
+  width: 100%;
+  max-height: 100%;
+  overflow: visible;
+}
+.relation-diagram-slide.proof-large-figure .relation-figure {
+  inset: 23% 4% 13% 49%;
+}
+.relation-edge {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 4;
+}
+.relation-edge-solution {
+  stroke: var(--coral);
+  stroke-dasharray: 9 5;
+}
+.relation-arrow,
+.relation-point {
+  fill: var(--blue);
+}
+.relation-arrow-solution {
+  fill: var(--coral);
+}
+.relation-node {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.relation-node-label,
+.relation-group-label {
+  fill: var(--ink);
+  text-anchor: middle;
+  font-family: inherit;
+  font-size: 28px;
+  font-weight: 750;
+}
+.relation-group-label {
+  fill: var(--coral);
+  font-size: 24px;
+}
+.relation-axis {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.relation-grid {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2;
+}
+.relation-matrix {
+  border-collapse: separate;
+  border-spacing: 0.65cqw;
+  width: 95%;
+  table-layout: fixed;
+  text-align: center;
+}
+.relation-matrix th {
+  color: var(--coral);
+  font-size: 1.8cqw;
+}
+.relation-matrix td {
+  background: color-mix(in srgb, var(--ink) 5%, var(--paper));
+  border-radius: 0.5cqw;
+  color: var(--muted);
+  font-size: 2.35cqw;
+  font-weight: 750;
+  padding: 0.7cqw;
+}
+.relation-matrix .relation-one {
+  color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 17%, var(--paper));
+}
+.relation-reveal {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.relation-reveal.is-revealed {
+  visibility: visible;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .relation-reveal {
+    transition: none;
+  }
+}
+@media print {
+  .relation-reveal {
+    transition: none;
+  }
+}

@@ -1,0 +1,18 @@
+.print-deck {
+  display: none;
+}
+.pdf-status {
+  position: fixed;
+  z-index: 80;
+  left: 50%;
+  top: 1rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid #ffffff42;
+  border-radius: 2rem;
+  background: #101010ed;
+  color: white;
+  box-shadow: 0 0.8rem 2rem #0008;
+  font-size: 0.82rem;
+  font-weight: 800;
+  transform: translateX(-50%);
+}
