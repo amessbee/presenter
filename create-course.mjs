@@ -1,11 +1,13 @@
-import { cp, mkdir, readFile, rename, writeFile } from "node:fs/promises";
+#!/usr/bin/env node
+import { cp, mkdir, readFile, rename, symlink, writeFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
-import { basename, dirname, join, resolve } from "node:path";
+import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 const source = dirname(fileURLToPath(import.meta.url));
-const [directory, title, instructor = ""] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const [directory, title, instructor = ""] = args[0] === "create" ? args.slice(1) : args;
 if (!directory || !title)
-  throw Error('Usage: node create-course.mjs DIRECTORY "Course title" "Instructor"');
+  throw Error('Usage: presenter create DIRECTORY "Course title" "Instructor"');
 const destination = resolve(directory);
 const id = basename(destination).toLowerCase();
 if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id))
@@ -26,16 +28,16 @@ const json = async (path, value) => {
   await mkdir(dirname(file), { recursive: true });
   await writeFile(file, JSON.stringify(value, null, 2) + "\n");
 };
-const vendor = join(destination, "vendor");
-await mkdir(vendor);
-const archive = execFileSync(
-  "npm",
-  ["pack", "--silent", "--pack-destination", vendor],
-  { cwd: source, encoding: "utf8" },
-).trim();
+const release = JSON.parse(await readFile(join(source, "package.json")));
+const links = JSON.parse(await readFile(join(source, "starter-links.json")));
+for (const path of links) {
+  const file = join(destination, path);
+  await mkdir(dirname(file), { recursive: true });
+  await symlink(relative(dirname(file), join(destination, ".presenter", path)), file);
+}
 const pkg = JSON.parse(await readFile(join(destination, "package.json")));
 pkg.name = id;
-pkg.dependencies["@amessbee/presenter"] = "file:vendor/" + archive;
+pkg.dependencies["@amessbee/presenter"] = release.version;
 await json("package.json", pkg);
 await json("data/course.json", {
   id,
@@ -75,10 +77,6 @@ await cp(
   join(destination, "public/mathematicians"),
   options,
 );
-execFileSync(
-  "npm",
-  ["install", "--package-lock-only", "--ignore-scripts", "--no-audit", "--no-fund"],
-  { cwd: destination, stdio: "inherit" },
-);
+await rename(join(destination, "dependency-lock.json"), join(destination, "package-lock.json"));
 execFileSync("git", ["init", "-q"], { cwd: destination });
-console.log(`Created ${destination}. Run npm ci, then npm run dev in the new course.`);
+console.log(`Created ${destination}. Run npm install, then npm run dev in the new course.`);

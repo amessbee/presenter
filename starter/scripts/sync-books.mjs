@@ -1,1 +1,0 @@
-../.presenter/scripts/sync-books.mjs

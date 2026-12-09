@@ -1,0 +1,22 @@
+[
+  "app/presentation/authoring.ts",
+  "app/presentation/core",
+  "app/presentation/layouts",
+  "app/presentation/mathematicians",
+  "public/cards",
+  "public/cursors",
+  "public/doodles",
+  "public/doodles2",
+  "public/icons",
+  "scripts/editor",
+  "scripts/export-pdf.mjs",
+  "scripts/generate-cards.mjs",
+  "scripts/lecture-check.mjs",
+  "scripts/lecture-new.mjs",
+  "scripts/lib",
+  "scripts/present.mjs",
+  "scripts/presenter",
+  "scripts/sync-books.mjs",
+  "scripts/sync-lectures.mjs",
+  "scripts/timemachine-to-video.mjs"
+]

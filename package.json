@@ -1,15 +1,29 @@
 {
   "name": "@amessbee/presenter",
-  "version": "1.0.0",
-  "private": true,
+  "version": "1.0.1",
   "type": "module",
   "files": [
     "app",
     "scripts",
     "public",
-    "install.mjs"
+    "install.mjs",
+    "create-course.mjs",
+    "starter",
+    "starter-links.json",
+    "resources"
   ],
   "engines": {
     "node": ">=22.13.0"
+  },
+  "description": "A course slide presenter with a visual editor, tablet controls, and printable handouts.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amessbee/presenter.git"
+  },
+  "bin": {
+    "presenter": "create-course.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

@@ -1,1 +1,0 @@
-../../.presenter/app/presentation/authoring.ts

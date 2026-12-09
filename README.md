@@ -1,25 +1,37 @@
 # Presenter
 
-Create a course from this repository using Node 22.13+ and npm on macOS or Linux.
+Presenter runs interactive course slides, a visual slide editor, pen and
+highlighter tools, tablet controls, replay, and PDF export. Each course keeps
+its own slides, assets, and pinned Presenter version.
 
-    node create-course.mjs ../graph-ml "Graph Machine Learning" "Dr. Mudassir Shabbir"
-    cd ../graph-ml
-    npm ci
+## Create a course
+
+Use Node 22.13 or newer, npm, and Git on macOS or Linux.
+
+    npx @amessbee/presenter@1.0.1 create graph-ml "Graph Machine Learning" "Instructor"
+    cd graph-ml
+    npm install
     npm run dev
 
-Open the URL printed by the server. Use /editor to edit course files. Use
-npm run build and npm run present to pair a tablet, and npm run export:pdf
--- 01 to export. Run npm run lecture:new -- 02 "Title" to add a lecture.
+Open the URL printed by the server. Open /editor to edit the course files.
+Commit the resulting package-lock.json and use npm ci on subsequent checkouts.
 
-A course owns its data/course.json, data/lectures.json, lecture modules,
-public lecture assets, and shared feedback and action-item text. Keep its course
-ID stable after teaching starts. Custom TSX slides can import from
-../../authoring in a lecture directory, or use the individual core and layouts
-modules. Optional mathematician profiles use artwork in public/mathematicians.
+## Teach and author
 
-The course vendors a release tarball and pins its integrity in package-lock.json.
-npm ci installs the runtime and links it to that course's data. Edit Presenter
-in this repository. To release an update, bump its version, run npm pack
---pack-destination /path/to/course/vendor and install the resulting file in
-the course with npm install ./vendor/<tarball>. Run npm run postinstall after
-changing the dependency. Commit the archive, manifest and lock in the course.
+    npm run lecture:new -- 02 "Node features"
+    npm run build
+    npm run present
+    npm run export:pdf -- 01
+
+Custom TSX slides can import the shared player types and layouts from
+../../authoring in a lecture directory. Course settings live in data/course.json
+and the lecture catalog lives in data/lectures.json. Keep the course ID stable
+to preserve saved annotations.
+
+## Upgrade an existing Presenter course
+
+    npm install --save-exact @amessbee/presenter@1.0.1
+    npm run postinstall
+
+Install Chromium with npx playwright install chromium if PDF export cannot
+locate a browser. Tablet pairing uses the local presentation server.
