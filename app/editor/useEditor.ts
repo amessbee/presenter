@@ -75,7 +75,9 @@ export function useEditor() {
         setStatus("All changes saved");
         try {
           const session = JSON.parse(
-            sessionStorage.getItem(`${course.editorStoragePrefix}slide-studio-session`) ?? "null",
+            sessionStorage.getItem(
+              `${course.editorStoragePrefix ?? course.id + "-"}slide-studio-session`,
+            ) ?? "null",
           );
           if (
             session?.model?.lecture?.id === id &&
@@ -90,7 +92,9 @@ export function useEditor() {
           )
             setHistory(session.history);
           const saved = JSON.parse(
-            localStorage.getItem(`${course.editorStoragePrefix}slide-studio-draft-${id}`) ?? "null",
+            localStorage.getItem(
+              `${course.editorStoragePrefix ?? course.id + "-"}slide-studio-draft-${id}`,
+            ) ?? "null",
           );
           if (
             saved?.documents &&
@@ -192,7 +196,7 @@ export function useEditor() {
     if (!model) return;
     try {
       sessionStorage.setItem(
-        `${course.editorStoragePrefix}slide-studio-session`,
+        `${course.editorStoragePrefix ?? course.id + "-"}slide-studio-session`,
         JSON.stringify({
           model,
           history: { past: history.past.slice(-8), future: history.future.slice(0, 8) },
@@ -206,7 +210,7 @@ export function useEditor() {
     if (!model || !dirty) return;
     try {
       localStorage.setItem(
-        `${course.editorStoragePrefix}slide-studio-draft-${model.lecture.id}`,
+        `${course.editorStoragePrefix ?? course.id + "-"}slide-studio-draft-${model.lecture.id}`,
         JSON.stringify(model),
       );
     } catch {
@@ -220,7 +224,9 @@ export function useEditor() {
   }, [model, dirty, autosave, busy, recovery, save]);
   useEffect(() => {
     if (model && !dirty && !recovery)
-      localStorage.removeItem(`${course.editorStoragePrefix}slide-studio-draft-${model.lecture.id}`);
+      localStorage.removeItem(
+        `${course.editorStoragePrefix ?? course.id + "-"}slide-studio-draft-${model.lecture.id}`,
+      );
   }, [model, dirty, recovery]);
   useEffect(() => {
     const unload = (event: BeforeUnloadEvent) => {

@@ -1,0 +1,1 @@
+../.presenter/scripts/lecture-check.mjs

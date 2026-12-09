@@ -15,6 +15,7 @@ for (const path of ["data", "app/presentation/lectures", "app/presentation/share
   try {
     await symlink(target, destination, "dir");
   } catch (error) {
-    if (error.code !== "EEXIST" || await readlink(destination) !== target) throw error;
+    if (error.code !== "EEXIST" || (await readlink(destination)) !== target)
+      throw error;
   }
 }

@@ -48,7 +48,10 @@ export default function ActionItemsSlide({ items }: { items: ActionItemSelection
         <h1>What happens next?</h1>
       </header>
       <div className="action-items-columns">
-        <ActionColumn heading={course.instructorActionLabel} actions={items.forMudassir} />
+        <ActionColumn
+          heading={course.instructorActionLabel}
+          actions={items.forMudassir}
+        />
         <ActionColumn heading="For the Class" actions={items.forClass} />
       </div>
       <p className="action-items-hint">

@@ -7,10 +7,13 @@ import { useLocalPreference } from "./core/useLocalPreference";
 import { remapPrintOptions } from "./core/printOptions.mjs";
 import { spotlightSlideTarget } from "./core/spotlightPlacement";
 import type { PresentationDeckProps } from "./core/types";
-type CourseDeck = Pick<PresentationDeckProps, "deckId" | "renderSlide" | "printOptions" | "titleSlideIndex"> & {
- slides: readonly PresentationDeckProps["slides"][number][];
- mathematicianId?: string | null;
- spotlightInsertionIndex: number;
+type CourseDeck = Pick<
+  PresentationDeckProps,
+  "deckId" | "renderSlide" | "printOptions" | "titleSlideIndex"
+> & {
+  slides: readonly PresentationDeckProps["slides"][number][];
+  mathematicianId?: string | null;
+  spotlightInsertionIndex: number;
 };
 import {
   createMathematicianSpotlight,
@@ -19,7 +22,13 @@ import {
   MathematicianPicker,
 } from "./mathematicians";
 
-export default function LecturePlayer({ lectureId, deck }: { lectureId: string; deck?: CourseDeck }) {
+export default function LecturePlayer({
+  lectureId,
+  deck,
+}: {
+  lectureId: string;
+  deck?: CourseDeck;
+}) {
   if (!deck) return <p className="lecture-missing">Lecture not found.</p>;
 
   const defaultMathematicianId = deck.mathematicianId;
@@ -36,7 +45,13 @@ export default function LecturePlayer({ lectureId, deck }: { lectureId: string; 
     );
   }
 
-  return <LectureWithSpotlight key={deck.deckId} deck={{ ...deck, mathematicianId: defaultMathematicianId }} lectureId={lectureId} />;
+  return (
+    <LectureWithSpotlight
+      key={deck.deckId}
+      deck={{ ...deck, mathematicianId: defaultMathematicianId }}
+      lectureId={lectureId}
+    />
+  );
 }
 
 type SpotlightDeck = CourseDeck & {

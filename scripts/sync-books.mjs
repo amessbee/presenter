@@ -11,7 +11,7 @@ const files = new Set();
 
 // Include standalone decks as well as the numbered lecture sequence.
 for (const decks of deckRoots) {
-  for (const entry of await readdir(decks, { withFileTypes: true }).catch(error => {
+  for (const entry of await readdir(decks, { withFileTypes: true }).catch((error) => {
     if (error.code === "ENOENT") return [];
     throw error;
   })) {

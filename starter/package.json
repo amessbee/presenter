@@ -47,6 +47,7 @@
     "sync:lectures": "node scripts/sync-lectures.mjs",
     "sync:books": "node scripts/sync-books.mjs",
     "predev": "npm run sync:lectures && npm run sync:books",
-    "prebuild": "npm run sync:lectures && npm run sync:books"
+    "prebuild": "npm run sync:lectures && npm run sync:books",
+    "lecture:check": "node scripts/lecture-check.mjs"
   }
 }

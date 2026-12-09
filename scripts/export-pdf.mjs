@@ -1,6 +1,8 @@
 import { pathToFileURL } from "node:url";
 import { join as coursePath } from "node:path";
-const courseScriptUrl = pathToFileURL(coursePath(process.cwd(), "scripts", "export-pdf.mjs"));
+const courseScriptUrl = pathToFileURL(
+  coursePath(process.cwd(), "scripts", "export-pdf.mjs"),
+);
 import catalogData from "../app/presentation/mathematicians/catalog.mjs";
 import { spawn } from "node:child_process";
 import { mkdir, readFile } from "node:fs/promises";
@@ -280,7 +282,8 @@ async function launchBrowser() {
 let server;
 let browser;
 try {
-  if (lecture.includesTeachingTeam) await run(process.execPath, ["scripts/sync-team.mjs"]);
+  if (lecture.includesTeachingTeam)
+    await run(process.execPath, ["scripts/sync-team.mjs"]);
   await run(process.execPath, ["scripts/sync-lectures.mjs"]);
   if (!skipBuild) await run(process.execPath, [cliPath, "build"]);
   const port = await availablePort();

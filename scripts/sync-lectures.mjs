@@ -1,6 +1,8 @@
 import { pathToFileURL } from "node:url";
 import { join as coursePath } from "node:path";
-const courseScriptUrl = pathToFileURL(coursePath(process.cwd(), "scripts", "sync-lectures.mjs"));
+const courseScriptUrl = pathToFileURL(
+  coursePath(process.cwd(), "scripts", "sync-lectures.mjs"),
+);
 import { access, readFile, writeFile } from "node:fs/promises";
 import { readLectureContent } from "./lib/lecture-content.mjs";
 import { resolvePrintOptions } from "../app/presentation/core/printOptions.mjs";
@@ -28,11 +30,15 @@ const registryPath = new URL(
 const teamPath = new URL("../app/presentation/shared/team.json", courseScriptUrl);
 
 const lectures = JSON.parse(await readFile(lecturesPath, "utf8"));
-const hasScheduled = lectures.some(l => l.deckSource === "outline");
-const scheduledContent = hasScheduled && JSON.parse(await readFile(scheduledPath, "utf8"));
-const scheduledDetails = hasScheduled && JSON.parse(await readFile(detailsPath, "utf8"));
+const hasScheduled = lectures.some((l) => l.deckSource === "outline");
+const scheduledContent =
+  hasScheduled && JSON.parse(await readFile(scheduledPath, "utf8"));
+const scheduledDetails =
+  hasScheduled && JSON.parse(await readFile(detailsPath, "utf8"));
 const team = JSON.parse(await readFile(teamPath, "utf8"));
-const course = JSON.parse(await readFile(new URL("../data/course.json", courseScriptUrl)));
+const course = JSON.parse(
+  await readFile(new URL("../data/course.json", courseScriptUrl)),
+);
 const ids = new Set();
 const deckIds = new Set();
 const contentByLecture = new Map();

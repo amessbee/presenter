@@ -1,3 +1,11 @@
 @import "./presentation/core/presentation.css";
-.course-home { max-width: 56rem; margin: 10vh auto; padding: 2rem; }
-.course-home a { color: #2459af; }
+.course-home {
+  background: white;
+  border-radius: 1rem;
+  max-width: 56rem;
+  margin: 10vh auto;
+  padding: 2rem;
+}
+.course-home a {
+  color: #2459af;
+}

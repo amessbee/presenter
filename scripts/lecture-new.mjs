@@ -1,6 +1,8 @@
 import { pathToFileURL } from "node:url";
 import { join as coursePath } from "node:path";
-const courseScriptUrl = pathToFileURL(coursePath(process.cwd(), "scripts", "lecture-new.mjs"));
+const courseScriptUrl = pathToFileURL(
+  coursePath(process.cwd(), "scripts", "lecture-new.mjs"),
+);
 import { access, mkdir, readFile, writeFile } from "node:fs/promises";
 
 const rawNumber = process.argv[2]?.trim();
