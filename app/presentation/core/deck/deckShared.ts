@@ -79,6 +79,7 @@ export const defaultScratchpadTable: ScratchpadTableSize = {
 };
 
 export type SwipeStart = {
+  onText: boolean;
   x: number;
   y: number;
   startedAt: number;
@@ -130,7 +131,11 @@ export function editableTextNodes(root: HTMLElement) {
 
 export function isInteractiveControl(target: EventTarget | null) {
   if (!(target instanceof Element)) return false;
-  if (target.closest("button,input,textarea,select,label,a,[contenteditable='true']"))
+  if (
+    target.closest(
+      "button,input,textarea,select,label,a,summary,[role='button'],[contenteditable='true'],video[controls],audio[controls],[draggable='true']",
+    )
+  )
     return true;
   const presentationUi = target.closest("aside,nav,[role='dialog']");
   return Boolean(presentationUi && !presentationUi.closest(".slide"));

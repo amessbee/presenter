@@ -11,6 +11,22 @@ import type { useDeckState } from "./useDeckState";
 import type { useDeckNavigation } from "./useDeckNavigation";
 import type { getDeckSlides } from "./getDeckSlides";
 
+function hitsText(target: Element, x: number, y: number) {
+  if (getComputedStyle(target).userSelect === "none") return false;
+  const range = target.ownerDocument.createRange();
+  for (const node of target.childNodes) {
+    if (node.nodeType !== Node.TEXT_NODE) continue;
+    range.selectNodeContents(node);
+    // Wrapped lines have separate rectangles. The block's box also includes
+    // empty space where the browser would select the nearest unrelated text.
+    for (const rect of range.getClientRects()) {
+      if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom)
+        return true;
+    }
+  }
+  return false;
+}
+
 export function useDeckSwipe({
   pointerStartRef,
   setSwipeHint,
@@ -83,6 +99,7 @@ export function useDeckSwipe({
       annotationTool !== "shape";
     const canSwipe =
       !editMode &&
+      !event.defaultPrevented &&
       (annotationTool === "none" || isFingerNavigation) &&
       (!scratchpadOpen || annotationTool === "none") &&
       !isInteractiveControl(event.target) &&
@@ -91,18 +108,33 @@ export function useDeckSwipe({
       resetSwipe();
       return;
     }
+    const target = event.target;
+    let onText = false;
+    if (
+      event.pointerType === "mouse" &&
+      target instanceof Element &&
+      stageRef.current?.contains(target)
+    ) {
+      onText = hitsText(target, event.clientX, event.clientY);
+      if (!onText) {
+        window.getSelection()?.removeAllRanges();
+        event.preventDefault();
+      }
+    }
     pointerStartRef.current = {
       x: event.clientX,
       y: event.clientY,
       startedAt: performance.now(),
       pointerId: event.pointerId,
+      onText,
     };
-    event.currentTarget.setPointerCapture(event.pointerId);
+    // Keep text presses eligible for taps, but let the browser own the drag.
+    if (!onText) event.currentTarget.setPointerCapture(event.pointerId);
   };
 
   const previewSwipe = (event: ReactPointerEvent<HTMLElement>) => {
     const start = pointerStartRef.current;
-    if (!start || start.pointerId !== event.pointerId) return;
+    if (!start || start.onText || start.pointerId !== event.pointerId) return;
     const deltaX = event.clientX - start.x;
     const deltaY = event.clientY - start.y;
     if (Math.abs(deltaX) < 28 || Math.abs(deltaX) < Math.abs(deltaY) * 1.2) {
@@ -130,7 +162,7 @@ export function useDeckSwipe({
     resetSwipe();
     if (event.currentTarget.hasPointerCapture(event.pointerId))
       event.currentTarget.releasePointerCapture(event.pointerId);
-    if (hasTextSelection()) return;
+    if (hasTextSelection() || (start.onText && !isTap)) return;
     if (horizontal && Math.abs(deltaX) > 48 && intentional) {
       stepSlide(deltaX < 0 ? 1 : -1);
       return;
