@@ -42,5 +42,9 @@ export function useSlideGraph(
     [enabled],
   );
 
-  return { enabled, positions, visit, origin: path.at(-1) };
+  const previewProgress = (id: number) =>
+    id === index
+      ? { reveal, revealStep }
+      : (progress.current.get(id) ?? { reveal: false, revealStep: 0 });
+  return { enabled, positions, visit, previewProgress, origin: path.at(-1) };
 }

@@ -38,7 +38,7 @@ locate a browser. Tablet pairing uses the local presentation server.
 
 ## Linked lectures
 
-Use **Shift+G** or the network icon in the controls to open the slide map. **All slides** groups numbered nodes by topic. **Nearby** names the destinations for the current slide. Select a node or an arrow to jump. You can also type a title or slide number and press Enter. Escape closes the map.
+Use **Shift+G** or the network icon in the controls to open the slide map. **All slides** groups numbered nodes by topic. **Nearby** shows slide previews, with a gold border around the current slide. Choose a preview or an arrow to jump. Each preview uses the last reveal step for that slide, or its first step if you have not visited it yet. You can also type a title or slide number and press Enter. Escape closes the map.
 
 **Backspace** and **Return to** retrace intentional jumps. Paging through an example keeps its starting point on the trail. Revisiting an earlier stop closes that part of the trail. Progress belongs to the current deck session. A reload starts a new session. Annotations and edits use the existing saved course data.
 

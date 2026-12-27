@@ -2,6 +2,7 @@ import { useId, useLayoutEffect, useRef, useState } from "react";
 import type { DeckController } from "./useDeckController";
 import { controlShortcuts, matchesShortcut } from "../keyboardShortcuts";
 import "../styles/slide-map.css";
+import { NearbySlides } from "./NearbySlides";
 
 type Graph = NonNullable<DeckController["liveGraph"]>;
 type Point = { x: number; y: number; id: number };
@@ -54,34 +55,12 @@ function allSlides(graph: Graph, ids: number[]) {
   return { height, points, lanes, y };
 }
 
-function neighborhood(index: number, edges: Edge[]) {
-  const count = Math.ceil(edges.length / 2);
-  const height = Math.max(570, count * 103 + 24);
-  const nodes = edges.map(({ to: id }, i) => {
-    const rows = i % 2 ? Math.floor(edges.length / 2) : count;
-    const t = rows === 1 ? 0 : (Math.floor(i / 2) / (rows - 1)) * 2 - 1;
-    return {
-      id,
-      x: width / 2 + (i % 2 ? 1 : -1) * (336 - 82 * t * t),
-      y: height / 2 + t * Math.min(height / 2 - 65, (rows - 1) * 93),
-    };
-  });
-  return [{ id: index, x: width / 2, y: height / 2 }, ...nodes];
-}
-
 // Trim the curve along its end tangents so the arrow meets the node's rim.
-function path(
-  a: Point,
-  b: Point,
-  r1: number,
-  r2: number,
-  local: boolean,
-  obstacles?: Point[],
-) {
+function path(a: Point, b: Point, r1: number, r2: number, obstacles?: Point[]) {
   const dx = b.x - a.x;
   const dy = b.y - a.y;
   const d = Math.hypot(dx, dy);
-  let bend = local || d < 100 ? 0 : Math.min(115, d * 0.24);
+  let bend = d < 100 ? 0 : Math.min(115, d * 0.24);
   if (obstacles && bend) {
     // In a dense grid choose the curve with the clearest path to the arrowhead.
     // In the chord's coordinate system each quadratic is a simple parabola.
@@ -129,11 +108,16 @@ function path(
 export function SlideMap({
   graph,
   active,
+  source,
   jump,
   close,
 }: {
   graph: Graph;
   active: number[];
+  source: Pick<
+    DeckController,
+    "renderSlide" | "exerciseNumbers" | "annotations" | "colorsInverted"
+  >;
   jump: (to: number) => void;
   close: () => void;
 }) {
@@ -171,8 +155,7 @@ export function SlideMap({
     add(positions.get(target), "Linked");
   const direct = new Map(outgoing.map((e) => [e.to, e.kind]));
   const layout = allSlides(graph, ids);
-  const points = local ? neighborhood(index, outgoing) : layout.points;
-  const height = local ? points[0].y * 2 : layout.height;
+  const { points, height } = layout;
   const coordinates = new Map(points.map((p) => [p.id, p]));
   const background: Edge[] = [];
   if (!local) {
@@ -221,16 +204,7 @@ export function SlideMap({
       )
     : [];
   const focus = hover ?? hits[0] ?? index;
-  const radius = (id: number) =>
-    local
-      ? id === index
-        ? 54
-        : 29
-      : id === index
-        ? 22
-        : direct.has(id)
-          ? 18
-          : 16;
+  const radius = (id: number) => (id === index ? 22 : direct.has(id) ? 18 : 16);
   const description = (id: number) => number(id) + " · " + slides[id].title;
   return (
     <dialog
@@ -294,27 +268,37 @@ export function SlideMap({
           ×
         </button>
       </header>
-      <div className="map-canvas">
-        <svg
-          viewBox={"0 0 " + width + " " + height}
-          aria-label="Slide connections"
-          role="group"
-        >
-          <defs>
-            <marker
-              id={arrow}
-              markerWidth="9"
-              markerHeight="10"
-              refX="8"
-              refY="5"
-              orient="auto"
-              markerUnits="userSpaceOnUse"
-            >
-              <path d="M0 0 9 5 0 10 2.5 5Z" fill="#60f5d8" />
-            </marker>
-          </defs>
-          {!local &&
-            layout.lanes.map(
+      <div className="map-canvas" key={local ? "nearby" : "all"}>
+        {local ? (
+          <NearbySlides
+            graph={graph}
+            outgoing={outgoing}
+            source={source}
+            select={select}
+            focus={focus}
+            highlight={setHover}
+            arrow={arrow}
+          />
+        ) : (
+          <svg
+            viewBox={"0 0 " + width + " " + height}
+            aria-label="Slide connections"
+            role="group"
+          >
+            <defs>
+              <marker
+                id={arrow}
+                markerWidth="9"
+                markerHeight="10"
+                refX="8"
+                refY="5"
+                orient="auto"
+                markerUnits="userSpaceOnUse"
+              >
+                <path d="M0 0 9 5 0 10 2.5 5Z" fill="#60f5d8" />
+              </marker>
+            </defs>
+            {layout.lanes.map(
               (lane, i) =>
                 lane.name &&
                 layout.lanes[i - 1]?.name !== lane.name && (
@@ -328,125 +312,92 @@ export function SlideMap({
                   </g>
                 ),
             )}
-          {background.map(({ from, to, kind }) => (
-            <path
-              className={"map-" + kind}
-              key={from + "-" + to}
-              d={path(
-                coordinates.get(from)!,
-                coordinates.get(to)!,
-                17,
-                17,
-                false,
-              )}
-              onMouseEnter={() => setHover(to)}
-              onMouseLeave={() => setHover(null)}
-              onClick={() => select(to)}
-              markerEnd={hover === to ? "url(#" + arrow + ")" : undefined}
-            >
-              <title>{description(to)}</title>
-            </path>
-          ))}
-          {outgoing.map(({ to }) => {
-            const d = path(
-              coordinates.get(index)!,
-              coordinates.get(to)!,
-              radius(index) + 2,
-              radius(to) + 2,
-              local,
-              points,
-            );
-            return (
-              <g
-                key={to}
-                className="map-edge"
-                data-to={to + 1}
-                data-hover={focus === to}
+            {background.map(({ from, to, kind }) => (
+              <path
+                className={"map-" + kind}
+                key={from + "-" + to}
+                d={path(coordinates.get(from)!, coordinates.get(to)!, 17, 17)}
                 onMouseEnter={() => setHover(to)}
                 onMouseLeave={() => setHover(null)}
                 onClick={() => select(to)}
+                markerEnd={hover === to ? "url(#" + arrow + ")" : undefined}
               >
                 <title>{description(to)}</title>
-                <path d={d} stroke="#081729" strokeWidth={local ? 9 : 6} />
-                <path
-                  d={d}
-                  className="map-route"
-                  strokeWidth={local ? 3.4 : 2.6}
-                  markerEnd={"url(#" + arrow + ")"}
-                />
-                <path d={d} stroke="transparent" strokeWidth="18" />
-              </g>
-            );
-          })}
-          {points.map(({ id, x, y }) => {
-            const current = id === index;
-            const side = x < width / 2 ? -1 : 1;
-            const r = radius(id);
-            const label = slides[id].short || slides[id].title;
-            const selected = focus === id || hits.includes(id);
-            return (
-              <g
-                key={id}
-                role="button"
-                tabIndex={0}
-                aria-current={current ? "page" : undefined}
-                aria-label={description(id)}
-                data-node={id + 1}
-                data-linked={direct.has(id)}
-                data-focus={selected}
-                className="map-node"
-                transform={"translate(" + x + " " + y + ")"}
-                onMouseEnter={() => setHover(id)}
-                onMouseLeave={() => setHover(null)}
-                onFocus={() => setHover(id)}
-                onBlur={() => setHover(null)}
-                onClick={() => select(id)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    select(id);
-                  }
-                }}
-              >
-                <title>{description(id)}</title>
-                <circle r={r + 5} className="map-ring" />
-                <circle r={r} className="map-dot" />
-                <text
-                  className="map-num"
-                  y=".35em"
-                  fontSize={
-                    local
-                      ? current
-                        ? 40
-                        : 21
-                      : current
-                        ? 19
-                        : number(id) > 99
-                          ? 12
-                          : 14
-                  }
+              </path>
+            ))}
+            {outgoing.map(({ to }) => {
+              const d = path(
+                coordinates.get(index)!,
+                coordinates.get(to)!,
+                radius(index) + 2,
+                radius(to) + 2,
+                points,
+              );
+              return (
+                <g
+                  key={to}
+                  className="map-edge"
+                  data-to={to + 1}
+                  data-hover={focus === to}
+                  onMouseEnter={() => setHover(to)}
+                  onMouseLeave={() => setHover(null)}
+                  onClick={() => select(to)}
                 >
-                  {number(id)}
-                </text>
-                {local && !current && (
-                  <g textAnchor={side === 1 ? "start" : "end"}>
-                    <text x={side * 44} y="-7" className="map-kind">
-                      {direct.get(id)}
-                    </text>
-                    <text x={side * 44} y="19" className="map-neighbor">
-                      {label.length > 23 ? label.slice(0, 22) + "…" : label}
-                    </text>
-                  </g>
-                )}
-                {local && current && outgoing.length < 9 && (
-                  <text className="map-here" textAnchor="middle" y={85}>
-                    Current slide
+                  <title>{description(to)}</title>
+                  <path d={d} stroke="#081729" strokeWidth={6} />
+                  <path
+                    d={d}
+                    className="map-route"
+                    strokeWidth={2.6}
+                    markerEnd={"url(#" + arrow + ")"}
+                  />
+                  <path d={d} stroke="transparent" strokeWidth="18" />
+                </g>
+              );
+            })}
+            {points.map(({ id, x, y }) => {
+              const current = id === index;
+              const r = radius(id);
+              const selected = focus === id || hits.includes(id);
+              return (
+                <g
+                  key={id}
+                  role="button"
+                  tabIndex={0}
+                  aria-current={current ? "page" : undefined}
+                  aria-label={description(id)}
+                  data-node={id + 1}
+                  data-linked={direct.has(id)}
+                  data-focus={selected}
+                  className="map-node"
+                  transform={"translate(" + x + " " + y + ")"}
+                  onMouseEnter={() => setHover(id)}
+                  onMouseLeave={() => setHover(null)}
+                  onFocus={() => setHover(id)}
+                  onBlur={() => setHover(null)}
+                  onClick={() => select(id)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      select(id);
+                    }
+                  }}
+                >
+                  <title>{description(id)}</title>
+                  <circle r={r + 5} className="map-ring" />
+                  <circle r={r} className="map-dot" />
+                  <text
+                    className="map-num"
+                    y=".35em"
+                    fontSize={current ? 19 : number(id) > 99 ? 12 : 14}
+                  >
+                    {number(id)}
                   </text>
-                )}
-              </g>
-            );
-          })}
-        </svg>
+                </g>
+              );
+            })}
+          </svg>
+        )}
       </div>
       <footer>
         <div className="map-legend">

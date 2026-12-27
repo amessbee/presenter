@@ -133,6 +133,7 @@ export default function PresentationDeck(props: PresentationDeckProps) {
       <DeckOverlays {...deck} />
       {deck.liveGraph && deck.mapOpen && !printMode && (
         <SlideMap
+          source={deck}
           graph={deck.liveGraph}
           active={deck.activeSlideIndexes}
           jump={deck.jumpTo}

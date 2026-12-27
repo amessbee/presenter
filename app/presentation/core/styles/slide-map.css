@@ -26,18 +26,18 @@ dialog.slide-map {
   background: #020918cf;
   backdrop-filter: blur(7px);
 }
-.slide-map header,
-.slide-map footer {
+.slide-map > header,
+.slide-map > footer {
   display: flex;
   align-items: center;
   background: #0e2138;
   padding: 16px clamp(14px, 2.2vw, 40px);
   gap: clamp(12px, 2vw, 32px);
 }
-.slide-map header {
+.slide-map > header {
   border-bottom: 1px solid #213953;
 }
-.slide-map footer {
+.slide-map > footer {
   border-top: 1px solid #213953;
   padding-block: 12px;
 }
@@ -45,9 +45,7 @@ dialog.slide-map {
   flex: 1;
   min-width: 0;
 }
-.map-title span,
-.map-kind,
-.map-here {
+.map-title span {
   color: #a9c0df;
   font:
     650 13px/1.4 system-ui,
@@ -68,8 +66,8 @@ dialog.slide-map {
   text-overflow: ellipsis;
   overflow: hidden;
 }
-.slide-map button,
-.slide-map input {
+.slide-map button:not(:where(.nearby-page *)),
+.slide-map > footer input {
   background: transparent;
   font: inherit;
   color: inherit;
@@ -89,15 +87,15 @@ dialog.slide-map {
   border-radius: 7px;
   color: #b7c8de;
 }
-.slide-map button[aria-pressed="true"] {
+.slide-map button:not(:where(.nearby-page *))[aria-pressed="true"] {
   color: #fff;
   background: #294761;
 }
-.slide-map button:not(:disabled):hover {
+.slide-map button:not(:where(.nearby-page *)):not(:disabled):hover {
   color: var(--map-teal);
 }
-.slide-map button:focus-visible,
-.slide-map input:focus-visible {
+.slide-map button:not(:where(.nearby-page *)):focus-visible,
+.slide-map > footer input:focus-visible {
   outline: 2px solid var(--map-teal);
   outline-offset: 2px;
 }
@@ -114,7 +112,7 @@ dialog.slide-map {
     radial-gradient(ellipse at 52% 56%, #102946 0%, transparent 76%),
     radial-gradient(#26405c77 0.8px, transparent 0.8px) 0 0/22px 22px;
 }
-.map-canvas svg {
+.map-canvas > svg {
   display: block;
   width: 100%;
   height: 100%;
@@ -127,10 +125,10 @@ dialog.slide-map {
   font-size: 17px;
   font-weight: 600;
 }
-.map-canvas path {
+.map-canvas > svg path {
   fill: none;
 }
-.map-canvas marker path {
+.map-canvas > svg marker path {
   fill: var(--map-teal);
 }
 .map-spine {
@@ -201,19 +199,6 @@ dialog.slide-map {
   fill: #285478;
   stroke: #d7faff;
 }
-.map-kind {
-  fill: var(--map-teal);
-  font-size: 14px;
-}
-.map-here {
-  fill: var(--map-amber);
-  font-size: 15px;
-}
-.map-neighbor {
-  fill: #f0f7ff;
-  font-size: 20px;
-  font-weight: 600;
-}
 .map-legend {
   display: flex;
   align-items: center;
@@ -247,7 +232,7 @@ dialog.slide-map {
   cursor: default;
   color: #b8cce3;
 }
-.slide-map input {
+.slide-map > footer input {
   background: #09192d;
   border: 1px solid #385676;
   border-radius: 8px;
@@ -256,12 +241,12 @@ dialog.slide-map {
   width: 220px;
   cursor: text;
 }
-.slide-map input::placeholder {
+.slide-map > footer input::placeholder {
   color: #a5bad4;
 }
 @media (max-width: 800px), (max-height: 580px) {
-  .slide-map header,
-  .slide-map footer {
+  .slide-map > header,
+  .slide-map > footer {
     padding: 8px 12px;
   }
   .map-legend,
@@ -272,7 +257,7 @@ dialog.slide-map {
     padding: 6px 10px;
     font-size: 13px;
   }
-  .slide-map input {
+  .slide-map > footer input {
     width: 156px;
     padding: 7px;
     font-size: 12px;
@@ -295,8 +280,4 @@ dialog.slide-map {
 }
 .map-node .map-ring {
   pointer-events: none;
-}
-.slide-map .map-canvas svg:has(.map-here),
-.slide-map .map-canvas svg:has(.map-neighbor) {
-  min-width: 720px;
 }

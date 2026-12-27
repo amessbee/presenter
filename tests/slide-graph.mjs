@@ -47,6 +47,57 @@ try {
     "2",
   );
   await dialog.getByRole("button", { name: "Nearby" }).click();
+  const previews = dialog.locator(".nearby-card");
+  assert.equal(await previews.count(), 3);
+  assert.equal(await dialog.locator(".map-node").count(), 0);
+  assert.equal(
+    await previews.locator(".nearby-window[inert] .slide").count(),
+    3,
+  );
+  assert.equal(
+    await previews
+      .locator("h1")
+      .allTextContents()
+      .then((t) => t.join(",")),
+    "Middle,Start,End",
+  );
+  assert.equal(
+    await previews
+      .locator("#step")
+      .allTextContents()
+      .then((t) => t.join(",")),
+    "true / 0,false / 1,false / 0",
+  );
+  const checkLayout = async () => {
+    await page.waitForFunction(() => {
+      const canvas = document
+        .querySelector(".map-canvas")
+        .getBoundingClientRect();
+      const cards = Array.from(document.querySelectorAll(".nearby-card"));
+      return cards.every((card) => {
+        const box = card.getBoundingClientRect();
+        const label = card
+          .querySelector(".nearby-caption")
+          .getBoundingClientRect();
+        const slide = card
+          .querySelector(".nearby-window")
+          .getBoundingClientRect();
+        return (
+          box.left >= canvas.left &&
+          box.right <= canvas.right &&
+          slide.width > 100 &&
+          label.top >= slide.bottom - 1 &&
+          Math.abs(slide.width / slide.height - 16 / 9) < 0.01
+        );
+      });
+    });
+  };
+  await checkLayout();
+  await page.setViewportSize({ width: 480, height: 780 });
+  await checkLayout();
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.waitForSelector(".nearby-routes > path", { state: "detached" });
+  await checkLayout();
   // A horizontal SVG path has a zero-height layout box despite its wide stroke.
   // Hit the rendered curve with a real pointer at its arc-length midpoint.
   const point = await dialog
@@ -73,7 +124,8 @@ try {
   assert.equal(await page.locator("#clock").getAttribute("data-tick"), t);
   assert.equal(await page.getByRole("button", { name: "Votes 1" }).count(), 1);
   await key("Shift+g");
-  await dialog.locator('[data-node="4"]').click();
+  await dialog.getByRole("button", { name: "Nearby" }).click();
+  await dialog.getByRole("button", { name: "4 · Extra" }).click();
   await slide(4, 0);
   await key("Backspace");
   await slide(1, 1);
@@ -89,7 +141,7 @@ try {
   await slide(2, 0, true);
   assert.deepEqual(errors, []);
   console.log(
-    "Nested returns, clicked arrows and nodes, search, progressive reveals, form state, scroll and animation passed.",
+    "Nested returns, slide previews, responsive layout, clicked arrows, search, progressive reveals, form state, scroll and animation passed.",
   );
 } catch (error) {
   console.error(

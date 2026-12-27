@@ -140,6 +140,7 @@ export function useDeckNavigation({
   const {
     enabled: graphEnabled,
     positions,
+    previewProgress,
     origin,
     visit,
   } = useSlideGraph(
@@ -509,6 +510,7 @@ export function useDeckNavigation({
         slides,
         origin,
         positions,
+        previewProgress,
         number: (position: number) =>
           includedSlideIndexes.indexOf(position) + 1,
       }
