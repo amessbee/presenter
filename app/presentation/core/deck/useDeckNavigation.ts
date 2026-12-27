@@ -1,5 +1,9 @@
 import { useCallback, useEffect } from "react";
-import { resolveSlideTransition, startSlideTransition } from "../slideTransitions";
+import { useSlideGraph } from "./useSlideGraph";
+import {
+  resolveSlideTransition,
+  startSlideTransition,
+} from "../slideTransitions";
 import { flushSync } from "react-dom";
 import { pickActionItems } from "../../layouts/ActionItemsSlide";
 import {
@@ -18,6 +22,7 @@ export function useDeckNavigation({
   slideTransitionRef,
   actionItemsOpenRef,
   scratchpadOpenRef,
+  scratchpadOpen,
   activeViewTransitionRef,
   setActionItemsOpen,
   setEditMode,
@@ -78,6 +83,7 @@ export function useDeckNavigation({
   | "slideTransitionRef"
   | "actionItemsOpenRef"
   | "scratchpadOpenRef"
+  | "scratchpadOpen"
   | "activeViewTransitionRef"
   | "setActionItemsOpen"
   | "setEditMode"
@@ -131,8 +137,26 @@ export function useDeckNavigation({
   | "setIncludeHiddenSlides"
   | "includeHiddenSlidesKey"
 >) {
+  const {
+    enabled: graphEnabled,
+    positions,
+    previewProgress,
+    origin,
+    visit,
+  } = useSlideGraph(
+    slides,
+    index,
+    reveal,
+    revealStep,
+    !scratchpadOpen && !actionItemsOpen,
+  );
   const go = useCallback(
-    (next: number, notesKey: string | null = null, editNotes = false) => {
+    (
+      next: number,
+      notesKey: string | null = null,
+      editNotes = false,
+      jump = false,
+    ) => {
       if (pendingEdgeNavigationRef.current !== null) {
         window.clearTimeout(pendingEdgeNavigationRef.current);
         pendingEdgeNavigationRef.current = null;
@@ -145,7 +169,8 @@ export function useDeckNavigation({
         safe,
         slideTransitionRef.current,
       );
-      const isSlideView = !actionItemsOpenRef.current && !scratchpadOpenRef.current;
+      const isSlideView =
+        !actionItemsOpenRef.current && !scratchpadOpenRef.current;
       activeViewTransitionRef.current?.cancel();
       activeViewTransitionRef.current = null;
       const commit = () => {
@@ -167,8 +192,14 @@ export function useDeckNavigation({
           }
           setIndex(safe);
           setSelectedShapeId(null);
-          setReveal(false);
-          setRevealStep(0);
+          const saved =
+            notesKey === null
+              ? visit(from, safe, jump && isSlideView)
+              : undefined;
+          setReveal(saved?.reveal ?? false);
+          setRevealStep(
+            Math.min(saved?.revealStep ?? 0, slides[safe].revealSteps ?? 0),
+          );
         });
         window.history.replaceState(
           null,
@@ -218,6 +249,7 @@ export function useDeckNavigation({
       setEditToolsOpen,
       setSelectedShapeId,
       slideTransitionRef,
+      visit,
       slides,
       stageRef,
     ],
@@ -257,8 +289,14 @@ export function useDeckNavigation({
 
   const addNotesPage = () => {
     const hasNotes = notesPageList.some((page) => page.sourceIndex === index);
-    const key = hasNotes ? `${index + 1}.${crypto.randomUUID()}` : String(index + 1);
-    updateNotesPages([key], true, scratchpadOpenRef.current ? activeNotesKey : null);
+    const key = hasNotes
+      ? `${index + 1}.${crypto.randomUUID()}`
+      : String(index + 1);
+    updateNotesPages(
+      [key],
+      true,
+      scratchpadOpenRef.current ? activeNotesKey : null,
+    );
     openNotesPage(index, key, true);
   };
 
@@ -316,7 +354,8 @@ export function useDeckNavigation({
     const next = !exerciseSlidesHidden;
     const slidesWithoutExercises = includedSlideIndexes.filter(
       (slideIndex) =>
-        !uncheckedSlideSet.has(slideIndex) && slides[slideIndex].kind !== "exercise",
+        !uncheckedSlideSet.has(slideIndex) &&
+        slides[slideIndex].kind !== "exercise",
     );
     if (next && slidesWithoutExercises.length === 0) return;
     setExerciseSlidesHidden(next);
@@ -383,11 +422,22 @@ export function useDeckNavigation({
   ]);
 
   useEffect(() => {
-    if (!exerciseSlidesHidden || exerciseOnly || slides[index].kind !== "exercise")
+    if (
+      !exerciseSlidesHidden ||
+      exerciseOnly ||
+      slides[index].kind !== "exercise"
+    )
       return;
     const target = nearestSlideIndex(lectureSlideIndexes, index);
     if (target !== undefined) go(target);
-  }, [exerciseOnly, exerciseSlidesHidden, go, index, lectureSlideIndexes, slides]);
+  }, [
+    exerciseOnly,
+    exerciseSlidesHidden,
+    go,
+    index,
+    lectureSlideIndexes,
+    slides,
+  ]);
 
   const toggleCurrentSlideHidden = () => {
     const hidingCurrentSlide = !hiddenSlideSet.has(index);
@@ -404,9 +454,13 @@ export function useDeckNavigation({
         excludedSlideGroups,
       ).filter((slideIndex) => !uncheckedSlideSet.has(slideIndex));
       const nextActive = exerciseOnly
-        ? nextIncluded.filter((slideIndex) => slides[slideIndex].kind === "exercise")
+        ? nextIncluded.filter(
+            (slideIndex) => slides[slideIndex].kind === "exercise",
+          )
         : exerciseSlidesHidden
-          ? nextIncluded.filter((slideIndex) => slides[slideIndex].kind !== "exercise")
+          ? nextIncluded.filter(
+              (slideIndex) => slides[slideIndex].kind !== "exercise",
+            )
           : nextIncluded;
       if (exerciseOnly && nextActive.length === 0) {
         setExerciseOnly(false);
@@ -431,9 +485,13 @@ export function useDeckNavigation({
         excludedSlideGroups,
       ).filter((slideIndex) => !uncheckedSlideSet.has(slideIndex));
       const nextActive = exerciseOnly
-        ? nextIncluded.filter((slideIndex) => slides[slideIndex].kind === "exercise")
+        ? nextIncluded.filter(
+            (slideIndex) => slides[slideIndex].kind === "exercise",
+          )
         : exerciseSlidesHidden
-          ? nextIncluded.filter((slideIndex) => slides[slideIndex].kind !== "exercise")
+          ? nextIncluded.filter(
+              (slideIndex) => slides[slideIndex].kind !== "exercise",
+            )
           : nextIncluded;
       if (exerciseOnly && nextActive.length === 0) {
         setExerciseOnly(false);
@@ -445,8 +503,22 @@ export function useDeckNavigation({
       if (target !== undefined) go(target);
     }
   };
+  const jumpTo = useCallback((to: number) => go(to, null, false, true), [go]);
+  const liveGraph = graphEnabled
+    ? {
+        index,
+        slides,
+        origin,
+        positions,
+        previewProgress,
+        number: (position: number) =>
+          includedSlideIndexes.indexOf(position) + 1,
+      }
+    : null;
   return {
     go,
+    jumpTo,
+    liveGraph,
     stepSlide,
     skipExercises,
     toggleExerciseOnly,

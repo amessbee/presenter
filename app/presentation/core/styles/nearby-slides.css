@@ -1,0 +1,125 @@
+.nearby-slides {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  isolation: isolate;
+}
+.nearby-routes {
+  position: absolute;
+  inset: 0;
+  fill: none;
+}
+.nearby-card {
+  --accent: var(--map-teal);
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: #142d44;
+  border-radius: 9px;
+  box-shadow:
+    0 0 0 1.5px #4da7a0,
+    0 5px 18px #0005;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.nearby-card[data-current="true"] {
+  --accent: var(--map-amber);
+  box-shadow:
+    0 0 0 2.5px var(--accent),
+    0 0 32px #ffc25924;
+  background: #2e2b29;
+}
+.nearby-card[data-current="false"][data-focus="true"],
+.nearby-card:focus-within {
+  z-index: 1;
+  box-shadow:
+    0 0 0 3px var(--accent),
+    0 0 22px #4df5cb42;
+}
+.nearby-window {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+  pointer-events: none;
+}
+.nearby-page {
+  position: absolute;
+  width: 1280px;
+  height: 720px;
+  transform-origin: top left;
+  container-type: inline-size;
+  color: var(--ink);
+  font: initial;
+  line-height: normal;
+  color-scheme: normal;
+}
+.nearby-page,
+.nearby-page * {
+  animation: none !important;
+  transition: none !important;
+}
+.nearby-page
+  .slide-motion[data-reveal-mode="solution"][data-content-revealed="false"]
+  [data-reveal-solution],
+.nearby-page
+  .slide-motion[data-title-first="true"][data-content-revealed="false"]
+  [data-reveal-content] {
+  visibility: hidden;
+}
+.slide-map .nearby-card > button {
+  position: absolute;
+  display: flex;
+  align-items: flex-end;
+  inset: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  color: #f1f7ff;
+  border-radius: inherit;
+}
+.slide-map .nearby-card > button:focus-visible {
+  outline-offset: -2px;
+}
+.nearby-caption {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0 10px;
+  gap: 8px;
+  font:
+    600 13px/1.2 system-ui,
+    sans-serif;
+  white-space: nowrap;
+}
+.nearby-caption > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nearby-caption > strong {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.nearby-caption > small {
+  margin-left: auto;
+  color: var(--accent);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.065em;
+}
+
+@container (max-width: 215px) {
+  .nearby-caption {
+    font-size: 12px;
+    gap: 6px;
+    padding: 0 7px;
+  }
+  .nearby-caption > small {
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+}
+@container (max-width: 160px) {
+  .nearby-caption > small {
+    display: none;
+  }
+}

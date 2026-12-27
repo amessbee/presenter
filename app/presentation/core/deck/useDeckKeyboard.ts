@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import {
   activateControlShortcut,
   matchesShortcut,
@@ -27,6 +27,7 @@ export function useDeckKeyboard({
   setEditToolsOpen,
   setAnnotationTool,
   go,
+  liveGraph,
   presentationPages,
   slides,
   setReveal,
@@ -54,6 +55,7 @@ export function useDeckKeyboard({
   | "setEditToolsOpen"
   | "setAnnotationTool"
   | "go"
+  | "liveGraph"
   | "presentationPages"
   | "slides"
   | "setReveal"
@@ -61,6 +63,7 @@ export function useDeckKeyboard({
   | "toggleFeedback"
   | "closeFeedback"
 >) {
+  const [mapOpen, setMapOpen] = useState(false);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (
@@ -72,16 +75,25 @@ export function useDeckKeyboard({
         event.altKey
       )
         return;
-      const root = stageRef.current?.closest<HTMLElement>(".presentation-shell");
+      const root = stageRef.current?.closest<HTMLElement>(
+        ".presentation-shell",
+      );
       if (!root) return;
       const target = event.target instanceof HTMLElement ? event.target : null;
       // Embedded media and its supplemental controls keep their own shortcuts.
-      if (target?.closest("[data-slide-interactive]")) return;
+      if (
+        target?.closest("[data-slide-interactive]") &&
+        !target.closest("[data-graph-link]")
+      )
+        return;
       if (event.key === "Escape" && target?.closest(".presentation-timer")) {
         activateControlShortcut(root, event);
         return;
       }
-      if (target?.isContentEditable || target?.closest("input, textarea, select")) {
+      if (
+        target?.isContentEditable ||
+        target?.closest("input, textarea, select, [role=textbox]")
+      ) {
         if (event.key === "Escape") target.blur();
         return;
       }
@@ -110,6 +122,19 @@ export function useDeckKeyboard({
       }
       // Open panels claim their own digit keys first, such as timer presets.
       if (activateControlShortcut(root, event) || event.repeat) return;
+      if (matchesShortcut(event, extraShortcuts.returnToOrigin.keys)) {
+        if (
+          liveGraph?.origin === undefined ||
+          scratchpadOpenRef.current ||
+          actionItemsOpenRef.current ||
+          root.matches(".edit-mode, .annotating") ||
+          root.querySelector("[role=dialog], .theme-panel")
+        )
+          return;
+        event.preventDefault();
+        go(liveGraph.origin);
+        return;
+      }
       if (matchesShortcut(event, extraShortcuts.feedback.keys)) {
         event.preventDefault();
         toggleFeedback();
@@ -151,6 +176,7 @@ export function useDeckKeyboard({
     feedbackOpen,
     toggleFeedback,
     presentationPages,
+    liveGraph,
     go,
     printMode,
     scratchpadOpenRef,
@@ -169,4 +195,5 @@ export function useDeckKeyboard({
     slides.length,
     stageRef,
   ]);
+  return { mapOpen, setMapOpen };
 }

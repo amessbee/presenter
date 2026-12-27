@@ -35,6 +35,7 @@ export default function LecturePlayer({
   if (!defaultMathematicianId) {
     return (
       <PresentationDeck
+        key={deck.deckId}
         deckId={deck.deckId}
         slides={[...deck.slides]}
         renderSlide={deck.renderSlide}
@@ -71,7 +72,8 @@ function readSpotlightPreference(raw: string | null) {
     const value = JSON.parse(raw ?? "null");
     return {
       id: typeof value?.id === "string" ? value.id : undefined,
-      included: typeof value?.included === "boolean" ? value.included : undefined,
+      included:
+        typeof value?.included === "boolean" ? value.included : undefined,
     };
   } catch {
     return {};
@@ -87,7 +89,11 @@ function LectureWithSpotlight({
 }) {
   const preferenceKey = `${deck.deckId}-mathematician-spotlight-v1`;
   const preference = useLocalPreference(preferenceKey);
-  const search = useSyncExternalStore(subscribeToSearch, browserSearch, serverSearch);
+  const search = useSyncExternalStore(
+    subscribeToSearch,
+    browserSearch,
+    serverSearch,
+  );
   const params = new URLSearchParams(search);
   const saved = readSpotlightPreference(preference.value);
   const queryId = params.get("mathematician");
@@ -165,7 +171,9 @@ function LectureWithSpotlight({
           insertionIndex,
           spotlight.slides.length,
         );
-        const render = target.spotlight ? spotlight.renderSlide : deck.renderSlide;
+        const render = target.spotlight
+          ? spotlight.renderSlide
+          : deck.renderSlide;
         return render({ index: target.index, reveal, revealStep, number });
       }}
     />

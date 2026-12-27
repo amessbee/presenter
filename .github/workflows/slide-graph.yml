@@ -1,0 +1,38 @@
+name: Presenter navigation
+on:
+  push:
+    branches: [feature/slide-graph]
+permissions:
+  contents: read
+jobs:
+  course:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install the packed presenter in a new course
+        run: |
+          archive=$(npm pack --silent --pack-destination "$RUNNER_TEMP")
+          node create-course.mjs create "$RUNNER_TEMP/test-course" "Graph navigation"
+          cd "$RUNNER_TEMP/test-course"
+          npm install "$RUNNER_TEMP/$archive" --no-audit --no-fund
+          npm run postinstall
+          npm run sync:lectures
+          npm run typecheck
+      - name: Exercise a graph lecture in Chromium
+        run: |
+          cd "$RUNNER_TEMP/test-course"
+          cp "$GITHUB_WORKSPACE/tests/graph-course.tsx" app/presentation/lectures/lecture-01/slides.tsx
+          cp "$GITHUB_WORKSPACE/tests/slide-graph.mjs" .
+          npm run build
+          npm run typecheck
+          npx playwright install chromium --only-shell
+          npm run start > "$RUNNER_TEMP/server.log" 2>&1 &
+          trap 'cat "$RUNNER_TEMP/server.log"' ERR
+          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://localhost:3000 -o /dev/null
+          node slide-graph.mjs

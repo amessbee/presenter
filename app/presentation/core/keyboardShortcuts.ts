@@ -1,8 +1,12 @@
 type Shortcut = { keys: string; description: string };
 
 export const controlShortcuts = {
+  map: { keys: "Shift+G", description: "Show or close the slide map" },
   previous: { keys: "ArrowLeft PageUp", description: "Previous slide" },
-  next: { keys: "ArrowRight PageDown Space", description: "Next slide or reveal" },
+  next: {
+    keys: "ArrowRight PageDown Space",
+    description: "Next slide or reveal",
+  },
   skipExercises: {
     keys: "Shift+Space",
     description: "Skip the current or upcoming exercise slides",
@@ -28,7 +32,10 @@ export const controlShortcuts = {
     description: "Start or stop the time machine slide log",
   },
   hideSlide: { keys: "S", description: "Hide or unhide this slide" },
-  hiddenSlides: { keys: "Shift+S", description: "Include or skip hidden slides" },
+  hiddenSlides: {
+    keys: "Shift+S",
+    description: "Include or skip hidden slides",
+  },
   fillWindow: { keys: "G", description: "Fill window or restore framed slide" },
   fullscreen: { keys: "F", description: "Toggle fullscreen" },
   tablet: { keys: "Shift+K", description: "Connect tablet" },
@@ -41,6 +48,10 @@ export const controlShortcuts = {
 } satisfies Record<string, Shortcut>;
 
 export const extraShortcuts = {
+  returnToOrigin: {
+    keys: "Backspace",
+    description: "Return from a slide link",
+  },
   last: { keys: "End", description: "Last slide" },
   feedback: {
     keys: "1",
@@ -51,9 +62,15 @@ export const extraShortcuts = {
   pin: { keys: "K", description: "Pin or auto-hide the editing toolbar" },
   restore: { keys: "Shift+E", description: "Restore slide text" },
   undo: { keys: "Z", description: "Undo the last annotation or blackout mask" },
-  clear: { keys: "Shift+Z", description: "Clear annotations or blackout masks" },
+  clear: {
+    keys: "Shift+Z",
+    description: "Clear annotations or blackout masks",
+  },
   table: { keys: "Shift+T", description: "Insert or remove a truth table" },
-  rotateShape: { keys: "[ ]", description: "Shapes: rotate left or right by 15°" },
+  rotateShape: {
+    keys: "[ ]",
+    description: "Shapes: rotate left or right by 15°",
+  },
   stretchWidth: {
     keys: "Shift+ArrowLeft Shift+ArrowRight",
     description: "Shapes: narrower or wider",
@@ -88,7 +105,10 @@ export function shortcutLabel(keys: string) {
 }
 
 /** The tooltip, accessibility hint, and key handler share this one binding. */
-export function shortcutProps(shortcut: Shortcut, description = shortcut.description) {
+export function shortcutProps(
+  shortcut: Shortcut,
+  description = shortcut.description,
+) {
   return {
     title: `${description} (${shortcutLabel(shortcut.keys)})`,
     "aria-keyshortcuts": shortcut.keys,
@@ -101,7 +121,8 @@ export function keyShortcut(keys: string, description: string) {
 }
 
 export function matchesShortcut(event: KeyboardEvent, keys: string) {
-  if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return false;
+  if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing)
+    return false;
   return keys.split(" ").some((binding) => {
     const shifted = binding.startsWith("Shift+");
     const key = shifted ? binding.slice(6) : binding;
@@ -112,12 +133,17 @@ export function matchesShortcut(event: KeyboardEvent, keys: string) {
     )
       return false;
     if (shifted && /^\d$/.test(key)) return event.code === `Digit${key}`;
-    return (key === "Space" ? " " : key.toLowerCase()) === event.key.toLowerCase();
+    return (
+      (key === "Space" ? " " : key.toLowerCase()) === event.key.toLowerCase()
+    );
   });
 }
 
 /** Activate the actual control, including its disabled state and latest callback. */
-export function activateControlShortcut(root: HTMLElement, event: KeyboardEvent) {
+export function activateControlShortcut(
+  root: HTMLElement,
+  event: KeyboardEvent,
+) {
   const modal =
     root.querySelector<HTMLElement>(".modal.help") ??
     root.querySelector<HTMLElement>(".modal.overview") ??

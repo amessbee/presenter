@@ -1,3 +1,4 @@
+import { RetainedSlides } from "./RetainedSlides";
 import { beginMathEditing, finishMathEditing } from "./mathEditing";
 import BlankNotesSlide from "../../layouts/BlankNotesSlide";
 import ActionItemsSlide from "../../layouts/ActionItemsSlide";
@@ -8,6 +9,7 @@ import type { DeckController } from "./useDeckController";
 
 type Props = Pick<
   DeckController,
+  | "liveGraph"
   | "stageRef"
   | "editMode"
   | "saveEdit"
@@ -52,6 +54,7 @@ type Props = Pick<
 >;
 
 export function DeckStage({
+  liveGraph,
   stageRef,
   editMode,
   saveEdit,
@@ -138,49 +141,57 @@ export function DeckStage({
             const target = (event.target as HTMLElement).closest<HTMLElement>(
               "[data-edit-index]",
             );
-            const toolbar = (event.relatedTarget as HTMLElement | null)?.closest(
-              ".edit-toolbar",
-            );
+            const toolbar = (
+              event.relatedTarget as HTMLElement | null
+            )?.closest(".edit-toolbar");
             if (target && !toolbar) finishMathEditing(target);
             saveEdit(event.target as HTMLElement);
           }
         }}
       >
         <div className="stage-transition-content">
-          <div
-            data-title-first={titleFirst}
-            data-reveal-mode={slides[index].revealMode}
-            data-content-revealed={reveal}
-            className={`slide-motion transition-${
-              actionItemsOpen || scratchpadOpen
-                ? "default"
-                : (slides[index].transition ?? "default")
-            }`}
-            key={`${scratchpadOpen ? `blank-notes-${activeNotesKey}` : actionItemsOpen ? "action-items" : index}-${animationVersion}-${editsVersion}`}
+          <RetainedSlides
+            enabled={!!liveGraph}
+            index={scratchpadOpen || actionItemsOpen ? null : index}
           >
-            {scratchpadOpen ? (
-              <BlankNotesSlide
-                slideNumber={index + 1}
-                notesNumber={
-                  notesPageList.find((page) => page.key === activeNotesKey)?.number
-                }
-                tableRows={scratchpadTable.rows}
-                tableColumns={scratchpadTable.columns}
-                showTable={scratchpadTable.visible}
-              />
-            ) : actionItemsOpen && actionItems ? (
-              <ActionItemsSlide items={actionItems} />
-            ) : (
-              <ExerciseNumberContext.Provider value={exerciseNumbers.get(index)}>
-                {renderSlide({
-                  index,
-                  reveal,
-                  revealStep,
-                  number: includedSlideIndexes.indexOf(index) + 1,
-                })}
-              </ExerciseNumberContext.Provider>
-            )}
-          </div>
+            <div
+              data-title-first={titleFirst}
+              data-reveal-mode={slides[index].revealMode}
+              data-content-revealed={reveal}
+              className={`slide-motion transition-${
+                actionItemsOpen || scratchpadOpen
+                  ? "default"
+                  : (slides[index].transition ?? "default")
+              }`}
+              key={`${scratchpadOpen ? `blank-notes-${activeNotesKey}` : actionItemsOpen ? "action-items" : index}-${animationVersion}-${editsVersion}`}
+            >
+              {scratchpadOpen ? (
+                <BlankNotesSlide
+                  slideNumber={index + 1}
+                  notesNumber={
+                    notesPageList.find((page) => page.key === activeNotesKey)
+                      ?.number
+                  }
+                  tableRows={scratchpadTable.rows}
+                  tableColumns={scratchpadTable.columns}
+                  showTable={scratchpadTable.visible}
+                />
+              ) : actionItemsOpen && actionItems ? (
+                <ActionItemsSlide items={actionItems} />
+              ) : (
+                <ExerciseNumberContext.Provider
+                  value={exerciseNumbers.get(index)}
+                >
+                  {renderSlide({
+                    index,
+                    reveal,
+                    revealStep,
+                    number: includedSlideIndexes.indexOf(index) + 1,
+                  })}
+                </ExerciseNumberContext.Provider>
+              )}
+            </div>
+          </RetainedSlides>
           {!printMode &&
           index === titleSlideIndex &&
           !scratchpadOpen &&
@@ -233,7 +244,9 @@ export function DeckStage({
           >
             <AnnotationStrokes
               strokes={slideAnnotations}
-              selectedShapeId={annotationTool === "shape" ? selectedShapeId : null}
+              selectedShapeId={
+                annotationTool === "shape" ? selectedShapeId : null
+              }
               colorsInverted={colorsInverted}
             />
           </svg>
