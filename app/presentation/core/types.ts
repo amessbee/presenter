@@ -33,6 +33,8 @@ export type SlideMeta = TextAlignmentContent & {
   anchor?: string;
   /** Compact name for related links and the return control. */
   short?: string;
+  graphGroup?: string;
+  graphTargets?: readonly string[];
   title: string;
   timing: string;
   note: string;

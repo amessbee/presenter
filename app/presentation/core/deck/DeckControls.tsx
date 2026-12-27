@@ -1,5 +1,9 @@
 import type { ReactNode } from "react";
-import { controlShortcuts, extraShortcuts, shortcutProps } from "../keyboardShortcuts";
+import {
+  controlShortcuts,
+  extraShortcuts,
+  shortcutProps,
+} from "../keyboardShortcuts";
 import SmartTextZoom from "../SmartTextZoom";
 import { ControlIcon } from "./ControlIcon";
 import { clearSavedDeckContent } from "./deckShared";
@@ -7,6 +11,8 @@ import type { DeckController } from "./useDeckController";
 
 type Props = Pick<
   DeckController,
+  | "liveGraph"
+  | "setMapOpen"
   | "controlsHidden"
   | "setControlsHidden"
   | "toggleControlsHidden"
@@ -75,6 +81,8 @@ type Props = Pick<
 > & { tabletControl?: ReactNode };
 
 export function DeckControls({
+  liveGraph,
+  setMapOpen,
   tabletControl,
   controlsHidden,
   setControlsHidden,
@@ -155,7 +163,8 @@ export function DeckControls({
         aria-label="Show presentation controls"
         aria-keyshortcuts={controlShortcuts.controls.keys}
         title={
-          shortcutProps(controlShortcuts.controls, "Show presentation controls").title
+          shortcutProps(controlShortcuts.controls, "Show presentation controls")
+            .title
         }
         tabIndex={controlsHidden ? 0 : -1}
         onClick={() => setControlsHidden(false)}
@@ -229,6 +238,28 @@ export function DeckControls({
           >
             <ControlIcon name="chevron-right" />
           </button>
+          {liveGraph && (
+            <button
+              aria-label="Open slide map"
+              {...shortcutProps(controlShortcuts.map)}
+              disabled={scratchpadOpen || actionItemsOpen}
+              onClick={() => setMapOpen(true)}
+            >
+              <svg
+                className="control-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                aria-hidden="true"
+              >
+                <path d="m7 7 5 8m-4-9 8 2m1 3-4 5" />
+                <circle cx="5" cy="5" r="3" />
+                <circle cx="19" cy="9" r="3" />
+                <circle cx="12" cy="18" r="3" />
+              </svg>
+            </button>
+          )}
           {allExerciseSlideCount > 0 && (
             <button
               aria-label="Skip exercise slides"
@@ -241,7 +272,9 @@ export function DeckControls({
           )}
           <span className="control-divider" />
           <button
-            aria-label={exerciseOnly ? "Go to first exercise" : "Go to title slide"}
+            aria-label={
+              exerciseOnly ? "Go to first exercise" : "Go to title slide"
+            }
             {...shortcutProps(
               controlShortcuts.first,
               exerciseOnly ? "First exercise" : "Title slide",
@@ -307,14 +340,17 @@ export function DeckControls({
                 disabled={
                   actionItemsOpen ||
                   scratchpadOpen ||
-                  (!exerciseSlidesHidden && exerciseSlideIndexes.length === 0) ||
+                  (!exerciseSlidesHidden &&
+                    exerciseSlideIndexes.length === 0) ||
                   (!exerciseSlidesHidden &&
                     includedSlideIndexes.length === exerciseSlideIndexes.length)
                 }
                 onClick={toggleExerciseSlidesHidden}
               >
                 <ControlIcon
-                  name={exerciseSlidesHidden ? "clipboard-plus" : "clipboard-minus"}
+                  name={
+                    exerciseSlidesHidden ? "clipboard-plus" : "clipboard-minus"
+                  }
                 />
               </button>
             </>
@@ -419,11 +455,15 @@ export function DeckControls({
             className={hiddenSlideSet.has(index) ? "active" : ""}
             aria-pressed={hiddenSlideSet.has(index)}
             aria-label={
-              hiddenSlideSet.has(index) ? "Unhide this slide" : "Hide this slide"
+              hiddenSlideSet.has(index)
+                ? "Unhide this slide"
+                : "Hide this slide"
             }
             {...shortcutProps(
               controlShortcuts.hideSlide,
-              hiddenSlideSet.has(index) ? "Unhide this slide" : "Hide this slide",
+              hiddenSlideSet.has(index)
+                ? "Unhide this slide"
+                : "Hide this slide",
             )}
             onClick={toggleCurrentSlideHidden}
             disabled={actionItemsOpen || scratchpadOpen}
@@ -458,7 +498,9 @@ export function DeckControls({
             }
             {...shortcutProps(
               controlShortcuts.fillWindow,
-              slideFullscreen ? "Restore framed slide" : "Fill window with slide",
+              slideFullscreen
+                ? "Restore framed slide"
+                : "Fill window with slide",
             )}
             onClick={toggleSlideFullscreen}
           >

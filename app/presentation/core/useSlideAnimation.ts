@@ -66,7 +66,11 @@ export function useSlideAnimation<T extends HTMLElement | SVGElement>(
       const phase = durationMs ? time % durationMs : 0;
       const transitionMs = Math.min(1200, (durationMs ?? 4800) / 4);
       // Adopt a new choice while fully visible, never halfway through a reset.
-      if (durationMs && phase >= transitionMs && phase < durationMs - transitionMs) {
+      if (
+        durationMs &&
+        phase >= transitionMs &&
+        phase < durationMs - transitionMs
+      ) {
         transition = menu?.mode() ?? "fade";
       }
       if (transition === "morph" && durationMs && looping && element) {
@@ -76,7 +80,11 @@ export function useSlideAnimation<T extends HTMLElement | SVGElement>(
           if (!morph || morphCycle !== cycle) {
             finishMorph();
             textTransitions?.reset();
-            morph = createAnimationMorph(element, drawFrame, durationMs - transitionMs);
+            morph = createAnimationMorph(
+              element,
+              drawFrame,
+              durationMs - transitionMs,
+            );
             morphCycle = cycle;
           }
           morph((phase - durationMs + transitionMs) / transitionMs);
@@ -107,7 +115,10 @@ export function useSlideAnimation<T extends HTMLElement | SVGElement>(
         drawFrame(printFrame.atMs);
       } else drawStill();
       opacity(1);
-      element?.setAttribute("data-animation-print-frame", printFrame?.id ?? "final");
+      element?.setAttribute(
+        "data-animation-print-frame",
+        printFrame?.id ?? "final",
+      );
       return restoreOpacity;
     }
     still();
@@ -120,7 +131,8 @@ export function useSlideAnimation<T extends HTMLElement | SVGElement>(
     let running = false;
     let frame = 0;
     let previousTime: number | undefined;
-    const saved = playback.current?.id === animationId ? playback.current : null;
+    const saved =
+      playback.current?.id === animationId ? playback.current : null;
     let elapsed = saved?.elapsed ?? 0;
     let paused = saved?.paused ?? false;
     let completed = saved?.completed ?? false;
@@ -259,7 +271,14 @@ export function useSlideAnimation<T extends HTMLElement | SVGElement>(
     reducedMotion.addEventListener("change", update);
     print.addEventListener("change", update);
     return () => {
-      playback.current = { id: animationId, elapsed, paused, completed, speed, looping };
+      playback.current = {
+        id: animationId,
+        elapsed,
+        paused,
+        completed,
+        speed,
+        looping,
+      };
       cancelAnimationFrame(frame);
       element.removeEventListener("slide-animation-pause", pause);
       element.removeAttribute("data-slide-animation");
@@ -274,9 +293,19 @@ export function useSlideAnimation<T extends HTMLElement | SVGElement>(
       print.removeEventListener("change", update);
       finishMorph();
       menu?.dispose();
-      for (const [animation, rate] of originalRates) animation.updatePlaybackRate(rate);
+      for (const [animation, rate] of originalRates)
+        animation.updatePlaybackRate(rate);
       textTransitions?.dispose();
       restoreOpacity();
     };
-  }, [ref, drawFrame, drawStill, printPage, printFrame, loop, durationMs, animationId]);
+  }, [
+    ref,
+    drawFrame,
+    drawStill,
+    printPage,
+    printFrame,
+    loop,
+    durationMs,
+    animationId,
+  ]);
 }

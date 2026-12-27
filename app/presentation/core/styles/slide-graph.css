@@ -18,5 +18,7 @@
   margin-inline-start: 0.75em;
 }
 @media print {
-  .slide-graph-return { display: none; }
+  .slide-graph-return {
+    display: none;
+  }
 }

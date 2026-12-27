@@ -5,12 +5,19 @@ import { follow } from "./slideTrail";
 type Progress = { reveal: boolean; revealStep: number };
 
 /** One session per mounted deck. Print and overview renderers never write to it. */
-export function useSlideGraph(slides: SlideMeta[], index: number, reveal: boolean, revealStep: number, inSlide: boolean) {
+export function useSlideGraph(
+  slides: SlideMeta[],
+  index: number,
+  reveal: boolean,
+  revealStep: number,
+  inSlide: boolean,
+) {
   const positions = useMemo(() => {
     const map = new Map<string, number>();
     slides.forEach(({ anchor }, i) => {
       if (!anchor) return;
-      if (map.has(anchor)) throw new Error("Duplicate slide anchor in this deck: " + anchor);
+      if (map.has(anchor))
+        throw new Error("Duplicate slide anchor in this deck: " + anchor);
       map.set(anchor, i);
     });
     return map;
@@ -26,11 +33,14 @@ export function useSlideGraph(slides: SlideMeta[], index: number, reveal: boolea
   }, [enabled, inSlide, index, reveal, revealStep]);
 
   // Run only as part of a committed transition. A cancelled jump leaves no trail.
-  const visit = useCallback((from: number, to: number, jump: boolean) => {
-    if (!enabled) return;
-    setPath(current => follow(current, from, to, jump));
-    return progress.current.get(to);
-  }, [enabled]);
+  const visit = useCallback(
+    (from: number, to: number, jump: boolean) => {
+      if (!enabled) return;
+      setPath((current) => follow(current, from, to, jump));
+      return progress.current.get(to);
+    },
+    [enabled],
+  );
 
   return { enabled, positions, visit, origin: path.at(-1) };
 }

@@ -27,7 +27,12 @@ export function useDeckController(props: PresentationDeckProps) {
   const annotations = useDeckAnnotations({ ...state, ...editing, ...swipe });
   const scratchpad = useScratchpadTable(state);
   const feedback = useCourseFeedback();
-  useDeckKeyboard({ ...state, ...slideSelection, ...navigation, ...feedback });
+  const keyboard = useDeckKeyboard({
+    ...state,
+    ...slideSelection,
+    ...navigation,
+    ...feedback,
+  });
 
   useSlideEditorBridge({ ...state, ...navigation });
 
@@ -44,6 +49,7 @@ export function useDeckController(props: PresentationDeckProps) {
     ...annotations,
     ...scratchpad,
     ...feedback,
+    ...keyboard,
   };
 }
 

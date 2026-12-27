@@ -1,6 +1,11 @@
 "use client";
 
-import { createContext, useContext, type MouseEvent, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
 import { useDeckNavigation } from "./DeckNavigationContext";
 import type { SlideMeta } from "./types";
 import "./styles/slide-graph.css";
@@ -11,6 +16,7 @@ type Vertex = { anchor: string; title: string; short?: string };
 export function indexGraph<T extends Vertex>(
   slides: readonly T[],
   pairs: readonly (readonly string[])[] = [],
+  links?: (slide: T, index: number) => readonly (string | undefined | null)[],
 ) {
   const ids = new Map<string, number>();
   const neighbors = slides.map(() => [] as string[]);
@@ -33,7 +39,14 @@ export function indexGraph<T extends Vertex>(
     neighbors[u].push(b);
     neighbors[v].push(a);
   }
-  return { resolve, neighbors, slides };
+  const vertices = slides.map((slide, i) => {
+    const targets = new Set(neighbors[i]);
+    for (const anchor of links?.(slide, i) ?? []) {
+      if (anchor && resolve(anchor) !== i) targets.add(anchor);
+    }
+    return { ...slide, graphTargets: [...targets] };
+  });
+  return { resolve, neighbors, slides: vertices };
 }
 
 type LiveGraph = {
@@ -46,7 +59,12 @@ type LiveGraph = {
 
 export const LiveGraphContext = createContext<LiveGraph | null>(null);
 
-function Jump({ index, title, children, className }: {
+function Jump({
+  index,
+  title,
+  children,
+  className,
+}: {
   index: number;
   title: string;
   children: ReactNode;
@@ -54,13 +72,32 @@ function Jump({ index, title, children, className }: {
 }) {
   const go = useDeckNavigation();
   const onClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    if (!go || event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.button !== 0) return;
+    if (
+      !go ||
+      event.defaultPrevented ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.altKey ||
+      event.shiftKey ||
+      event.button !== 0
+    )
+      return;
     event.preventDefault();
     event.stopPropagation();
     go(index);
   };
-  return <a className={className || "slide-graph-link"} data-slide-interactive data-graph-link
-    href={"#slide-" + (index + 1)} title={title} onClick={onClick}>{children}</a>;
+  return (
+    <a
+      className={className || "slide-graph-link"}
+      data-slide-interactive
+      data-graph-link
+      href={"#slide-" + (index + 1)}
+      title={title}
+      onClick={onClick}
+    >
+      {children}
+    </a>
+  );
 }
 
 /** Only shown on the live stage. History belongs to the deck, not individual links. */
@@ -70,16 +107,27 @@ export function ReturnLink({ className }: { className?: string }) {
   const { origin, slides, number } = live;
   const previous = slides[origin];
   const n = number(origin);
-  return <span className={className || "slide-graph-return"}>
-    <Jump index={origin} title={"Return to " + previous.title + " (Backspace)"}>
-      ← Return to {previous.short || previous.title}{n > 0 && " · " + n}
-    </Jump>
-  </span>;
+  return (
+    <span className={className || "slide-graph-return"}>
+      <Jump
+        index={origin}
+        title={"Return to " + previous.title + " (Backspace)"}
+      >
+        ← Return to {previous.short || previous.title}
+        {n > 0 && " · " + n}
+      </Jump>
+    </span>
+  );
 }
 
 /** Create once per lecture, alongside its slide definitions. */
 export function graphLinks(graph: ReturnType<typeof indexGraph>) {
-  function Link({ from, target, children, className }: {
+  function Link({
+    from,
+    target,
+    children,
+    className,
+  }: {
     from: number;
     target?: string | null;
     children?: ReactNode;
@@ -95,14 +143,37 @@ export function graphLinks(graph: ReturnType<typeof indexGraph>) {
     const content = children ?? destination.short ?? destination.title;
     if (index === undefined || index === (live?.index ?? from)) return content;
     const n = live ? live.number(index) : index + 1;
-    return <Jump index={index} className={className} title={destination.title + (n > 0 ? " (" + n + ")" : "")}>{content}</Jump>;
+    return (
+      <Jump
+        index={index}
+        className={className}
+        title={destination.title + (n > 0 ? " (" + n + ")" : "")}
+      >
+        {content}
+      </Jump>
+    );
   }
 
-  function RelatedLinks({ from, label = "Related" }: { from: number; label?: ReactNode }) {
+  function RelatedLinks({
+    from,
+    label = "Related",
+  }: {
+    from: number;
+    label?: ReactNode;
+  }) {
     const live = useContext(LiveGraphContext);
-    const ids = graph.neighbors[from].filter(id => !live || live.positions.has(id));
+    const ids = graph.neighbors[from].filter(
+      (id) => !live || live.positions.has(id),
+    );
     if (!ids.length) return null;
-    return <>{label && <span className="slide-graph-label">{label}</span>}{ids.map(id => <Link key={id} from={from} target={id} />)}</>;
+    return (
+      <>
+        {label && <span className="slide-graph-label">{label}</span>}
+        {ids.map((id) => (
+          <Link key={id} from={from} target={id} />
+        ))}
+      </>
+    );
   }
 
   return { Link, ReturnLink, RelatedLinks };
