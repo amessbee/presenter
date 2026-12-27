@@ -29,6 +29,10 @@ export type SlideMeta = TextAlignmentContent & {
   editorStyles?: import("./AuthoredSlideStyle").AuthoredSlideStyles;
   /** Authored PDF snapshots; live navigation remains one slide per entry. */
   animations?: readonly AnimationDefinition[];
+  /** A stable, deck-wide identifier opts the lecture into stateful navigation. */
+  anchor?: string;
+  /** Compact name for related links and the return control. */
+  short?: string;
   title: string;
   timing: string;
   note: string;

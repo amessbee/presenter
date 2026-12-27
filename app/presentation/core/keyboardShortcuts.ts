@@ -41,6 +41,7 @@ export const controlShortcuts = {
 } satisfies Record<string, Shortcut>;
 
 export const extraShortcuts = {
+  returnToOrigin: { keys: "Backspace", description: "Return from a slide link" },
   last: { keys: "End", description: "Last slide" },
   feedback: {
     keys: "1",

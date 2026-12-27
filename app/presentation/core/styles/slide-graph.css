@@ -1,0 +1,22 @@
+.slide-graph-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+.slide-graph-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 0.2em;
+}
+.slide-graph-return {
+  float: right;
+}
+.slide-graph-label {
+  opacity: 0.8;
+}
+.slide-graph-link + .slide-graph-link,
+.slide-graph-label + .slide-graph-link {
+  margin-inline-start: 0.75em;
+}
+@media print {
+  .slide-graph-return { display: none; }
+}

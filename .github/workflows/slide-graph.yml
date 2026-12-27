@@ -22,5 +22,5 @@ jobs:
           cd "$RUNNER_TEMP/test-course"
           npm install "$RUNNER_TEMP/$archive" --no-audit --no-fund
           npm run postinstall
-          npm run typecheck
           npm run build
+          npm run typecheck

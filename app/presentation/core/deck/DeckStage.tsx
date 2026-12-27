@@ -1,3 +1,4 @@
+import { RetainedSlides } from "./RetainedSlides";
 import { beginMathEditing, finishMathEditing } from "./mathEditing";
 import BlankNotesSlide from "../../layouts/BlankNotesSlide";
 import ActionItemsSlide from "../../layouts/ActionItemsSlide";
@@ -8,6 +9,7 @@ import type { DeckController } from "./useDeckController";
 
 type Props = Pick<
   DeckController,
+  | "liveGraph"
   | "stageRef"
   | "editMode"
   | "saveEdit"
@@ -52,6 +54,7 @@ type Props = Pick<
 >;
 
 export function DeckStage({
+  liveGraph,
   stageRef,
   editMode,
   saveEdit,
@@ -147,6 +150,7 @@ export function DeckStage({
         }}
       >
         <div className="stage-transition-content">
+          <RetainedSlides enabled={!!liveGraph} index={scratchpadOpen || actionItemsOpen ? null : index}>
           <div
             data-title-first={titleFirst}
             data-reveal-mode={slides[index].revealMode}
@@ -181,6 +185,7 @@ export function DeckStage({
               </ExerciseNumberContext.Provider>
             )}
           </div>
+          </RetainedSlides>
           {!printMode &&
           index === titleSlideIndex &&
           !scratchpadOpen &&

@@ -1,4 +1,5 @@
 import { useCallback, useEffect } from "react";
+import { useSlideGraph } from "./useSlideGraph";
 import { resolveSlideTransition, startSlideTransition } from "../slideTransitions";
 import { flushSync } from "react-dom";
 import { pickActionItems } from "../../layouts/ActionItemsSlide";
@@ -18,6 +19,7 @@ export function useDeckNavigation({
   slideTransitionRef,
   actionItemsOpenRef,
   scratchpadOpenRef,
+  scratchpadOpen,
   activeViewTransitionRef,
   setActionItemsOpen,
   setEditMode,
@@ -78,6 +80,7 @@ export function useDeckNavigation({
   | "slideTransitionRef"
   | "actionItemsOpenRef"
   | "scratchpadOpenRef"
+  | "scratchpadOpen"
   | "activeViewTransitionRef"
   | "setActionItemsOpen"
   | "setEditMode"
@@ -131,8 +134,11 @@ export function useDeckNavigation({
   | "setIncludeHiddenSlides"
   | "includeHiddenSlidesKey"
 >) {
+  const { enabled: graphEnabled, positions, origin, visit } = useSlideGraph(
+    slides, index, reveal, revealStep, !scratchpadOpen && !actionItemsOpen,
+  );
   const go = useCallback(
-    (next: number, notesKey: string | null = null, editNotes = false) => {
+    (next: number, notesKey: string | null = null, editNotes = false, jump = false) => {
       if (pendingEdgeNavigationRef.current !== null) {
         window.clearTimeout(pendingEdgeNavigationRef.current);
         pendingEdgeNavigationRef.current = null;
@@ -167,8 +173,9 @@ export function useDeckNavigation({
           }
           setIndex(safe);
           setSelectedShapeId(null);
-          setReveal(false);
-          setRevealStep(0);
+          const saved = notesKey === null ? visit(from, safe, jump && isSlideView) : undefined;
+          setReveal(saved?.reveal ?? false);
+          setRevealStep(Math.min(saved?.revealStep ?? 0, slides[safe].revealSteps ?? 0));
         });
         window.history.replaceState(
           null,
@@ -218,6 +225,7 @@ export function useDeckNavigation({
       setEditToolsOpen,
       setSelectedShapeId,
       slideTransitionRef,
+      visit,
       slides,
       stageRef,
     ],
@@ -445,8 +453,15 @@ export function useDeckNavigation({
       if (target !== undefined) go(target);
     }
   };
+  const jumpTo = useCallback((to: number) => go(to, null, false, true), [go]);
+  const liveGraph = graphEnabled ? {
+    index, slides, origin, positions,
+    number: (position: number) => includedSlideIndexes.indexOf(position) + 1,
+  } : null;
   return {
     go,
+    jumpTo,
+    liveGraph,
     stepSlide,
     skipExercises,
     toggleExerciseOnly,

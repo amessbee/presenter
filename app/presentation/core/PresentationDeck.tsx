@@ -20,6 +20,7 @@ import { PrintDeck } from "./deck/PrintDeck";
 import { isInteractiveControl } from "./deck/deckShared";
 import { ControlIcon } from "./deck/ControlIcon";
 import { DeckNavigationContext } from "./DeckNavigationContext";
+import { LiveGraphContext } from "./SlideGraph";
 
 export default function PresentationDeck(props: PresentationDeckProps) {
   const deck = useDeckController({
@@ -99,8 +100,10 @@ export default function PresentationDeck(props: PresentationDeckProps) {
           <span>{swipeHint === "next" ? "Next slide" : "Previous slide"}</span>
         </div>
       )}
-      <DeckNavigationContext.Provider value={deck.go}>
-        <DeckStage {...deck} />
+      <DeckNavigationContext.Provider value={deck.liveGraph ? deck.jumpTo : deck.go}>
+        <LiveGraphContext.Provider value={deck.liveGraph}>
+          <DeckStage {...deck} />
+        </LiveGraphContext.Provider>
       </DeckNavigationContext.Provider>
 
       <EditingToolbar {...deck} />

@@ -35,6 +35,7 @@ export default function LecturePlayer({
   if (!defaultMathematicianId) {
     return (
       <PresentationDeck
+        key={deck.deckId}
         deckId={deck.deckId}
         slides={[...deck.slides]}
         renderSlide={deck.renderSlide}
