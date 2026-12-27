@@ -47,7 +47,17 @@ try {
     "2",
   );
   await dialog.getByRole("button", { name: "Nearby" }).click();
-  await dialog.locator('[data-to="3"] path[stroke=transparent]').click();
+  // A horizontal SVG path has a zero-height layout box despite its wide stroke.
+  // Hit the rendered curve with a real pointer at its arc-length midpoint.
+  const point = await dialog
+    .locator('[data-to="3"] .map-route')
+    .evaluate((path) => {
+      const p = path
+        .getPointAtLength(path.getTotalLength() / 2)
+        .matrixTransform(path.getScreenCTM());
+      return { x: p.x, y: p.y };
+    });
+  await page.mouse.click(point.x, point.y);
   await slide(3, 0);
   await key("ArrowRight");
   await slide(4, 0);
