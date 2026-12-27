@@ -6,3 +6,4 @@ export {
 } from "./layouts/StructuredSlides";
 export { MathText } from "./core/MathText";
 export { indexGraph, graphLinks, ReturnLink } from "./core/SlideGraph";
+export { revealWhen } from "./core/reveal";

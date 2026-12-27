@@ -15,6 +15,15 @@ const spacingProperties = [
   "column-gap",
 ] as const;
 
+// Pending content already occupies its final space. Fit it from the first
+// step, including descendants that inherit visibility from a pending parent.
+function visibleForFit(node: HTMLElement, style = getComputedStyle(node)) {
+  return (
+    (style.visibility === "visible" || !!node.closest("[data-reveal-pending]")) &&
+    (Number(style.opacity) !== 0 || node.hasAttribute("data-reveal-pending"))
+  );
+}
+
 export function fitSlideText(slide: HTMLElement, requested: number) {
   const originals = new Map<Element, Map<string, [string, string]>>();
   function set(node: HTMLElement | SVGElement, name: string, value: string) {
@@ -135,9 +144,9 @@ export function fitSlideText(slide: HTMLElement, requested: number) {
       const style = getComputedStyle(parent);
       if (
         style.display === "none" ||
-        style.visibility !== "visible" ||
-        Number(style.opacity) === 0 ||
-        parent.getAttribute("aria-hidden") === "true"
+        !visibleForFit(parent, style) ||
+        (parent.getAttribute("aria-hidden") === "true" &&
+          !parent.hasAttribute("data-reveal-pending"))
       )
         visible = false;
       if (
@@ -224,8 +233,7 @@ export function fitSlideText(slide: HTMLElement, requested: number) {
       media &&
       !background &&
       node.getClientRects().length &&
-      getComputedStyle(node).visibility === "visible" &&
-      Number(getComputedStyle(node).opacity) !== 0,
+      visibleForFit(node),
   );
   const pictureGeometry = () =>
     pictures.map(({ node }) =>

@@ -36,6 +36,22 @@ to preserve saved annotations.
 Install Chromium with npx playwright install chromium if PDF export cannot
 locate a browser. Tablet pairing uses the local presentation server.
 
+## Progressive reveals
+
+Set `revealSteps` on a slide and spread `revealWhen` from `../../authoring` onto each item that appears later. Keep the full list mounted so the presenter can center and fit the finished layout from the first step. Pending items take up space but cannot receive focus or be read by a screen reader.
+
+```tsx
+// Use the final step for handouts that omit revealStep.
+const step = revealStep ?? 2;
+return (
+  <ol>
+    <li>Which route is shorter?</li>
+    <li {...revealWhen(step >= 1)}>Compare the travel times.</li>
+    <li {...revealWhen(step >= 2)}>The train saves five minutes.</li>
+  </ol>
+);
+```
+
 ## Linked lectures
 
 Use **Shift+G** or the network icon in the controls to open the slide map. **All slides** groups numbered nodes by topic. **Nearby** shows slide previews, with a gold border around the current slide. Choose a preview or an arrow to jump. Each preview uses the last reveal step for that slide, or its first step if you have not visited it yet. You can also type a title or slide number and press Enter. Escape closes the map.

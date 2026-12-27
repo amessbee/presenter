@@ -2,6 +2,7 @@ import { useCallback, useRef, useState } from "react";
 import {
   graphLinks,
   indexGraph,
+  revealWhen,
   type SlideRendererProps,
 } from "../../authoring";
 import { useSlideAnimation } from "../../core/useSlideAnimation";
@@ -55,7 +56,26 @@ export function renderSlide({ index, reveal, revealStep }: SlideRendererProps) {
       <span id="step">
         {String(reveal)} / {revealStep}
       </span>
-      {index === 0 && <Demo />}
+      {index === 0 && (
+        <>
+          <Demo />
+          <div
+            id="question"
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              height: 140,
+            }}
+          >
+            <div>Which path is shorter?</div>
+            <div {...revealWhen((revealStep ?? 2) >= 1)}>Add the weights.</div>
+            <div {...revealWhen((revealStep ?? 2) >= 2)}>
+              <button>The lower path</button>
+            </div>
+          </div>
+        </>
+      )}
       <nav>
         <RelatedLinks from={index} />
       </nav>

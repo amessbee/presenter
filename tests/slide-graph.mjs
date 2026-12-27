@@ -32,8 +32,37 @@ try {
     e.dispatchEvent(new CustomEvent("slide-animation-pause", { detail: true }));
     return e.dataset.tick;
   });
-  await key("ArrowRight");
-  await slide(1, 1);
+  const items = page.locator(".stage #question > div");
+  const boxes = () =>
+    items.evaluateAll((nodes) =>
+      nodes.map((node) => node.getBoundingClientRect().toJSON()),
+    );
+  await page.evaluate(() => document.fonts.ready.then(() => true));
+  const initial = await boxes();
+  assert.equal(initial.length, 3);
+  assert(initial.every(({ height }) => height > 0));
+  for (const [direction, step] of [
+    [null, 0],
+    ["ArrowRight", 1],
+    ["ArrowRight", 2],
+    ["ArrowLeft", 1],
+  ]) {
+    if (direction) await key(direction);
+    await slide(1, step);
+    assert.deepEqual(
+      await boxes(),
+      initial,
+      "Revealing content moved the layout",
+    );
+    for (let i = 0; i < initial.length; i++) {
+      assert.equal(await items.nth(i).isVisible(), i <= step);
+      assert.equal(await items.nth(i).evaluate((node) => node.inert), i > step);
+    }
+    assert.equal(
+      await page.getByRole("button", { name: "The lower path" }).count(),
+      step === 2 ? 1 : 0,
+    );
+  }
   await link("Middle");
   await slide(2, 0);
   await key("ArrowRight");
